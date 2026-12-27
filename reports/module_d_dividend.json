@@ -1,0 +1,634 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T10:33:04",
+    "spec": "SPEC-v1.4.md",
+    "code_version": "aql.module_d.v1.4.0",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.module_d",
+    "role": "P3 Module D: independent dividend style control; descriptive only",
+    "data_sources": "csindex total-return indices H00922 (000922), H20269 (H30269); 000300 regime; Shibor 1W cash proxy",
+    "limitations": [
+      "000922 launch 2008-05-26; our total-return data starts 2010-01-01 (no backfill before 2010 in this fetch window).",
+      "H30269 launch 2013-12-19; data starts 2013-12-19.",
+      "Total-return index close only; returns are close-to-close H-day proxies (T+1 close to T+1+H close).",
+      "Module D is independent descriptive style control; n_clusters < 10 likely -> Tier C; no timing claim.",
+      "512890 ETF listed 2019-01-18; ETF execution fidelity deferred to Phase 4."
+    ]
+  },
+  "indices": {
+    "000922": {
+      "meta": {
+        "name": "中证红利",
+        "start": "2010-01-01",
+        "launch": "2008-05-26",
+        "code": "000922"
+      },
+      "start": "2010-01-01",
+      "end": "2026-12-25",
+      "n_days": 4125,
+      "b_hold": {
+        "total_return": 2.0646105013095872,
+        "cagr": 0.06790843473882302
+      },
+      "cagr_cash": 0.02590174710460791,
+      "b_main_unconditional": {
+        "20": {
+          "n_weeks": 865,
+          "mean": 0.008022516608250294,
+          "median": 0.008816938914688377
+        },
+        "45": {
+          "n_weeks": 860,
+          "mean": 0.01725544893821843,
+          "median": 0.013310290999875907
+        },
+        "60": {
+          "n_weeks": 856,
+          "mean": 0.023013849493140972,
+          "median": 0.015696980811203298
+        },
+        "90": {
+          "n_weeks": 850,
+          "mean": 0.0348372332795932,
+          "median": 0.020855752890187373
+        },
+        "120": {
+          "n_weeks": 844,
+          "mean": 0.04778520479604419,
+          "median": 0.03008557515913557
+        }
+      },
+      "by_h": {
+        "20": {
+          "index_code": "000922",
+          "h": 20,
+          "start": "2010-01-01",
+          "n_raw_signals": 20,
+          "n_events": 6,
+          "n_clusters": 6,
+          "n_above": 0,
+          "n_below": 3,
+          "mean_ret": -0.009671528743698013,
+          "median_ret": 0.004436982017262503,
+          "sigma_ret": 0.06755628219861215,
+          "mde": 0.07726739038824589,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.1196034186105549,
+          "max_loss": -0.1196034186105549,
+          "by_year": [
+            {
+              "year": 2010,
+              "n_events": 3,
+              "mean_ret": -0.041890530272867044,
+              "win_rate": 0.3333333333333333,
+              "events": [
+                "2010-04-16",
+                "2010-05-21",
+                "2010-06-25"
+              ]
+            },
+            {
+              "year": 2011,
+              "n_events": 2,
+              "mean_ret": 0.048532890178051735,
+              "win_rate": 1.0,
+              "events": [
+                "2011-09-30",
+                "2011-12-23"
+              ]
+            },
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.029423361999690423,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            }
+          ]
+        },
+        "45": {
+          "index_code": "000922",
+          "h": 45,
+          "start": "2010-01-01",
+          "n_raw_signals": 20,
+          "n_events": 5,
+          "n_clusters": 5,
+          "n_above": 0,
+          "n_below": 3,
+          "mean_ret": -0.008226750101701352,
+          "median_ret": -0.03993862168218654,
+          "sigma_ret": 0.09777732727833083,
+          "mde": 0.12250654401359647,
+          "tier": "Tier C",
+          "win_rate": 0.4,
+          "cvar5": -0.13709418102840376,
+          "max_loss": -0.13709418102840376,
+          "by_year": [
+            {
+              "year": 2010,
+              "n_events": 2,
+              "mean_ret": -0.030325476917564764,
+              "win_rate": 0.5,
+              "events": [
+                "2010-04-16",
+                "2010-06-25"
+              ]
+            },
+            {
+              "year": 2011,
+              "n_events": 2,
+              "mean_ret": 0.03125920144402955,
+              "win_rate": 0.5,
+              "events": [
+                "2011-09-30",
+                "2011-12-23"
+              ]
+            },
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.04300119956143633,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            }
+          ]
+        },
+        "60": {
+          "index_code": "000922",
+          "h": 60,
+          "start": "2010-01-01",
+          "n_raw_signals": 20,
+          "n_events": 5,
+          "n_clusters": 5,
+          "n_above": 0,
+          "n_below": 3,
+          "mean_ret": 0.0030169029527456147,
+          "median_ret": -0.022249285836689836,
+          "sigma_ret": 0.15843939721274988,
+          "mde": 0.19851087699380188,
+          "tier": "Tier C",
+          "win_rate": 0.4,
+          "cvar5": -0.1704228133021184,
+          "max_loss": -0.1704228133021184,
+          "by_year": [
+            {
+              "year": 2010,
+              "n_events": 2,
+              "mean_ret": 0.03230531131943237,
+              "win_rate": 0.5,
+              "events": [
+                "2010-04-16",
+                "2010-07-16"
+              ]
+            },
+            {
+              "year": 2011,
+              "n_events": 2,
+              "mean_ret": -0.013638411019223418,
+              "win_rate": 0.5,
+              "events": [
+                "2011-09-30",
+                "2011-12-30"
+              ]
+            },
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.022249285836689836,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            }
+          ]
+        },
+        "90": {
+          "index_code": "000922",
+          "h": 90,
+          "start": "2010-01-01",
+          "n_raw_signals": 20,
+          "n_events": 3,
+          "n_clusters": 3,
+          "n_above": 0,
+          "n_below": 2,
+          "mean_ret": -0.04022742445301545,
+          "median_ret": -0.03245637239977173,
+          "sigma_ret": 0.04997328890900682,
+          "mde": 0.08083202039782313,
+          "tier": "Tier C",
+          "win_rate": 0.3333333333333333,
+          "cvar5": -0.09363100442839822,
+          "max_loss": -0.09363100442839822,
+          "by_year": [
+            {
+              "year": 2010,
+              "n_events": 1,
+              "mean_ret": -0.09363100442839822,
+              "win_rate": 0.0,
+              "events": [
+                "2010-04-16"
+              ]
+            },
+            {
+              "year": 2011,
+              "n_events": 1,
+              "mean_ret": 0.0054051034691235955,
+              "win_rate": 1.0,
+              "events": [
+                "2011-09-30"
+              ]
+            },
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.03245637239977173,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            }
+          ]
+        },
+        "120": {
+          "index_code": "000922",
+          "h": 120,
+          "start": "2010-01-01",
+          "n_raw_signals": 20,
+          "n_events": 3,
+          "n_clusters": 3,
+          "n_above": 0,
+          "n_below": 2,
+          "mean_ret": -0.017463331453264248,
+          "median_ret": -0.03474380795289522,
+          "sigma_ret": 0.062753375550715,
+          "mde": 0.10150386823216319,
+          "tier": "Tier C",
+          "win_rate": 0.3333333333333333,
+          "cvar5": -0.06976589418903156,
+          "max_loss": -0.06976589418903156,
+          "by_year": [
+            {
+              "year": 2010,
+              "n_events": 1,
+              "mean_ret": 0.05211970778213404,
+              "win_rate": 1.0,
+              "events": [
+                "2010-04-16"
+              ]
+            },
+            {
+              "year": 2011,
+              "n_events": 1,
+              "mean_ret": -0.03474380795289522,
+              "win_rate": 0.0,
+              "events": [
+                "2011-09-30"
+              ]
+            },
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.06976589418903156,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            }
+          ]
+        }
+      },
+      "benchmarks": {
+        "20": {
+          "u": 0.02909090909090909,
+          "B_main_mean": 0.008022516608250294,
+          "B_hold_cagr": 0.06790843473882302,
+          "cash_cagr": 0.02590174710460791,
+          "B_cash_matched": 0.02538162403562296
+        },
+        "45": {
+          "u": 0.05454545454545454,
+          "B_main_mean": 0.01725544893821843,
+          "B_hold_cagr": 0.06790843473882302,
+          "cash_cagr": 0.02590174710460791,
+          "B_cash_matched": 0.02543013084098666
+        },
+        "60": {
+          "u": 0.07272727272727272,
+          "B_main_mean": 0.023013849493140972,
+          "B_hold_cagr": 0.06790843473882302,
+          "cash_cagr": 0.02590174710460791,
+          "B_cash_matched": 0.025691718187410312
+        },
+        "90": {
+          "u": 0.06545454545454546,
+          "B_main_mean": 0.0348372332795932,
+          "B_hold_cagr": 0.06790843473882302,
+          "cash_cagr": 0.02590174710460791,
+          "B_cash_matched": 0.026486615290606946
+        },
+        "120": {
+          "u": 0.08727272727272728,
+          "B_main_mean": 0.04778520479604419,
+          "B_hold_cagr": 0.06790843473882302,
+          "cash_cagr": 0.02590174710460791,
+          "B_cash_matched": 0.027811576139496894
+        }
+      }
+    },
+    "H30269": {
+      "meta": {
+        "name": "中证红利低波",
+        "start": "2013-12-19",
+        "launch": "2013-12-19",
+        "code": "H30269"
+      },
+      "start": "2013-12-19",
+      "end": "2026-12-25",
+      "n_days": 3166,
+      "b_hold": {
+        "total_return": 3.4141245313430737,
+        "cagr": 0.12018583997853627
+      },
+      "cagr_cash": 0.023279584288307564,
+      "b_main_unconditional": {
+        "20": {
+          "n_weeks": 663,
+          "mean": 0.011609566329403189,
+          "median": 0.010562671635298893
+        },
+        "45": {
+          "n_weeks": 658,
+          "mean": 0.025768266512161252,
+          "median": 0.020933970974542637
+        },
+        "60": {
+          "n_weeks": 654,
+          "mean": 0.034349554982141685,
+          "median": 0.02590376453689669
+        },
+        "90": {
+          "n_weeks": 648,
+          "mean": 0.0503901208987093,
+          "median": 0.03633243262745045
+        },
+        "120": {
+          "n_weeks": 642,
+          "mean": 0.06787134221269328,
+          "median": 0.05853878185245809
+        }
+      },
+      "by_h": {
+        "20": {
+          "index_code": "H30269",
+          "h": 20,
+          "start": "2013-12-19",
+          "n_raw_signals": 2,
+          "n_events": 2,
+          "n_clusters": 2,
+          "n_above": 1,
+          "n_below": 1,
+          "mean_ret": 0.01475942517319384,
+          "median_ret": 0.01475942517319384,
+          "sigma_ret": 0.08279034505572685,
+          "mde": 0.1640101869189492,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.04378218923248478,
+          "max_loss": -0.04378218923248478,
+          "by_year": [
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.04378218923248478,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            },
+            {
+              "year": 2026,
+              "n_events": 1,
+              "mean_ret": 0.07330103957887246,
+              "win_rate": 1.0,
+              "events": [
+                "2026-06-26"
+              ]
+            }
+          ]
+        },
+        "45": {
+          "index_code": "H30269",
+          "h": 45,
+          "start": "2013-12-19",
+          "n_raw_signals": 2,
+          "n_events": 2,
+          "n_clusters": 2,
+          "n_above": 1,
+          "n_below": 1,
+          "mean_ret": 0.023733829467291356,
+          "median_ret": 0.023733829467291356,
+          "sigma_ret": 0.10692753614678602,
+          "mde": 0.21182669523134173,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.05187535643767072,
+          "max_loss": -0.05187535643767072,
+          "by_year": [
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.05187535643767072,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            },
+            {
+              "year": 2026,
+              "n_events": 1,
+              "mean_ret": 0.09934301537225343,
+              "win_rate": 1.0,
+              "events": [
+                "2026-06-26"
+              ]
+            }
+          ]
+        },
+        "60": {
+          "index_code": "H30269",
+          "h": 60,
+          "start": "2013-12-19",
+          "n_raw_signals": 2,
+          "n_events": 2,
+          "n_clusters": 2,
+          "n_above": 1,
+          "n_below": 1,
+          "mean_ret": 0.030946003736358085,
+          "median_ret": 0.030946003736358085,
+          "sigma_ret": 0.08378362497536515,
+          "mde": 0.16597790459391554,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.028297965636113198,
+          "max_loss": -0.028297965636113198,
+          "by_year": [
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.028297965636113198,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            },
+            {
+              "year": 2026,
+              "n_events": 1,
+              "mean_ret": 0.09018997310882937,
+              "win_rate": 1.0,
+              "events": [
+                "2026-06-26"
+              ]
+            }
+          ]
+        },
+        "90": {
+          "index_code": "H30269",
+          "h": 90,
+          "start": "2013-12-19",
+          "n_raw_signals": 2,
+          "n_events": 2,
+          "n_clusters": 2,
+          "n_above": 1,
+          "n_below": 1,
+          "mean_ret": 0.04592360245736826,
+          "median_ret": 0.04592360245736826,
+          "sigma_ret": 0.12842152023852987,
+          "mde": 0.2544069302351573,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.04488412535358166,
+          "max_loss": -0.04488412535358166,
+          "by_year": [
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.04488412535358166,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            },
+            {
+              "year": 2026,
+              "n_events": 1,
+              "mean_ret": 0.13673133026831819,
+              "win_rate": 1.0,
+              "events": [
+                "2026-06-26"
+              ]
+            }
+          ]
+        },
+        "120": {
+          "index_code": "H30269",
+          "h": 120,
+          "start": "2013-12-19",
+          "n_raw_signals": 2,
+          "n_events": 2,
+          "n_clusters": 2,
+          "n_above": 1,
+          "n_below": 1,
+          "mean_ret": 0.036170137829814486,
+          "median_ret": 0.036170137829814486,
+          "sigma_ret": 0.145422681919671,
+          "mde": 0.28808674764969233,
+          "tier": "Tier C",
+          "win_rate": 0.5,
+          "cvar5": -0.06665922669391922,
+          "max_loss": -0.06665922669391922,
+          "by_year": [
+            {
+              "year": 2018,
+              "n_events": 1,
+              "mean_ret": -0.06665922669391922,
+              "win_rate": 0.0,
+              "events": [
+                "2018-07-06"
+              ]
+            },
+            {
+              "year": 2026,
+              "n_events": 1,
+              "mean_ret": 0.1389995023535482,
+              "win_rate": 1.0,
+              "events": [
+                "2026-06-26"
+              ]
+            }
+          ]
+        }
+      },
+      "benchmarks": {
+        "20": {
+          "u": 0.012634238787113077,
+          "B_main_mean": 0.011609566329403189,
+          "B_hold_cagr": 0.12018583997853627,
+          "cash_cagr": 0.023279584288307564,
+          "B_cash_matched": 0.023132142494764866
+        },
+        "45": {
+          "u": 0.028427037271004423,
+          "B_main_mean": 0.025768266512161252,
+          "B_hold_cagr": 0.12018583997853627,
+          "cash_cagr": 0.023279584288307564,
+          "B_cash_matched": 0.023350330150640742
+        },
+        "60": {
+          "u": 0.03790271636133923,
+          "B_main_mean": 0.034349554982141685,
+          "B_hold_cagr": 0.12018583997853627,
+          "cash_cagr": 0.023279584288307564,
+          "B_cash_matched": 0.023699166247644298
+        },
+        "90": {
+          "u": 0.056854074542008845,
+          "B_main_mean": 0.0503901208987093,
+          "B_hold_cagr": 0.12018583997853627,
+          "cash_cagr": 0.023279584288307564,
+          "B_cash_matched": 0.024820928757629205
+        },
+        "120": {
+          "u": 0.07580543272267846,
+          "B_main_mean": 0.06787134221269328,
+          "B_hold_cagr": 0.12018583997853627,
+          "cash_cagr": 0.023279584288307564,
+          "B_cash_matched": 0.02665988179363055
+        }
+      }
+    }
+  },
+  "etf_512890": {
+    "etf_code": "512890",
+    "name": "华泰柏瑞中证红利低波ETF",
+    "listing_date_spec": "2019-01-18",
+    "sina_rows": 1924,
+    "sina_start": "2019-01-18",
+    "sina_end": "2026-12-25",
+    "note": "ETF execution layer deferred to Phase 4; listing date 2019-01-18 per SPEC"
+  },
+  "conclusions": {
+    "000922": {
+      "45": "Underpowered (Descriptive Only)",
+      "60": "Underpowered (Descriptive Only)"
+    },
+    "H30269": {
+      "45": "Underpowered (Descriptive Only)",
+      "60": "Underpowered (Descriptive Only)"
+    }
+  }
+}

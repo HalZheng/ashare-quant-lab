@@ -1,0 +1,429 @@
+{
+  "generated_at": "2026-12-27T01:43:22",
+  "spec": "SPEC-v1.4.md",
+  "indices": [
+    {
+      "code": "000300",
+      "meta": {
+        "name": "沪深300",
+        "full_name": "沪深300指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2005-04-08",
+        "samples": 300.0,
+        "category": "规模"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4125,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4125
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00300",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 345,
+          "high": 345,
+          "low": 345,
+          "close": 4126
+        },
+        "ohlc_start": "2021-09-10",
+        "ohlc_end": "2023-02-17"
+      }
+    },
+    {
+      "code": "000905",
+      "meta": {
+        "name": "中证500",
+        "full_name": "中证小盘500指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2007-01-15",
+        "samples": 500.0,
+        "category": "规模"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00905",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "000852",
+      "meta": {
+        "name": "中证1000",
+        "full_name": "中证1000指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2014-10-17",
+        "samples": 1000.0,
+        "category": "规模"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00852",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "000922",
+      "meta": {
+        "name": "中证红利",
+        "full_name": "中证红利指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2008-05-26",
+        "samples": 100.0,
+        "category": "策略"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00922",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "H30269",
+      "meta": {
+        "name": "红利低波",
+        "full_name": "中证红利低波动指数",
+        "base_date": "2005-12-30",
+        "launch_date": "2013-12-19",
+        "samples": 50.0,
+        "category": "策略"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 3660,
+          "high": 3660,
+          "low": 3660,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H20269",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "000986",
+      "meta": {
+        "name": "全指能源",
+        "full_name": "中证全指能源指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2011-08-02",
+        "samples": 50.0,
+        "category": "行业"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00986",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "000992",
+      "meta": {
+        "name": "金融地产",
+        "full_name": "中证全指金融地产指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2011-08-02",
+        "samples": 127.0,
+        "category": "主题"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4126
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "H00992",
+      "total": {
+        "ok": true,
+        "rows": 4126,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4126
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "932077",
+      "meta": {
+        "name": "全指能源行业",
+        "full_name": "中证全指能源行业指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2023-03-13",
+        "samples": 50.0,
+        "category": "行业"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4125,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 921,
+          "high": 921,
+          "low": 921,
+          "close": 4125
+        },
+        "ohlc_start": "2023-03-13",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "932077CNY01",
+      "total": {
+        "ok": true,
+        "rows": 4125,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 4125
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    },
+    {
+      "code": "931775",
+      "meta": {
+        "name": "房地产",
+        "full_name": "中证全指房地产指数",
+        "base_date": "2004-12-31",
+        "launch_date": "2013-07-15",
+        "samples": 70.0,
+        "category": "行业"
+      },
+      "price": {
+        "ok": true,
+        "rows": 4125,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 4125,
+          "high": 4125,
+          "low": 4125,
+          "close": 4125
+        },
+        "ohlc_start": "2010-01-01",
+        "ohlc_end": "2026-12-25"
+      },
+      "total_code": "931775CNY01",
+      "total": {
+        "ok": true,
+        "rows": 1293,
+        "start": "2010-01-01",
+        "end": "2026-12-25",
+        "ohlc_nonnull": {
+          "open": 0,
+          "high": 0,
+          "low": 0,
+          "close": 1293
+        },
+        "ohlc_start": null,
+        "ohlc_end": null
+      }
+    }
+  ],
+  "etfs": [
+    {
+      "symbol": "sh510300",
+      "ok": true,
+      "rows": 3545,
+      "start": "2012-05-28",
+      "end": "2026-12-25",
+      "ohlc_nonnull": {
+        "open": 3545,
+        "high": 3545,
+        "low": 3545,
+        "close": 3545
+      },
+      "ohlc_start": "2012-05-28",
+      "ohlc_end": "2026-12-25"
+    },
+    {
+      "symbol": "sh510500",
+      "ok": true,
+      "rows": 3348,
+      "start": "2013-03-15",
+      "end": "2026-12-25",
+      "ohlc_nonnull": {
+        "open": 3348,
+        "high": 3348,
+        "low": 3348,
+        "close": 3348
+      },
+      "ohlc_start": "2013-03-15",
+      "ohlc_end": "2026-12-25"
+    },
+    {
+      "symbol": "sh512100",
+      "ok": true,
+      "rows": 2464,
+      "start": "2016-11-04",
+      "end": "2026-12-25",
+      "ohlc_nonnull": {
+        "open": 2464,
+        "high": 2464,
+        "low": 2464,
+        "close": 2464
+      },
+      "ohlc_start": "2016-11-04",
+      "ohlc_end": "2026-12-25"
+    },
+    {
+      "symbol": "sh512890",
+      "ok": true,
+      "rows": 1924,
+      "start": "2019-01-18",
+      "end": "2026-12-25",
+      "ohlc_nonnull": {
+        "open": 1924,
+        "high": 1924,
+        "low": 1924,
+        "close": 1924
+      },
+      "ohlc_start": "2019-01-18",
+      "ohlc_end": "2026-12-25"
+    }
+  ],
+  "constituents_note": "index_stock_cons_csindex returns current snapshot only; historical PIT constituents unavailable via this endpoint"
+}

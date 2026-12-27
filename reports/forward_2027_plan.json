@@ -1,0 +1,22 @@
+{
+  "spec": "SPEC-v1.4.md",
+  "start": "2027-01-01",
+  "min_months": 24,
+  "min_independent_trigger_weeks_or_trades": ">=5 independent trigger weeks or >=15 trades",
+  "frozen_module_a_config": "reports\\module_a_frozen_config.json",
+  "params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+  "no_tuning": true,
+  "change_rule": "any parameter/rule change is a new strategy and restarts validation",
+  "tracks": {
+    "Implementation Validation": "signal timeliness, candidate/breadth correctness, tradability (limit/suspension), costs, ledger, NAV_adj reproducibility",
+    "Statistical Validation": "accumulate independent market events; report CI/effect size/regime/ex-2024/drawdown; may end as Implementation Validated / Statistical Evidence Insufficient"
+  },
+  "module_status": {
+    "Module A": "full-sample historical evaluation in reports/module_a_full.json",
+    "Module B": "descriptive Tier C; regime/benchmark service only",
+    "Module C": "pooled panel exploratory; IDX-1/2/2R untestable (PIT constituents unavailable)",
+    "Module D": "descriptive Tier C",
+    "P4 ETF": "not triggered until an index-level signal passes G-P; audit in reports/etf_execution_audit.json"
+  },
+  "generated_at": "2026-12-27T11:45:56"
+}

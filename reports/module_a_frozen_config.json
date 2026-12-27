@@ -1,0 +1,50 @@
+{
+  "spec": "SPEC-v1.4.md",
+  "code_version": "aql.module_a_eval.v1.4.0",
+  "panel_path": "data/stocks/panel.parquet",
+  "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+  "params": {
+    "rsi_w": 14,
+    "rsi_w_threshold": 30.0,
+    "rsi_d": 6,
+    "cap_threshold": 3000000000.0,
+    "min_listed_days": 365,
+    "min_weekly_bars": 20,
+    "min_daily_bars": 7,
+    "h_main": 60,
+    "h_confirm": 45,
+    "h_parallel": 20,
+    "h_diag": [
+      90,
+      120
+    ],
+    "h3_count": 20,
+    "h3_ratio": 0.0075,
+    "h3_oversold_ratio": 0.1,
+    "h3_reversal_ratio": 0.4,
+    "top_n": 3,
+    "adv20_drop": 0.2,
+    "n_random": 1000,
+    "seed": 42,
+    "budget": 10000.0,
+    "initial_cash": 200000.0,
+    "max_positions": 20,
+    "n_boot": 10000,
+    "adv_min_periods": 15
+  },
+  "cash_rate_source": "Shibor 1W (EM) as 7-day MMF proxy (O-9 pending)",
+  "fee_assumptions": {
+    "commission_rate": 0.00025,
+    "min_commission": 5.0,
+    "stamp_before_2023_08_28": 0.001,
+    "stamp_after_2023_08_28": 0.0005,
+    "transfer_before_2022_04_29": 2e-05,
+    "transfer_after_2022_04_29": 1e-05,
+    "slippage_stock_per_side": 0.0005,
+    "dividend_tax": "not applied in NAV_adj; NAV_account not published (CA coverage 0%)"
+  },
+  "ca_coverage": 0.0,
+  "nav_account_published": false,
+  "forward_plan_2027": "Freeze rules/params; 2027-01-01 onward forward record, >=24 months and >=5 independent trigger weeks or >=15 trades; no tuning; Implementation Validation vs Statistical Validation kept separate.",
+  "params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1"
+}

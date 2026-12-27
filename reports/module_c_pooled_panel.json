@@ -1,0 +1,908 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T10:43:02",
+    "spec": "SPEC-v1.4.md",
+    "code_version": "aql.module_c.v1.4.0",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.module_c",
+    "method": "pooled panel: industry-week, two-way FE (industry + year), cluster-robust SE by week, block bootstrap (block=ceil(H/5) weeks); BH-FDR across testable hypotheses",
+    "data_sources": "csindex industry total-return indices (old 000986-000995; new 932077-932086 + 931775) + 000300 total return broad benchmark",
+    "limitations": [
+      "IDX-1/IDX-2/IDX-2R (OSRatio/RevRatio) are Untestable: historical PIT index constituents unavailable.",
+      "S1/S2/S3 are reported separately; no cross-segment stitching. S3 is exploratory (~3.8 years).",
+      "S2 mapping uses old codes 000986-000995 plus 931775 (real estate) as the 11th industry; metadata ambiguity noted.",
+      "Weekly RSI14 computed within each segment; forward returns are H-day close-to-close proxies (T+1 close to T+1+H close).",
+      "Vol120 terciles are cross-sectional per week (PIT); residual index uses rolling 120-day beta/alpha (shifted 1 day)."
+    ]
+  },
+  "segments": {
+    "S1": {
+      "role": "main",
+      "start": "2011-08-02",
+      "end": "2021-12-10",
+      "codes": [
+        "000986",
+        "000987",
+        "000988",
+        "000989",
+        "000990",
+        "000991",
+        "000992",
+        "000993",
+        "000994",
+        "000995"
+      ],
+      "coverage": [
+        {
+          "code": "000986",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000987",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000988",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000989",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000990",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000991",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000992",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000993",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000994",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        },
+        {
+          "code": "000995",
+          "ok": true,
+          "rows": 2520,
+          "weeks": 531,
+          "start": "2011-08-02",
+          "end": "2021-12-10"
+        }
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.015050197467826822,
+            "se_cluster": 0.008286458495318918,
+            "t": 1.8162400108959444,
+            "p": 0.06933356295920112,
+            "ci_cluster": [
+              -0.0011912611829982562,
+              0.0312916561186519
+            ],
+            "ci_block_boot": [
+              -0.006224065096052691,
+              0.03333902613000955
+            ],
+            "n_boot": 300,
+            "r2": 0.10400267531714813,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.06933356295920112
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.06779694503523497,
+            "se_D_high": 0.019193792772584133,
+            "t_D_high": 3.532232833735404,
+            "p_D_high": 0.00041206636906432337,
+            "coef_D_low": 0.015202806746655563,
+            "se_D_low": 0.01399562571604398,
+            "t_D_low": 1.0862541664877279,
+            "p_D_low": 0.27736655872212035,
+            "wald_joint": 14.7441456804762,
+            "p_joint": 0.0006285639152235605,
+            "ci_block_boot_D_high": [
+              0.012155540294316026,
+              0.10538013570350639
+            ],
+            "ci_block_boot_D_low": [
+              -0.037850269551259794,
+              0.05388930433884234
+            ],
+            "n_boot": 300,
+            "r2": 0.11422835376286111,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.0009428458728353408
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.04950843176628022,
+            "se_cluster": 0.014404080611299398,
+            "t": 3.437111545143876,
+            "p": 0.000587953414824538,
+            "ci_cluster": [
+              0.021276433768133398,
+              0.07774042976442704
+            ],
+            "ci_block_boot": [
+              0.0073159647515978156,
+              0.0935873775016222
+            ],
+            "n_boot": 300,
+            "r2": 0.113010838856064,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.0009428458728353408
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 4800,
+            "eigenvalues": [
+              1.3527029819117753,
+              1.1578211156028746,
+              0.865426003284549,
+              0.6240498992008003
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 4800,
+          "n_weeks": 480,
+          "n_industries": 10
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.01952877017514773,
+            "se_cluster": 0.00923167545825709,
+            "t": 2.1154090894389714,
+            "p": 0.03439509577410993,
+            "ci_cluster": [
+              0.0014346862769638348,
+              0.03762285407333163
+            ],
+            "ci_block_boot": [
+              -0.008060655638187402,
+              0.044094967294023575
+            ],
+            "n_boot": 300,
+            "r2": 0.13099476062513826,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.03439509577410993
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.05231992410382114,
+            "se_D_high": 0.025099777707076963,
+            "t_D_high": 2.084477588383955,
+            "p_D_high": 0.037116746740099016,
+            "coef_D_low": -0.004511693472789645,
+            "se_D_low": 0.022050936678139718,
+            "t_D_low": -0.20460325738735305,
+            "p_D_low": 0.8378821102166336,
+            "wald_joint": 14.49264601935215,
+            "p_joint": 0.0007127904999587117,
+            "ci_block_boot_D_high": [
+              -0.03564202844193873,
+              0.10052279618335315
+            ],
+            "ci_block_boot_D_low": [
+              -0.08546154795139514,
+              0.03799867648267455
+            ],
+            "n_boot": 300,
+            "r2": 0.14517928180774864,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.0010691857499380676
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.06464491413231994,
+            "se_cluster": 0.017685929269919604,
+            "t": 3.6551607295110373,
+            "p": 0.00025702090124157806,
+            "ci_cluster": [
+              0.029980492763277522,
+              0.09930933550136237
+            ],
+            "ci_block_boot": [
+              0.007114567851222281,
+              0.1244275457100048
+            ],
+            "n_boot": 300,
+            "r2": 0.14214489720000567,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.0007710627037247342
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 4760,
+            "eigenvalues": [
+              1.3570939298644584,
+              1.1581590162176016,
+              0.8652333491631429,
+              0.6195137047547978
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 4760,
+          "n_weeks": 476,
+          "n_industries": 10
+        }
+      }
+    },
+    "S2": {
+      "role": "main",
+      "start": "2021-12-13",
+      "end": "2023-03-10",
+      "codes": [
+        "000986",
+        "000987",
+        "000988",
+        "000989",
+        "000990",
+        "000991",
+        "000992",
+        "000993",
+        "000994",
+        "000995",
+        "931775"
+      ],
+      "coverage": [
+        {
+          "code": "000986",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000987",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000988",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000989",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000990",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000991",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000992",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000993",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000994",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "000995",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        },
+        {
+          "code": "931775",
+          "ok": true,
+          "rows": 301,
+          "weeks": 62,
+          "start": "2021-12-13",
+          "end": "2023-03-10"
+        }
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.0815722787113321,
+            "se_cluster": 0.023347093507893688,
+            "t": 3.493894376349347,
+            "p": 0.0004760293139074445,
+            "ci_cluster": [
+              0.035811975435860476,
+              0.12733258198680372
+            ],
+            "ci_block_boot": [
+              -2.0576080897240745e-18,
+              0.10214933747143974
+            ],
+            "n_boot": 300,
+            "r2": 0.07128044973931169,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 0.0004760293139074445
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.05053012624963654,
+            "se_D_high": 0.00807704637092761,
+            "t_D_high": 6.256015371103211,
+            "p_D_high": 3.9493786019306754e-10,
+            "coef_D_low": 0.06800130180626057,
+            "se_D_low": 0.05086386120945647,
+            "t_D_low": 1.3369276376056554,
+            "p_D_low": 0.18124625838261776,
+            "wald_joint": 42.47381601035288,
+            "p_joint": 5.983124509656228e-10,
+            "ci_block_boot_D_high": [
+              -3.522677558037193e-15,
+              0.06805832416357323
+            ],
+            "ci_block_boot_D_low": [
+              -8.3715649499095e-15,
+              0.11293610552976846
+            ],
+            "n_boot": 300,
+            "r2": 0.12840180496182818,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 8.974686764484342e-10
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.10034194482888614,
+            "se_cluster": 0.009723388596085547,
+            "t": 10.319647706899415,
+            "p": 0.0,
+            "ci_cluster": [
+              0.08128410318055847,
+              0.11939978647721382
+            ],
+            "ci_block_boot": [
+              0.060570892679916985,
+              0.12878903691604907
+            ],
+            "n_boot": 300,
+            "r2": 0.23542988126198916,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 0.0
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 297,
+            "eigenvalues": [
+              1.258469414902757,
+              0.981844251614848,
+              0.7596863334823951
+            ],
+            "n_effective": 1
+          },
+          "n_obs_complete": 297,
+          "n_weeks": 27,
+          "n_industries": 11
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.06919822193000857,
+            "se_cluster": 0.020260693577933173,
+            "t": 3.4153925512883454,
+            "p": 0.0006369015176344028,
+            "ci_cluster": [
+              0.029487262517259555,
+              0.1089091813427576
+            ],
+            "ci_block_boot": [
+              -1.0508239355249533e-17,
+              0.08516926290306114
+            ],
+            "n_boot": 300,
+            "r2": 0.12171425379554446,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.0009553522764516043
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.01288951297935123,
+            "se_D_high": 0.00822402857113255,
+            "t_D_high": 1.5672991488131693,
+            "p_D_high": 0.11704478425654408,
+            "coef_D_low": 0.020816316573137927,
+            "se_D_low": 0.04585856445759774,
+            "t_D_low": 0.4539242956980335,
+            "p_D_low": 0.6498833160108264,
+            "wald_joint": 2.5935666524908987,
+            "p_joint": 0.2734098503548111,
+            "ci_block_boot_D_high": [
+              -0.005168542306106518,
+              0.03514922972924002
+            ],
+            "ci_block_boot_D_low": [
+              -0.02333947299918161,
+              0.06612449340883435
+            ],
+            "n_boot": 300,
+            "r2": 0.20661973632824582,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.2734098503548111
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.0990324004778935,
+            "se_cluster": 0.010389905920593143,
+            "t": 9.531597421070767,
+            "p": 0.0,
+            "ci_cluster": [
+              0.07866818487353093,
+              0.11939661608225606
+            ],
+            "ci_block_boot": [
+              0.05082474461899096,
+              0.1271552173572101
+            ],
+            "n_boot": 300,
+            "r2": 0.2956410279263043,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.0
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 264,
+            "eigenvalues": [
+              1.2539377069775335,
+              0.9740817437403636,
+              0.7719805492821024
+            ],
+            "n_effective": 1
+          },
+          "n_obs_complete": 264,
+          "n_weeks": 24,
+          "n_industries": 11
+        }
+      }
+    },
+    "S3": {
+      "role": "exploratory",
+      "start": "2023-03-13",
+      "end": "2026-12-25",
+      "codes": [
+        "932077",
+        "932078",
+        "932079",
+        "932080",
+        "932081",
+        "932082",
+        "932083",
+        "932084",
+        "932085",
+        "932086",
+        "931775"
+      ],
+      "coverage": [
+        {
+          "code": "932077",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932078",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932079",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932080",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932081",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932082",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932083",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932084",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932085",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "932086",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        },
+        {
+          "code": "931775",
+          "ok": true,
+          "rows": 921,
+          "weeks": 195,
+          "start": "2023-03-13",
+          "end": "2026-12-25"
+        }
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.08593760315000094,
+            "se_cluster": 0.016970835299034533,
+            "t": 5.0638405025879845,
+            "p": 4.1089346103362345e-07,
+            "ci_cluster": [
+              0.05267476596389326,
+              0.11920044033610863
+            ],
+            "ci_block_boot": [
+              0.01993702421252018,
+              0.15318388077124487
+            ],
+            "n_boot": 300,
+            "r2": 0.07380673998442888,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 1.2326803831008704e-06
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": -0.1279281456560702,
+            "se_D_high": 0.03375618026638038,
+            "t_D_high": -3.7897695961613524,
+            "p_D_high": 0.0001507870807486711,
+            "coef_D_low": 0.013537122728626352,
+            "se_D_low": 0.0361758747265912,
+            "t_D_low": 0.3742030519216677,
+            "p_D_low": 0.7082532535711752,
+            "wald_joint": 26.18108280481754,
+            "p_joint": 2.0646674154648377e-06,
+            "ci_block_boot_D_high": [
+              -0.18942585433612985,
+              1.1398796086263525e-16
+            ],
+            "ci_block_boot_D_low": [
+              -0.05326925929925234,
+              0.1168685903859159
+            ],
+            "n_boot": 300,
+            "r2": 0.08223441010061072,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 3.0970011231972563e-06
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.03620504957546062,
+            "se_cluster": 0.01009948881270096,
+            "t": 3.5848398118853018,
+            "p": 0.00033728515731890063,
+            "ci_cluster": [
+              0.016410051502566737,
+              0.056000047648354506
+            ],
+            "ci_block_boot": [
+              -0.007483139716406237,
+              0.07400590777691936
+            ],
+            "n_boot": 300,
+            "r2": 0.06222426645605128,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 0.00033728515731890063
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 1760,
+            "eigenvalues": [
+              1.3958453247024973,
+              1.0311818010184386,
+              0.857126258908727,
+              0.715846615370336
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 1760,
+          "n_weeks": 160,
+          "n_industries": 11
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.09246714016482455,
+            "se_cluster": 0.02192089189859827,
+            "t": 4.218219796555694,
+            "p": 2.4623872652895784e-05,
+            "ci_cluster": [
+              0.04950219204357194,
+              0.13543208828607717
+            ],
+            "ci_block_boot": [
+              0.008799437708158593,
+              0.17627026806300358
+            ],
+            "n_boot": 300,
+            "r2": 0.09430083092697505,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 7.387161795868735e-05
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": -0.16758609718710435,
+            "se_D_high": 0.0480868613758221,
+            "t_D_high": -3.485070399528426,
+            "p_D_high": 0.0004920075758962916,
+            "coef_D_low": 0.027666540460319737,
+            "se_D_low": 0.03314417835931697,
+            "t_D_low": 0.8347330309530077,
+            "p_D_low": 0.40386803950109185,
+            "wald_joint": 13.779098901925284,
+            "p_joint": 0.0010183725644275527,
+            "ci_block_boot_D_high": [
+              -0.2662584418914865,
+              2.98976781048921e-16
+            ],
+            "ci_block_boot_D_low": [
+              -0.03642095412100621,
+              0.1086456203118468
+            ],
+            "n_boot": 300,
+            "r2": 0.10584004203054631,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 0.0010183725644275527
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.04080139985424236,
+            "se_cluster": 0.011722373858705015,
+            "t": 3.4806431142735916,
+            "p": 0.0005002115116476968,
+            "ci_cluster": [
+              0.017825547091180532,
+              0.06377725261730419
+            ],
+            "ci_block_boot": [
+              -0.015442468044152228,
+              0.07928367687792927
+            ],
+            "n_boot": 300,
+            "r2": 0.0849772999047036,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 0.0007503172674715453
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 1716,
+            "eigenvalues": [
+              1.412329311066443,
+              1.0402328482170273,
+              0.8353865435032961,
+              0.7120512972132343
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 1716,
+          "n_weeks": 156,
+          "n_industries": 11
+        }
+      }
+    }
+  },
+  "conclusions": {
+    "IDX-0": "See per-segment/H coefficients; no claim across segments.",
+    "IDX-1/IDX-2/IDX-2R": "Untestable (PIT constituents unavailable)",
+    "IDX-3": "Bidirectional residual reversal test; see per-segment/H coefficients.",
+    "IDX-V": "Vol120 tercile interaction; see per-segment/H coefficients."
+  }
+}

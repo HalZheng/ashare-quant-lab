@@ -1,0 +1,163 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T10:36:44",
+    "spec": "SPEC-v1.4.md",
+    "code_version": "aql.etf_audit.v1.4.0",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.etf_audit",
+    "role": "P4 ETF execution fidelity readiness audit",
+    "status": "P4 not triggered: Module B/D are Tier C descriptive and Module C is exploratory; no index-level signal passes G-P. Audit prepared for future implementation validation.",
+    "limitations": [
+      "Free Sina ETF daily has raw price OHLCV only; NAV, premium/discount, fund dividends, fee schedules and AUM are not available -> premium/discount and true account NAV not computed.",
+      "Tracking error compares ETF price return to index total return, so dividend gap is included; use as a conservative upper bound.",
+      "ETF execution layer (T+1 open, premium skip, lot size, fees, dividend tax) is deferred until an index-level signal passes G-P."
+    ]
+  },
+  "etfs": {
+    "510300": {
+      "meta": {
+        "name": "华泰柏瑞沪深300ETF",
+        "tracked": "000300",
+        "listing": "2012-05-28"
+      },
+      "stats": {
+        "rows": 3545,
+        "start": "2012-05-28",
+        "end": "2026-12-25",
+        "missing_ohlc": 0,
+        "zero_volume_days": 0,
+        "adv20_median_cny": 1697519613.75,
+        "adv20_last_cny": 7060174525.7,
+        "annualized_vol": 0.21651425439798946,
+        "max_drawdown_price": -0.46306068601583106,
+        "total_return_price": 0.5276497695852536,
+        "note": "Sina ETF daily is raw price (no dividend adjustment, no NAV/premium); amount unit from Sina as-is"
+      },
+      "tracking": {
+        "n_overlap_days": 3544,
+        "ann_tracking_error": 0.04543218493091788,
+        "ann_tracking_error_trimmed": 0.04543218493091788,
+        "n_price_discontinuity_days_gt15pct": 0,
+        "price_discontinuity_days": [],
+        "mean_daily_diff": -8.214448127538988e-05,
+        "corr": 0.9778862378862534,
+        "cum_etf_price_return": 0.5276497695852536,
+        "cum_index_total_return": 1.0982143811624518,
+        "note": "ETF raw price return (no dividend/split adjustment) vs index total return; TE includes dividend gap and share-split/premium episodes; trimmed TE excludes |diff|>15% days"
+      }
+    },
+    "510500": {
+      "meta": {
+        "name": "南方中证500ETF",
+        "tracked": "000905",
+        "listing": "2013-02-06"
+      },
+      "stats": {
+        "rows": 3348,
+        "start": "2013-03-15",
+        "end": "2026-12-25",
+        "missing_ohlc": 0,
+        "zero_volume_days": 0,
+        "adv20_median_cny": 1087814135.225,
+        "adv20_last_cny": 3726457572.2,
+        "annualized_vol": 0.7173899420678186,
+        "max_drawdown_price": -0.6327350427350427,
+        "total_return_price": 5.5618556701030935,
+        "note": "Sina ETF daily is raw price (no dividend adjustment, no NAV/premium); amount unit from Sina as-is"
+      },
+      "tracking": {
+        "n_overlap_days": 3347,
+        "ann_tracking_error": 0.6766666976584145,
+        "ann_tracking_error_trimmed": 0.0664797694664478,
+        "n_price_discontinuity_days_gt15pct": 1,
+        "price_discontinuity_days": [
+          {
+            "date": "2015-04-15",
+            "close_etf": 7.818,
+            "close_idx": 8403.43
+          }
+        ],
+        "mean_daily_diff": 0.0007153894497782758,
+        "corr": 0.3323308124736894,
+        "cum_etf_price_return": 5.5618556701030935,
+        "cum_index_total_return": 1.168613874091811,
+        "note": "ETF raw price return (no dividend/split adjustment) vs index total return; TE includes dividend gap and share-split/premium episodes; trimmed TE excludes |diff|>15% days"
+      }
+    },
+    "512100": {
+      "meta": {
+        "name": "南方中证1000ETF",
+        "tracked": "000852",
+        "listing": "2016-09-29"
+      },
+      "stats": {
+        "rows": 2464,
+        "start": "2016-11-04",
+        "end": "2026-12-25",
+        "missing_ohlc": 0,
+        "zero_volume_days": 0,
+        "adv20_median_cny": 191472841.47500002,
+        "adv20_last_cny": 4776916103.6,
+        "annualized_vol": 0.6039164264628248,
+        "max_drawdown_price": -0.5097276264591439,
+        "total_return_price": 1.4220000000000002,
+        "note": "Sina ETF daily is raw price (no dividend adjustment, no NAV/premium); amount unit from Sina as-is"
+      },
+      "tracking": {
+        "n_overlap_days": 2463,
+        "ann_tracking_error": 0.5507171886094394,
+        "ann_tracking_error_trimmed": 0.042738481418045815,
+        "n_price_discontinuity_days_gt15pct": 1,
+        "price_discontinuity_days": [
+          {
+            "date": "2022-09-05",
+            "close_etf": 2.713,
+            "close_idx": 7515.83
+          }
+        ],
+        "mean_daily_diff": 0.0007922275347373237,
+        "corr": 0.41054299562189744,
+        "cum_etf_price_return": 1.4220000000000002,
+        "cum_index_total_return": -0.26941492071038065,
+        "note": "ETF raw price return (no dividend/split adjustment) vs index total return; TE includes dividend gap and share-split/premium episodes; trimmed TE excludes |diff|>15% days"
+      }
+    },
+    "512890": {
+      "meta": {
+        "name": "华泰柏瑞中证红利低波ETF",
+        "tracked": "H30269",
+        "listing": "2019-01-18"
+      },
+      "stats": {
+        "rows": 1924,
+        "start": "2019-01-18",
+        "end": "2026-12-25",
+        "missing_ohlc": 0,
+        "zero_volume_days": 0,
+        "adv20_median_cny": 21095931.975,
+        "adv20_last_cny": 700463865.7,
+        "annualized_vol": 0.24464384631882993,
+        "max_drawdown_price": -0.5826283135927806,
+        "total_return_price": 0.24626121635094722,
+        "note": "Sina ETF daily is raw price (no dividend adjustment, no NAV/premium); amount unit from Sina as-is"
+      },
+      "tracking": {
+        "n_overlap_days": 1923,
+        "ann_tracking_error": 0.1776744018047084,
+        "ann_tracking_error_trimmed": 0.03360561062848011,
+        "n_price_discontinuity_days_gt15pct": 1,
+        "price_discontinuity_days": [
+          {
+            "date": "2021-10-25",
+            "close_etf": 0.801,
+            "close_idx": 15467.75
+          }
+        ],
+        "mean_daily_diff": -0.0002080014355561726,
+        "corr": 0.6876146401618594,
+        "cum_etf_price_return": 0.24626121635094722,
+        "cum_index_total_return": 1.2808446613894944,
+        "note": "ETF raw price return (no dividend/split adjustment) vs index total return; TE includes dividend gap and share-split/premium episodes; trimmed TE excludes |diff|>15% days"
+      }
+    }
+  }
+}
