@@ -1,0 +1,517 @@
+{
+  "study_version": "r3_mechanism_v1",
+  "code_version": "aql.r3_mechanism.v1.0.0",
+  "created_at": "2026-12-28T17:40:53",
+  "rules_priority": "SPEC-v1.6.1.md > SPEC-v1.6.md > SPEC-v1.5.md > SPEC-v1.4.md > SPEC-v1.3.md > SPEC-v1.2.md §2 > SPEC.md",
+  "baseline": {
+    "variant": "H3-MR-L",
+    "h": 60,
+    "P_main": 20000.0,
+    "max_positions_main": 10,
+    "P_alt": 10000.0,
+    "max_positions_alt": 20,
+    "initial_cash": 200000.0,
+    "git_baseline": "commit 351f024 + 主会话未提交的 v1.6.1 收口改动（工作区保持未提交）",
+    "frozen_unchanged": "不修改任何 SPEC、冻结面板、封存件、旧报告；不自行封存新预注册；不运行封存件/写旧目录的模块"
+  },
+  "stats": {
+    "n_boot": 10000,
+    "seed": 42,
+    "cluster": "week_id（信号周整簇重采样）",
+    "paired_diff": "R3-A：逐笔 ΔE_hurdle = 规则 E_hurdle − B-Hold75 E_hurdle（未触发 Δ=0 留在分母），按 week_id 聚类自助法",
+    "two_group_diff": "R3-B/R3-C：组 A − 组 B 的均值差；两组各自在组内按 week_id 整簇重采样后相减（10,000 次，种子 42）",
+    "p_two_sided": "min(1, 2 × (min(P(Δ>0), P(Δ<0)) + 1/n_boot))（全篇统一；若自助分布全部恰为 0 则记 1）",
+    "multiple_testing": "Holm（族内 FWER）与 BH-FDR（族内）；主族 3、次族 6、B 12、C 4 各自族内校正；另给 A 合并 9 与全 25 合并 Holm 敏感性列",
+    "no_ols_pvalue": "严禁用一维周聚类 OLS p 值下结论（重叠周假阳性 40%–55%）"
+  },
+  "r3a": {
+    "h_min": 20,
+    "h_max": 75,
+    "eval_h_start": 19,
+    "eval_h_end": 74,
+    "eval_rule": "第 h=19..74 个持有日收盘评估：收盘复权价 ≥ k × P_high60；次日开盘卖；第 75 个持有日收盘无条件卖出剩余（收盘跌停顺延同冻结 timeout_exit）",
+    "p_high60": "信号日（含）往前 60 根 bar 的最高复权最高价 max(adj_high)",
+    "k_values": [
+      0.99,
+      1.0
+    ],
+    "k_main": 0.99,
+    "k_alt": 1.0,
+    "fracs": {
+      "F050": 0.5,
+      "F033": 0.3333333333333333,
+      "F025": 0.25
+    },
+    "entry_lot": "S0 = floor(P / (entry_open_raw * 100)) * 100",
+    "partial_rule": "同一持仓批次最多部分止盈一次：首次触发后进入待卖出队列；S1 = floor(S0 × frac / 100) × 100（拆腿法，腿2 = S0 − S1，余数股归腿2）；S1<=0 或 S1>=S0 记 PARTIAL_SKIPPED_LOT 并全部持有至 H_max",
+    "pending_queue_rule": "待卖出队列优先：触发后第一个可卖日（has_bar 且非跌停开盘）开盘卖腿1；若到 H_max 到期收盘仍未成交，则到期收盘一次卖光全部剩余（待卖单并入到期，绝不超卖）",
+    "hurdle_partial": "hurdle = 0.10/360 × (S1/S0×hd1 + S2/S0×hd2)（资金加权持有天数；等价于两腿 E_hurdle 的加权和）",
+    "basis_primary": "NAV_account（合并 CA 缓存，H3 交易 CA 覆盖 100%）",
+    "basis_parallel": "NAV_adj 价格口径（与 R2 实验室衔接；注明 2 笔送转交易会失真）",
+    "baselines": {
+      "B-Hold75": "同买入信号、同 [20,75] 边界但从不部分止盈，固定持有到第 75 个持有日收盘（主对照）",
+      "B-Hold60": "冻结默认基线（业务参考对照）"
+    },
+    "account_rules": "C=20万；闲置现金按 10%/242 日复利；部分止盈回笼现金立即回池；同股清仓前始终占 1 个槽位；同日新信号按 (float_mcap, code) 排序；超槽/现金不足跳过记 MAX_POSITIONS / CASH_INSUFFICIENT",
+    "nonoverlap": "按时间顺序贪心抽取互不重叠信号周：相邻选中周 week_idx 间隔 ≥ 12 周（≈60 交易日），重算 ΔE 均值",
+    "h2_wide_check": "描述性扩池复核：k=0.99、frac=0.50、信号级 P=1万、价格口径（NAV_adj），对 H2 自己的 B-Hold75 配对 ΔE；不占正式检验名额",
+    "clue_strong_criteria": [
+      "主档 frac=50% 对 B-Hold75 的 ΔE 点估计 >0 且主族 3 个 Holm p<0.05 且合并 9 个 Holm p<0.10",
+      "平台性：三个比例（25%/33%/50%）对 B-Hold75 的 ΔE 点估计全部 >0",
+      "H2 宽池同规则 ΔE 点估计 >0",
+      "非重叠复核 ΔE 均值 >0",
+      "账户（P=2万）：年化不低于 B-Hold75（降幅 ≤0.2pp 视为打平）且 MDD_NAV 不比 B-Hold60 基线深超过 2pp 且八项底线全过"
+    ],
+    "risk_buffer_criteria": "收益增强未达 Clue-Strong 时单列：某比例在 P=2万 账户上相对 B-Hold60 MDD_NAV 改善（变浅）≥2pp 且综合年化下降 ≤0.5pp 且八项底线全过",
+    "tolerances": {
+      "cagr_vs_B75_pp": 0.2,
+      "mdd_vs_B60_pp": 2.0,
+      "risk_mdd_improve_pp": 2.0,
+      "risk_cagr_drop_pp": 0.5
+    },
+    "classify_labels": [
+      "Clue-Strong",
+      "Risk-Buffer Clue",
+      "Clue-Weak",
+      "Not Supported"
+    ]
+  },
+  "r3b": {
+    "variables": {
+      "V1_MarketRegime": "沪深300全收益（H00300）当日收盘 > 过去 200 个交易日收盘均值（MA200，min_periods=200）→ ABOVE，否则 BELOW；历史不足 200 日记 NA（fail-closed，不入两组比较）",
+      "V2_NewLow60": "H00300 当日收盘 ≤ 过去 60 个交易日（含当日）最低收盘 → AT_60D_LOW，否则 ABOVE_60D_LOW；不足 60 日记 NA",
+      "V3_PriorTrigGap": "以冻结 H3-MR-L 广度触发周序列（module_a_breadth.csv：oversold_ratio≥0.10 且 reversal_ratio≥0.40，35 周）为全市场统一时钟；信号周距上一次触发周的交易日间隔 ≤20 → REPEAT_20D，否则 FRESH_GAP（无历史触发归 FRESH_GAP）"
+    },
+    "groups": {
+      "V1_MarketRegime": [
+        "ABOVE",
+        "BELOW"
+      ],
+      "V2_NewLow60": [
+        "AT_60D_LOW",
+        "ABOVE_60D_LOW"
+      ],
+      "V3_PriorTrigGap": [
+        "REPEAT_20D",
+        "FRESH_GAP"
+      ]
+    },
+    "metric": "每笔信号在冻结固定持有 H 下的 E_hurdle = net − 0.10×holding_days/360（冻结事件表 net，价格口径，P=1万）；并列 E_main",
+    "tests": "3 变量 × 2 池（H3-MR-L、H2）× 2 持有期（H=60 主、H=45 确认）= 12 个检验；12 个 p 值合并 Holm 与 BH-FDR",
+    "underpowered": "任一组独立周 <10 → 该检验标 Underpowered-Layer，仍给点估计但不得评为线索",
+    "yearly_ex2024": "H3-MR-L 分自然年列两组笔数与平均 E_hurdle（只描述不给 p）；剔除 2024 年（ex-2024）重算方向，方向不反转=同号或零",
+    "clue_criteria": "同一变量 H60 两池方向一致；两组独立周均 ≥10；12 检验合并 Holm p_adj<0.05（H60 两池检验）；H45 两池同号；H3-MR-L ex-2024 方向不反转",
+    "hard_prohibition": "严禁把分组条件变成过滤器跑账户回测、严禁展示『加过滤后年化/回撤提升多少』",
+    "classify_labels": [
+      "Regime-Clue",
+      "Regime-Not Supported",
+      "Underpowered"
+    ]
+  },
+  "r3c": {
+    "dd60": "信号日 adj_close / 信号日（含）往前 60 根 bar 最高 adj_close − 1（≤0，越负跌得越深）",
+    "cutpoint_rule": "numpy.percentile(dd60_h3_h60_85, [33.3333, 66.6667])；切点数值在本快照锁定后写入 protocol_snapshot.json；H2 沿用 H3 同一对切点数值",
+    "buckets": "浅跌档：DD60 > 上切点；中跌档：两切点之间；深跌档：DD60 ≤ 下切点",
+    "tests": "2 池 × 2 持有期（H60 主、H45 确认）的『深跌档平均 E_hurdle − 浅跌档平均 E_hurdle』= 4 个检验，合并 Holm 校正",
+    "criterion": "H3 与 H2 在 H60 主口径下『深−浅』均 >0 且两池 H60 合并 Holm p<0.05 且 H45 两池同号 → Monotonic-Support；否则 Not Confirmed",
+    "classify_labels": [
+      "Monotonic-Support",
+      "Not Confirmed"
+    ]
+  },
+  "planned_tests": [
+    {
+      "test_id": "A_MAIN_P20000_K099_F050",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.5000、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_MAIN_P20000_K099_F033",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.3333、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_MAIN_P20000_K099_F025",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.2500、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F050",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.5000、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F033",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.3333、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F025",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.2500、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F050",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.5000、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F033",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.3333、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F025",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.2500、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      }
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H3",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H3",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H2",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H2",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "B_V2_NewLow60_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H3",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V2_NewLow60_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H3",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "B_V2_NewLow60_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H2",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V2_NewLow60_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H2",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H3",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H3",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H2",
+        "h": 60
+      }
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H2",
+        "h": 45
+      }
+    },
+    {
+      "test_id": "C_H3_H60",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "pool_key": "H3",
+        "h": 60,
+        "buckets": "DEEP − SHALLOW"
+      }
+    },
+    {
+      "test_id": "C_H3_H45",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "pool_key": "H3",
+        "h": 45,
+        "buckets": "DEEP − SHALLOW"
+      }
+    },
+    {
+      "test_id": "C_H2_H60",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "pool_key": "H2",
+        "h": 60,
+        "buckets": "DEEP − SHALLOW"
+      }
+    },
+    {
+      "test_id": "C_H2_H45",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "pool_key": "H2",
+        "h": 45,
+        "buckets": "DEEP − SHALLOW"
+      }
+    }
+  ],
+  "ledger_policy": "planned_ledger 长度必须严格等于 25；改阈值/比例/持有期/切点再试必须追加进 extra_ledger 并在 all_tests 上重算合并校正；代码 bug 重跑更新原记录并在 rerun_notes 说明；不得悄悄删掉没跑出好结果的格子"
+}

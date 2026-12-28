@@ -1,13 +1,13 @@
 {
   "meta": {
-    "generated_at": "2026-12-28T16:36:21",
+    "generated_at": "2026-12-28T17:42:25",
     "spec": "SPEC-v1.5.md §7.1 R0-2",
     "code_version": "aql.golden_check.v1.0.0",
     "root": "D:\\Code\\WorkSpace\\ashare-quant-lab",
     "skip_rerun": false,
     "float_tol": 1e-09,
     "reproduce": ".venv/Scripts/python.exe -m aql.analysis.golden_check",
-    "runtime_seconds": 57.1
+    "runtime_seconds": 56.3
   },
   "sha_checks": [
     {
@@ -193,7 +193,7 @@
   ],
   "rerun": {
     "performed": true,
-    "runtime_seconds": 56.3,
+    "runtime_seconds": 55.5,
     "sections": {
       "data_quality": {
         "n_compared": 96,

@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-28T17:40:53",
+  "study_version": "r3_mechanism_v1",
+  "code_version": "aql.r3_mechanism.v1.0.0",
+  "protocol_sha256": "45733dfd4a297ed2cd0324c295c05cd8595d71150756fbda0b62f92519f40e10",
+  "files": {
+    "protocol_spec_before_run.json": "1228ef63ac9d3dbcf341207ba842372dc0049662873e84adb02e77dcb3786edb",
+    "protocol_snapshot.json": "45733dfd4a297ed2cd0324c295c05cd8595d71150756fbda0b62f92519f40e10",
+    "r3_summary.json": "a81ed202507f5ad3f9b5277f4da8f1e6aee2b5f8b934402fcf588c331d62268e",
+    "r3_report.md": "781a6fd68d341b4231718a05434347321012d5c8a17d33c6ef800fd99b8d2650",
+    "r3_pairs.parquet": "0552ef23def3ebafc80f78883ad69d61c1f43e8904291ba18cd375d5ff5ceaa0",
+    "r3_regime_layers.parquet": "8052d2a11409519891c01021c166015f2a22ca0c9a309150e0876bd7e032ab26",
+    "r3_dd_layers.parquet": "c839d66663bb1031a889da89470b28a8c5d1d47c1bf7da9e899153fe06b9812b"
+  }
+}

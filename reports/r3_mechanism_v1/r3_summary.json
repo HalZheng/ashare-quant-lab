@@ -1,0 +1,4181 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T17:40:53",
+    "study_version": "r3_mechanism_v1",
+    "code_version": "aql.r3_mechanism.v1.0.0",
+    "spec": "SPEC-v1.6.1.md > SPEC-v1.6.md §5/§6/§9；本轮纯离线探索，不改规则/不封存",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.r3_mechanism --out-dir reports/r3_mechanism_v1",
+    "n_boot": 10000,
+    "seed": 42,
+    "runtime_seconds_before_verify": 9.8,
+    "runtime_seconds": 92.4
+  },
+  "integrity": {
+    "panel_parquet": {
+      "path": "data/stocks/panel.parquet",
+      "sha256_actual": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "sha256_expected": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "match": true
+    },
+    "frozen_manifest": {
+      "path": "reports/osratio_prereg/frozen_manifest.json",
+      "sha256_actual": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "sha256_expected": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "match": true
+    },
+    "all_match": true,
+    "old_reports_read_only": true,
+    "no_git_commit": true
+  },
+  "protocol_sha256": "45733dfd4a297ed2cd0324c295c05cd8595d71150756fbda0b62f92519f40e10",
+  "protocol_spec_before_run_sha256": "1228ef63ac9d3dbcf341207ba842372dc0049662873e84adb02e77dcb3786edb",
+  "protocol": {
+    "spec_before_run_path": "reports\\r3_mechanism_v1\\protocol_spec_before_run.json",
+    "spec_before_run_sha256": "1228ef63ac9d3dbcf341207ba842372dc0049662873e84adb02e77dcb3786edb",
+    "snapshot_path": "reports\\r3_mechanism_v1\\protocol_snapshot.json",
+    "protocol_sha256": "45733dfd4a297ed2cd0324c295c05cd8595d71150756fbda0b62f92519f40e10",
+    "cutpoints": {
+      "low_33_3333pct": -0.34394946253400654,
+      "high_66_6667pct": -0.2867892394962581
+    }
+  },
+  "baseline_selfcheck": {
+    "events": {
+      "h3_mr_l_h60_n": 85,
+      "h3_mr_l_h60_weeks": 35,
+      "h3_mr_l_h60_codes": 80,
+      "h2_h60_n": 4232,
+      "expected": {
+        "h3": 85,
+        "h3_weeks": 35,
+        "h2": 4232
+      },
+      "pass": true
+    },
+    "anchors": {
+      "v16_anchors": {
+        "P20000": {
+          "json": {
+            "cagr_nav": 0.1301722548024098,
+            "mdd_nav": -0.08008962553797605,
+            "mean_E_hurdle": 0.13335022217271333,
+            "win_hurdle": 0.6753246753246753,
+            "n_trades": 77,
+            "payoff": 2.655142718433151,
+            "profit_factor": 6.233813338930006,
+            "trades_per_year": 4.529411764705882,
+            "n_clusters_signal": 35,
+            "n_clusters": 32,
+            "u": 0.12131009699321046
+          },
+          "reference": {
+            "cagr_nav": 0.1302,
+            "mdd_nav": -0.0801,
+            "mean_E_hurdle": 0.1334,
+            "win_hurdle": 0.6753,
+            "n_trades": 77
+          },
+          "diffs": {
+            "cagr_nav": -2.7745197590217652e-05,
+            "mdd_nav": 1.0374462023954312e-05,
+            "mean_E_hurdle": -4.9777827286656695e-05,
+            "win_hurdle": 2.467532467531619e-05
+          },
+          "pass": true
+        },
+        "P10000": {
+          "json": {
+            "cagr_nav": 0.11866507859570175,
+            "mdd_nav": -0.03908415887740402,
+            "mean_E_hurdle": 0.12255912531104037,
+            "win_hurdle": 0.6352941176470588,
+            "n_trades": 85,
+            "payoff": 2.6437492323711496,
+            "profit_factor": 5.105170931475323,
+            "trades_per_year": 5.0,
+            "n_clusters_signal": 35,
+            "n_clusters": 35,
+            "u": 0.0646060341901067
+          },
+          "reference": {
+            "cagr_nav": 0.1187,
+            "mdd_nav": -0.0391,
+            "mean_E_hurdle": 0.1226,
+            "win_hurdle": 0.6353,
+            "n_trades": 85
+          },
+          "diffs": {
+            "cagr_nav": -3.4921404298254854e-05,
+            "mdd_nav": 1.5841122595984525e-05,
+            "mean_E_hurdle": -4.087468895963564e-05,
+            "win_hurdle": -5.882352941188884e-06
+          },
+          "pass": true
+        }
+      },
+      "p2_crosscheck": {
+        "rows_P20000_matches_v16": true,
+        "summary_p2_matches_v16": true,
+        "rows_P20000": {
+          "cagr_nav": 0.1301722548024098,
+          "mdd_nav": -0.08008962553797605,
+          "mean_E_hurdle": 0.13335022217271333,
+          "win_hurdle": 0.6753246753246753,
+          "n_trades": 77,
+          "trades_per_year": 4.529411764705882,
+          "n_clusters_signal": 35,
+          "u": 0.12131009699321046
+        },
+        "pass": true
+      },
+      "pass": true
+    },
+    "account_sim_rerun": {
+      "B60_P20000": {
+        "n_trades": 77,
+        "skip_reasons": {
+          "MAX_POSITIONS": 8
+        },
+        "cagr_nav": 0.13017225480241312,
+        "mdd_nav": -0.08008962553797472,
+        "mean_E_hurdle": 0.13335022217271333,
+        "win_hurdle": 0.6753246753246753,
+        "total_pnl": 227245.05339,
+        "dividends_net_total": 2345.4,
+        "total_fees": 4049.8466099999996,
+        "diffs_vs_v16": {
+          "cagr_nav": 3.3306690738754696e-15,
+          "mdd_nav": 1.3322676295501878e-15,
+          "mean_E_hurdle": 0.0,
+          "win_hurdle": 0.0,
+          "n_trades": 0
+        },
+        "skip_reasons_match_pgrid": true,
+        "pnl_dividends_match_pgrid": true,
+        "pass": true
+      },
+      "B60_P20000_adj": {
+        "total_pnl": 212130.59191,
+        "pgrid_total_pnl": 212130.59191,
+        "pass": true,
+        "n_trades": 77
+      },
+      "B60_P10000": {
+        "n_trades": 85,
+        "skip_reasons": {},
+        "cagr_nav": 0.11866507859570508,
+        "mdd_nav": -0.03908415887740213,
+        "mean_E_hurdle": 0.12255912531104037,
+        "win_hurdle": 0.6352941176470588,
+        "total_pnl": 113412.81176,
+        "dividends_net_total": 1143.0,
+        "total_fees": 2582.188239999999,
+        "diffs_vs_v16": {
+          "cagr_nav": 3.3306690738754696e-15,
+          "mdd_nav": 1.887379141862766e-15,
+          "mean_E_hurdle": 0.0,
+          "win_hurdle": 0.0,
+          "n_trades": 0
+        },
+        "skip_reasons_match_pgrid": true,
+        "pnl_dividends_match_pgrid": true,
+        "pass": true
+      },
+      "B60_P10000_adj": {
+        "total_pnl": 105947.43639999999,
+        "pgrid_total_pnl": 105947.43639999999,
+        "pass": true,
+        "n_trades": 85
+      },
+      "price_basis_B60_vs_events": {
+        "max_abs_net_diff": 1.1102230246251565e-16,
+        "holding_days_mismatch": 0,
+        "shares_mismatch": 0,
+        "buy_fee_max_abs_diff": 0.0,
+        "pass": true
+      }
+    },
+    "all_pass": true
+  },
+  "planned_ledger": [
+    {
+      "test_id": "A_MAIN_P20000_K099_F050",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.5000、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.3012,
+      "p_bh_family": 0.1298,
+      "p_holm_a9": 0.9036000000000001,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.0124019747264449,
+      "ci95": [
+        -0.0025355401443847387,
+        0.02814019178705278
+      ],
+      "p_raw": 0.1004,
+      "p_gt0": 0.9499,
+      "n_triggered": 15,
+      "n_partial_executed": 15,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.01277110548165511,
+      "adj_parallel_estimate": 0.012512108067549831,
+      "adj_parallel_p_raw": 0.09620000000000001
+    },
+    {
+      "test_id": "A_MAIN_P20000_K099_F033",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.3333、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.3012,
+      "p_bh_family": 0.1298,
+      "p_holm_a9": 0.9036000000000001,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.0079990391284648,
+      "ci95": [
+        -0.0017598730650607815,
+        0.01831836505043036
+      ],
+      "p_raw": 0.1072,
+      "p_gt0": 0.9465,
+      "n_triggered": 15,
+      "n_partial_executed": 15,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.008195181795284365,
+      "adj_parallel_estimate": 0.008074282511210215,
+      "adj_parallel_p_raw": 0.10120000000000001
+    },
+    {
+      "test_id": "A_MAIN_P20000_K099_F025",
+      "substudy": "R3-A",
+      "family": "A_main",
+      "family_correction": "A_main",
+      "description": "R3-A 主族：k=0.99、frac=0.2500、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.3012,
+      "p_bh_family": 0.1298,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.005818525200509347,
+      "ci95": [
+        -0.00165024568361343,
+        0.013713143845328568
+      ],
+      "p_raw": 0.1298,
+      "p_gt0": 0.9352,
+      "n_triggered": 15,
+      "n_partial_executed": 15,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.006324282837802662,
+      "adj_parallel_estimate": 0.0058708601380486215,
+      "adj_parallel_p_raw": 0.125
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F050",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.5000、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.011549521815320356,
+      "ci95": [
+        -0.004132037908094499,
+        0.027842990226784544
+      ],
+      "p_raw": 0.14500000000000002,
+      "p_gt0": 0.9276,
+      "n_triggered": 15,
+      "n_partial_executed": 15,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.012360115974211576,
+      "adj_parallel_estimate": 0.011660498482500782,
+      "adj_parallel_p_raw": 0.14
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F033",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.3333、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.007391322156480189,
+      "ci95": [
+        -0.002650702790737028,
+        0.01793359251643988
+      ],
+      "p_raw": 0.1472,
+      "p_gt0": 0.9265,
+      "n_triggered": 15,
+      "n_partial_executed": 15,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.007616017516362223,
+      "adj_parallel_estimate": 0.007465306601267138,
+      "adj_parallel_p_raw": 0.1424
+    },
+    {
+      "test_id": "A_SECA_P10000_K099_F025",
+      "substudy": "R3-A",
+      "family": "A_secA",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族A：k=0.99、frac=0.2500、信号级 P=1万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2208,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.005478670488480908,
+      "ci95": [
+        -0.0015368610508138595,
+        0.01336338883532349
+      ],
+      "p_raw": 0.133,
+      "p_gt0": 0.9336,
+      "n_triggered": 15,
+      "n_partial_executed": 14,
+      "n_partial_skipped_lot": 1,
+      "nonoverlap_mean_delta": 0.0067698466814871735,
+      "adj_parallel_estimate": 0.005515662710874383,
+      "adj_parallel_p_raw": 0.13
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F050",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.5000、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.5,
+        "frac_key": "F050",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2457,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.008893695919039822,
+      "ci95": [
+        -0.004980031659973127,
+        0.023447685560662384
+      ],
+      "p_raw": 0.2132,
+      "p_gt0": 0.8935,
+      "n_triggered": 14,
+      "n_partial_executed": 14,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.011786965401623727,
+      "adj_parallel_estimate": 0.009003829260144751,
+      "adj_parallel_p_raw": 0.2068
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F033",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.3333、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.2457,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.0057983896125337765,
+      "ci95": [
+        -0.0033112400041178805,
+        0.015393919947550861
+      ],
+      "p_raw": 0.2184,
+      "p_gt0": 0.8909,
+      "n_triggered": 14,
+      "n_partial_executed": 14,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.007562520315264193,
+      "adj_parallel_estimate": 0.005873632995279189,
+      "adj_parallel_p_raw": 0.2104
+    },
+    {
+      "test_id": "A_SECB_P20000_K100_F025",
+      "substudy": "R3-A",
+      "family": "A_secB",
+      "family_correction": "A_secondary",
+      "description": "R3-A 次族B：k=1.00、frac=0.2500、信号级 P=2万 对 B-Hold75 的逐笔配对 ΔE_hurdle（NAV_account 口径）",
+      "pool": "H3-MR-L",
+      "h": null,
+      "params": {
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.25,
+        "frac_key": "F025",
+        "baseline": "B-Hold75"
+      },
+      "p_holm_family": 0.798,
+      "p_bh_family": 0.25799999999999995,
+      "p_holm_a9": 0.9086,
+      "p_bh_a9": 0.25799999999999995,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_events": 85,
+      "n_clusters": 35,
+      "estimate": 0.00406588157263869,
+      "ci95": [
+        -0.002942501928777486,
+        0.011402016968674015
+      ],
+      "p_raw": 0.25799999999999995,
+      "p_gt0": 0.8711,
+      "n_triggered": 14,
+      "n_partial_executed": 14,
+      "n_partial_skipped_lot": 0,
+      "nonoverlap_mean_delta": 0.005832212797786971,
+      "adj_parallel_estimate": 0.004118216510177964,
+      "adj_parallel_p_raw": 0.25179999999999997
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H3",
+        "h": 60
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.7839272727272728,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 26,
+      "n_b": 53,
+      "weeks_a": 10,
+      "weeks_b": 23,
+      "mean_a": 0.08115239594445081,
+      "mean_b": 0.11215655977917004,
+      "estimate": -0.031004163834719226,
+      "ci95": [
+        -0.18803390533408962,
+        0.12731725601638796
+      ],
+      "p_raw": 0.7178,
+      "p_gt0": 0.3588
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H3",
+        "h": 45
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.6761999999999999,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 26,
+      "n_b": 53,
+      "weeks_a": 10,
+      "weeks_b": 23,
+      "mean_a": 0.04814205587913271,
+      "mean_b": 0.09486828921569737,
+      "estimate": -0.046726233336564664,
+      "ci95": [
+        -0.15051340343481717,
+        0.06262515768377502
+      ],
+      "p_raw": 0.3896,
+      "p_gt0": 0.1947
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H2",
+        "h": 60
+      },
+      "p_holm_family": 0.1134,
+      "p_bh_family": 0.0378,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.2646,
+      "flags": [],
+      "n_a": 999,
+      "n_b": 3180,
+      "weeks_a": 108,
+      "weeks_b": 153,
+      "mean_a": 0.03314580831436813,
+      "mean_b": 0.13688356223932896,
+      "estimate": -0.10373775392496083,
+      "ci95": [
+        -0.16943248940680278,
+        -0.021206147047712738
+      ],
+      "p_raw": 0.0126,
+      "p_gt0": 0.0062
+    },
+    {
+      "test_id": "B_V1_MarketRegime_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V1_MarketRegime 分层 ABOVE − BELOW 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V1_MarketRegime",
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "pool_key": "H2",
+        "h": 45
+      },
+      "p_holm_family": 0.0418,
+      "p_bh_family": 0.0228,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.0912,
+      "flags": [],
+      "n_a": 1053,
+      "n_b": 3271,
+      "weeks_a": 108,
+      "weeks_b": 158,
+      "mean_a": 0.026096082717607976,
+      "mean_b": 0.10524925325992421,
+      "estimate": -0.07915317054231623,
+      "ci95": [
+        -0.12302280851963654,
+        -0.029269485095283886
+      ],
+      "p_raw": 0.0038,
+      "p_gt0": 0.0018
+    },
+    {
+      "test_id": "B_V2_NewLow60_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H3",
+        "h": 60
+      },
+      "p_holm_family": 0.0024000000000000002,
+      "p_bh_family": 0.0024000000000000002,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.005,
+      "flags": [
+        "Underpowered-Layer"
+      ],
+      "n_a": 2,
+      "n_b": 83,
+      "weeks_a": 1,
+      "weeks_b": 34,
+      "mean_a": -0.09504072380500614,
+      "mean_b": 0.1181641169098291,
+      "estimate": -0.21320484071483525,
+      "ci95": [
+        -0.2912934658593338,
+        -0.13772607489082886
+      ],
+      "p_raw": 0.0002,
+      "p_gt0": 0.0
+    },
+    {
+      "test_id": "B_V2_NewLow60_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H3",
+        "h": 45
+      },
+      "p_holm_family": 0.36,
+      "p_bh_family": 0.10800000000000001,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.8099999999999999,
+      "flags": [
+        "Underpowered-Layer"
+      ],
+      "n_a": 2,
+      "n_b": 83,
+      "weeks_a": 1,
+      "weeks_b": 34,
+      "mean_a": 0.036980150281031646,
+      "mean_b": 0.09043626615145837,
+      "estimate": -0.05345611587042673,
+      "ci95": [
+        -0.1064360098346252,
+        -0.0012782322488615635
+      ],
+      "p_raw": 0.045,
+      "p_gt0": 0.0224
+    },
+    {
+      "test_id": "B_V2_NewLow60_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H2",
+        "h": 60
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.7725333333333333,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 136,
+      "n_b": 4096,
+      "weeks_a": 26,
+      "weeks_b": 243,
+      "mean_a": 0.0642825709653988,
+      "mean_b": 0.11445721579933425,
+      "estimate": -0.05017464483393545,
+      "ci95": [
+        -0.21633367593104788,
+        0.11829668987232309
+      ],
+      "p_raw": 0.5794,
+      "p_gt0": 0.2896
+    },
+    {
+      "test_id": "B_V2_NewLow60_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V2_NewLow60 分层 AT_60D_LOW − ABOVE_60D_LOW 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V2_NewLow60",
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "pool_key": "H2",
+        "h": 45
+      },
+      "p_holm_family": 0.05999999999999999,
+      "p_bh_family": 0.023999999999999997,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.13799999999999998,
+      "flags": [],
+      "n_a": 144,
+      "n_b": 4233,
+      "weeks_a": 26,
+      "weeks_b": 248,
+      "mean_a": 0.005601657724463553,
+      "mean_b": 0.08962101532336474,
+      "estimate": -0.08401935759890118,
+      "ci95": [
+        -0.14157390991583746,
+        -0.025984115332764884
+      ],
+      "p_raw": 0.005999999999999999,
+      "p_gt0": 0.0029
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H3_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H3",
+        "h": 60
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.6761999999999999,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 40,
+      "n_b": 45,
+      "weeks_a": 20,
+      "weeks_b": 15,
+      "mean_a": 0.07948121011683948,
+      "mean_b": 0.14307315224960498,
+      "estimate": -0.0635919421327655,
+      "ci95": [
+        -0.2130531397914677,
+        0.07947470855203394
+      ],
+      "p_raw": 0.4044,
+      "p_gt0": 0.2021
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H3_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H3",
+        "h": 45
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.7839272727272728,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 40,
+      "n_b": 45,
+      "weeks_a": 20,
+      "weeks_b": 15,
+      "mean_a": 0.07964880781497492,
+      "mean_b": 0.09764929063409133,
+      "estimate": -0.018000482819116412,
+      "ci95": [
+        -0.12244419804411885,
+        0.0844869279136492
+      ],
+      "p_raw": 0.7186,
+      "p_gt0": 0.3592
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H2_H60",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H2",
+        "h": 60
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.6761999999999999,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 1343,
+      "n_b": 2889,
+      "weeks_a": 64,
+      "weeks_b": 205,
+      "mean_a": 0.08818916469373543,
+      "mean_b": 0.12430638192512311,
+      "estimate": -0.03611721723138768,
+      "ci95": [
+        -0.1203322463905099,
+        0.05520344566333251
+      ],
+      "p_raw": 0.4508,
+      "p_gt0": 0.2253
+    },
+    {
+      "test_id": "B_V3_PriorTrigGap_H2_H45",
+      "substudy": "R3-B",
+      "family": "B",
+      "family_correction": "B",
+      "description": "R3-B：V3_PriorTrigGap 分层 REPEAT_20D − FRESH_GAP 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "variable": "V3_PriorTrigGap",
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "pool_key": "H2",
+        "h": 45
+      },
+      "p_holm_family": 1.0,
+      "p_bh_family": 0.8348,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 1400,
+      "n_b": 2977,
+      "weeks_a": 68,
+      "weeks_b": 206,
+      "mean_a": 0.09062158699878882,
+      "mean_b": 0.08508638722802195,
+      "estimate": 0.0055351997707668715,
+      "ci95": [
+        -0.05282637215571938,
+        0.0625883549204242
+      ],
+      "p_raw": 0.8348,
+      "p_gt0": 0.5827
+    },
+    {
+      "test_id": "C_H3_H60",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H3-MR-L，H=60，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 60,
+      "params": {
+        "pool_key": "H3",
+        "h": 60,
+        "buckets": "DEEP − SHALLOW"
+      },
+      "p_holm_family": 0.10139999999999999,
+      "p_bh_family": 0.05386666666666667,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.7676,
+      "flags": [],
+      "n_a": 28,
+      "n_b": 28,
+      "weeks_a": 17,
+      "weeks_b": 19,
+      "mean_a": 0.23036438640791,
+      "mean_b": 0.04614987467214419,
+      "estimate": 0.1842145117357658,
+      "ci95": [
+        0.007430705242757486,
+        0.3516810492827915
+      ],
+      "p_raw": 0.0404,
+      "p_gt0": 0.9799
+    },
+    {
+      "test_id": "C_H3_H45",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H3-MR-L，H=45，价格口径）",
+      "pool": "H3-MR-L",
+      "h": 45,
+      "params": {
+        "pool_key": "H3",
+        "h": 45,
+        "buckets": "DEEP − SHALLOW"
+      },
+      "p_holm_family": 0.04,
+      "p_bh_family": 0.04,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.22,
+      "flags": [],
+      "n_a": 28,
+      "n_b": 28,
+      "weeks_a": 17,
+      "weeks_b": 19,
+      "mean_a": 0.17045909928403308,
+      "mean_b": 0.015328744625552072,
+      "estimate": 0.15513035465848102,
+      "ci95": [
+        0.03913513588470957,
+        0.2580427291244603
+      ],
+      "p_raw": 0.01,
+      "p_gt0": 0.9951
+    },
+    {
+      "test_id": "C_H2_H60",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H2，H=60，价格口径）",
+      "pool": "H2",
+      "h": 60,
+      "params": {
+        "pool_key": "H2",
+        "h": 60,
+        "buckets": "DEEP − SHALLOW"
+      },
+      "p_holm_family": 0.1544,
+      "p_bh_family": 0.1544,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 1.0,
+      "flags": [],
+      "n_a": 1420,
+      "n_b": 1777,
+      "weeks_a": 142,
+      "weeks_b": 218,
+      "mean_a": 0.167935874685793,
+      "mean_b": 0.0746552407390698,
+      "estimate": 0.09328063394672319,
+      "ci95": [
+        -0.02035278840644957,
+        0.16381292126416458
+      ],
+      "p_raw": 0.1544,
+      "p_gt0": 0.9229
+    },
+    {
+      "test_id": "C_H2_H45",
+      "substudy": "R3-C",
+      "family": "C",
+      "family_correction": "C",
+      "description": "R3-C：深跌档 − 浅跌档 的平均 E_hurdle 差（池=H2，H=45，价格口径）",
+      "pool": "H2",
+      "h": 45,
+      "params": {
+        "pool_key": "H2",
+        "h": 45,
+        "buckets": "DEEP − SHALLOW"
+      },
+      "p_holm_family": 0.10139999999999999,
+      "p_bh_family": 0.05386666666666667,
+      "p_holm_a9": null,
+      "p_bh_a9": null,
+      "p_holm_all25": 0.6759999999999999,
+      "flags": [],
+      "n_a": 1447,
+      "n_b": 1888,
+      "weeks_a": 142,
+      "weeks_b": 225,
+      "mean_a": 0.12094141214061764,
+      "mean_b": 0.05915675288089572,
+      "estimate": 0.06178465925972192,
+      "ci95": [
+        0.0051385388533762184,
+        0.10011285629403999
+      ],
+      "p_raw": 0.0338,
+      "p_gt0": 0.9832
+    }
+  ],
+  "extra_ledger": [],
+  "rerun_notes": [
+    "首次整跑在报告渲染阶段因 nonoverlap 字段引用 KeyError 中断（当时 25 个检验结果已全部算出，规则参数/阈值/切点均未改变）；修复渲染代码后整条流水线重跑一次，protocol 快照按同一锁定规则重新生成（SHA 以本次为准），25 个检验定义、参数与切点规则未变，不增加检验条目。"
+  ],
+  "r3a": {
+    "basis_primary": "NAV_account",
+    "basis_parallel": "NAV_adj",
+    "signal_level": {
+      "A_MAIN_P20000_K099_F050": {
+        "estimate": 0.0124019747264449,
+        "ci95": [
+          -0.0025355401443847387,
+          0.02814019178705278
+        ],
+        "p_gt0": 0.9499,
+        "p_raw": 0.1004,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.01277110548165511
+        },
+        "adj_parallel": {
+          "estimate": 0.012512108067549831,
+          "ci95": [
+            -0.0023131814657258694,
+            0.02819285332619359
+          ],
+          "p_raw": 0.09620000000000001,
+          "n_events": 85
+        },
+        "test_id": "A_MAIN_P20000_K099_F050",
+        "rule_id": "K099_F050",
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050"
+      },
+      "A_MAIN_P20000_K099_F033": {
+        "estimate": 0.0079990391284648,
+        "ci95": [
+          -0.0017598730650607815,
+          0.01831836505043036
+        ],
+        "p_gt0": 0.9465,
+        "p_raw": 0.1072,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.008195181795284365
+        },
+        "adj_parallel": {
+          "estimate": 0.008074282511210215,
+          "ci95": [
+            -0.001621161753464527,
+            0.01837599641750696
+          ],
+          "p_raw": 0.10120000000000001,
+          "n_events": 85
+        },
+        "test_id": "A_MAIN_P20000_K099_F033",
+        "rule_id": "K099_F033",
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033"
+      },
+      "A_MAIN_P20000_K099_F025": {
+        "estimate": 0.005818525200509347,
+        "ci95": [
+          -0.00165024568361343,
+          0.013713143845328568
+        ],
+        "p_gt0": 0.9352,
+        "p_raw": 0.1298,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.006324282837802662
+        },
+        "adj_parallel": {
+          "estimate": 0.0058708601380486215,
+          "ci95": [
+            -0.0015728901970569152,
+            0.013748055795858525
+          ],
+          "p_raw": 0.125,
+          "n_events": 85
+        },
+        "test_id": "A_MAIN_P20000_K099_F025",
+        "rule_id": "K099_F025",
+        "P": 20000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025"
+      },
+      "A_SECA_P10000_K099_F050": {
+        "estimate": 0.011549521815320356,
+        "ci95": [
+          -0.004132037908094499,
+          0.027842990226784544
+        ],
+        "p_gt0": 0.9276,
+        "p_raw": 0.14500000000000002,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.012360115974211576
+        },
+        "adj_parallel": {
+          "estimate": 0.011660498482500782,
+          "ci95": [
+            -0.0039394053789943975,
+            0.027912033956276547
+          ],
+          "p_raw": 0.14,
+          "n_events": 85
+        },
+        "test_id": "A_SECA_P10000_K099_F050",
+        "rule_id": "K099_F050",
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.5,
+        "frac_key": "F050"
+      },
+      "A_SECA_P10000_K099_F033": {
+        "estimate": 0.007391322156480189,
+        "ci95": [
+          -0.002650702790737028,
+          0.01793359251643988
+        ],
+        "p_gt0": 0.9265,
+        "p_raw": 0.1472,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.007616017516362223
+        },
+        "adj_parallel": {
+          "estimate": 0.007465306601267138,
+          "ci95": [
+            -0.0025282175254223143,
+            0.018000831473902253
+          ],
+          "p_raw": 0.1424,
+          "n_events": 85
+        },
+        "test_id": "A_SECA_P10000_K099_F033",
+        "rule_id": "K099_F033",
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033"
+      },
+      "A_SECA_P10000_K099_F025": {
+        "estimate": 0.005478670488480908,
+        "ci95": [
+          -0.0015368610508138595,
+          0.01336338883532349
+        ],
+        "p_gt0": 0.9336,
+        "p_raw": 0.133,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 15,
+        "n_partial_executed": 14,
+        "n_partial_skipped_lot": 1,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.0067698466814871735
+        },
+        "adj_parallel": {
+          "estimate": 0.005515662710874383,
+          "ci95": [
+            -0.0015000993613627314,
+            0.013376678758709886
+          ],
+          "p_raw": 0.13,
+          "n_events": 85
+        },
+        "test_id": "A_SECA_P10000_K099_F025",
+        "rule_id": "K099_F025",
+        "P": 10000.0,
+        "k": 0.99,
+        "frac": 0.25,
+        "frac_key": "F025"
+      },
+      "A_SECB_P20000_K100_F050": {
+        "estimate": 0.008893695919039822,
+        "ci95": [
+          -0.004980031659973127,
+          0.023447685560662384
+        ],
+        "p_gt0": 0.8935,
+        "p_raw": 0.2132,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 14,
+        "n_partial_executed": 14,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.011786965401623727
+        },
+        "adj_parallel": {
+          "estimate": 0.009003829260144751,
+          "ci95": [
+            -0.0048162891368253675,
+            0.023541045213021444
+          ],
+          "p_raw": 0.2068,
+          "n_events": 85
+        },
+        "test_id": "A_SECB_P20000_K100_F050",
+        "rule_id": "K100_F050",
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.5,
+        "frac_key": "F050"
+      },
+      "A_SECB_P20000_K100_F033": {
+        "estimate": 0.0057983896125337765,
+        "ci95": [
+          -0.0033112400041178805,
+          0.015393919947550861
+        ],
+        "p_gt0": 0.8909,
+        "p_raw": 0.2184,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 14,
+        "n_partial_executed": 14,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.007562520315264193
+        },
+        "adj_parallel": {
+          "estimate": 0.005873632995279189,
+          "ci95": [
+            -0.0032008546390949006,
+            0.015467193668929523
+          ],
+          "p_raw": 0.2104,
+          "n_events": 85
+        },
+        "test_id": "A_SECB_P20000_K100_F033",
+        "rule_id": "K100_F033",
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.3333333333333333,
+        "frac_key": "F033"
+      },
+      "A_SECB_P20000_K100_F025": {
+        "estimate": 0.00406588157263869,
+        "ci95": [
+          -0.002942501928777486,
+          0.011402016968674015
+        ],
+        "p_gt0": 0.8711,
+        "p_raw": 0.25799999999999995,
+        "n_events": 85,
+        "n_excluded": 0,
+        "n_clusters": 35,
+        "n_triggered": 14,
+        "n_partial_executed": 14,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "nonoverlap": {
+          "n_events_selected": 44,
+          "n_weeks_selected": 15,
+          "mean_delta": 0.005832212797786971
+        },
+        "adj_parallel": {
+          "estimate": 0.004118216510177964,
+          "ci95": [
+            -0.0028824552533277996,
+            0.011442130711187791
+          ],
+          "p_raw": 0.25179999999999997,
+          "n_events": 85
+        },
+        "test_id": "A_SECB_P20000_K100_F025",
+        "rule_id": "K100_F025",
+        "P": 20000.0,
+        "k": 1.0,
+        "frac": 0.25,
+        "frac_key": "F025"
+      }
+    },
+    "h2_wide_check": {
+      "estimate": 0.008726811793454607,
+      "ci95": [
+        2.8275971832822407e-05,
+        0.015572651476709902
+      ],
+      "p_gt0": 0.9755,
+      "p_raw": 0.0492,
+      "n_events": 4225,
+      "n_excluded": 7,
+      "n_clusters": 268,
+      "n_triggered": 718,
+      "n_partial_executed": 718,
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0,
+      "rule": "k=0.99, frac=0.50, P=10000, price basis (NAV_adj)",
+      "n_pool_events": 4232,
+      "n_excluded_data_end": 7,
+      "b75_mean_E": 0.07721207046562761,
+      "rule_mean_E": 0.08593888225908221,
+      "triggered_share": 0.16994082840236685
+    },
+    "account_table": {
+      "P20000": {
+        "B60": {
+          "rule": "B60",
+          "n_trades": 77,
+          "trades_per_year": 4.529411764705882,
+          "n_clusters_signal": 35,
+          "n_clusters": 32,
+          "cagr_nav": 0.13017225480241312,
+          "mdd_nav": -0.08008962553797472,
+          "mean_net": 0.15058326690575805,
+          "mean_E_hurdle": 0.13335022217271333,
+          "win_hurdle": 0.6753246753246753,
+          "payoff": 2.655142718433151,
+          "profit_factor": 6.233813338930006,
+          "mean_holding_days": 62.03896103896104,
+          "u": 0.12131009699321046,
+          "u_peak": 1.072595,
+          "max_concurrent": 10,
+          "final_nav": 1609328.7727116023,
+          "total_pnl": 227245.05339,
+          "total_fees": 4049.8466099999996,
+          "dividends_net_total": 2345.4,
+          "skip_reasons": {
+            "MAX_POSITIONS": 8
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 74,
+            "EXIT_DEFERRED": 3
+          },
+          "n_partial_triggered": 0,
+          "n_partial_executed": 0,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.13017225480241312,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.13335022217271333,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6753246753246753,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.08008962553797472,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.529411764705882,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.655142718433151,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 6.233813338930006,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.12868063891055215,
+            "mdd_nav": -0.08008962553797472,
+            "mean_E_hurdle": 0.12295798166853929,
+            "win_hurdle": 0.6493506493506493,
+            "n_trades": 77,
+            "u": 0.12151623628639285,
+            "total_pnl": 212130.59191
+          }
+        },
+        "B75": {
+          "rule": "B75",
+          "n_trades": 75,
+          "trades_per_year": 4.411764705882353,
+          "n_clusters_signal": 35,
+          "n_clusters": 31,
+          "cagr_nav": 0.1312198870176231,
+          "mdd_nav": -0.0944513650010469,
+          "mean_net": 0.16642308213511964,
+          "mean_E_hurdle": 0.14516752657956408,
+          "win_hurdle": 0.6933333333333334,
+          "payoff": 2.6557657683987985,
+          "profit_factor": 6.397981169324379,
+          "mean_holding_days": 76.52,
+          "u": 0.14799775800193987,
+          "u_peak": 1.072595,
+          "max_concurrent": 10,
+          "final_nav": 1634934.5547962773,
+          "total_pnl": 244273.262292,
+          "total_fees": 3982.537708000001,
+          "dividends_net_total": 2345.4,
+          "skip_reasons": {
+            "MAX_POSITIONS": 9,
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 70,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 0,
+          "n_partial_executed": 0,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.1312198870176231,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.14516752657956408,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6933333333333334,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.0944513650010469,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.411764705882353,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.6557657683987985,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 6.397981169324379,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.12975545183454473,
+            "mdd_nav": -0.0944513650010469,
+            "mean_E_hurdle": 0.13449200320325855,
+            "win_hurdle": 0.6666666666666666,
+            "n_trades": 75,
+            "u": 0.14830490355268466,
+            "total_pnl": 229180.01223999998
+          }
+        },
+        "F050": {
+          "rule": "F050",
+          "n_trades": 75,
+          "trades_per_year": 4.411764705882353,
+          "n_clusters_signal": 35,
+          "n_clusters": 31,
+          "cagr_nav": 0.13359669556647602,
+          "mdd_nav": -0.0639041301498745,
+          "mean_net": 0.17887540906475888,
+          "mean_E_hurdle": 0.158299067184417,
+          "win_hurdle": 0.7066666666666667,
+          "payoff": 2.8234202356461315,
+          "profit_factor": 6.801876022238408,
+          "mean_holding_days": 74.07483076923077,
+          "u": 0.14150568840931135,
+          "u_peak": 1.072595,
+          "max_concurrent": 10,
+          "final_nav": 1694456.5991185247,
+          "total_pnl": 262452.107332,
+          "total_fees": 4046.8926680000004,
+          "dividends_net_total": 2226.6,
+          "skip_reasons": {
+            "MAX_POSITIONS": 9,
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 57,
+            "PARTIAL_DONE": 13,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 13,
+          "n_partial_executed": 13,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.13359669556647602,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.158299067184417,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.7066666666666667,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.0639041301498745,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.411764705882353,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.8234202356461315,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 6.801876022238408,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.13218994297549713,
+            "mdd_nav": -0.0639041301498745,
+            "mean_E_hurdle": 0.14770501809755443,
+            "win_hurdle": 0.68,
+            "n_trades": 75,
+            "u": 0.141768418556798,
+            "total_pnl": 247477.65728
+          }
+        },
+        "F033": {
+          "rule": "F033",
+          "n_trades": 75,
+          "trades_per_year": 4.411764705882353,
+          "n_clusters_signal": 35,
+          "n_clusters": 31,
+          "cagr_nav": 0.13275136766296058,
+          "mdd_nav": -0.07205414459329973,
+          "mean_net": 0.1743514605468503,
+          "mean_E_hurdle": 0.15353097522366765,
+          "win_hurdle": 0.7066666666666667,
+          "payoff": 2.762511123404706,
+          "profit_factor": 6.6551404336567925,
+          "mean_holding_days": 74.95374716345745,
+          "u": 0.14381710935984482,
+          "u_peak": 1.072595,
+          "max_concurrent": 10,
+          "final_nav": 1673057.271288519,
+          "total_pnl": 255844.497432,
+          "total_fees": 4042.1025680000007,
+          "dividends_net_total": 2266.2,
+          "skip_reasons": {
+            "MAX_POSITIONS": 9,
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 57,
+            "PARTIAL_DONE": 13,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 13,
+          "n_partial_executed": 13,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.13275136766296058,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.15353097522366765,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.7066666666666667,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.07205414459329973,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.411764705882353,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.762511123404706,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 6.6551404336567925,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.13132456982291751,
+            "mdd_nav": -0.07205414459329973,
+            "mean_E_hurdle": 0.14290976804032413,
+            "win_hurdle": 0.68,
+            "n_trades": 75,
+            "u": 0.14409557805680187,
+            "total_pnl": 240830.44738
+          }
+        },
+        "F025": {
+          "rule": "F025",
+          "n_trades": 75,
+          "trades_per_year": 4.411764705882353,
+          "n_clusters_signal": 35,
+          "n_clusters": 31,
+          "cagr_nav": 0.13237529604575826,
+          "mdd_nav": -0.07700035884861212,
+          "mean_net": 0.1723185759296299,
+          "mean_E_hurdle": 0.15139577589306516,
+          "win_hurdle": 0.7066666666666667,
+          "payoff": 2.7351409628394427,
+          "profit_factor": 6.589203228658658,
+          "mean_holding_days": 75.32208013163307,
+          "u": 0.14481597696411252,
+          "u_peak": 1.072595,
+          "max_concurrent": 10,
+          "final_nav": 1663619.0759262766,
+          "total_pnl": 252869.243022,
+          "total_fees": 4042.1569780000023,
+          "dividends_net_total": 2286.0,
+          "skip_reasons": {
+            "MAX_POSITIONS": 9,
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 57,
+            "PARTIAL_DONE": 13,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 13,
+          "n_partial_executed": 13,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.13237529604575826,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.15139577589306516,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.7066666666666667,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.07700035884861212,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.411764705882353,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.7351409628394427,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 6.589203228658658,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.1309393231020748,
+            "mdd_nav": -0.07700035884861212,
+            "mean_E_hurdle": 0.14076098966148115,
+            "win_hurdle": 0.68,
+            "n_trades": 75,
+            "u": 0.14510091481322823,
+            "total_pnl": 237835.39297
+          }
+        }
+      },
+      "P10000": {
+        "B60": {
+          "rule": "B60",
+          "n_trades": 85,
+          "trades_per_year": 5.0,
+          "n_clusters_signal": 35,
+          "n_clusters": 35,
+          "cagr_nav": 0.11866507859570508,
+          "mdd_nav": -0.03908415887740213,
+          "mean_net": 0.13974213184698808,
+          "mean_E_hurdle": 0.12255912531104037,
+          "win_hurdle": 0.6352941176470588,
+          "payoff": 2.6437492323711496,
+          "profit_factor": 5.105170931475323,
+          "mean_holding_days": 61.858823529411765,
+          "u": 0.0646060341901067,
+          "u_peak": 0.7400089999999999,
+          "max_concurrent": 16,
+          "final_nav": 1351829.6091976862,
+          "total_pnl": 113412.81176,
+          "total_fees": 2582.188239999999,
+          "dividends_net_total": 1143.0,
+          "skip_reasons": {},
+          "exit_reasons": {
+            "EXIT_FIXED": 81,
+            "EXIT_DEFERRED": 4
+          },
+          "n_partial_triggered": 0,
+          "n_partial_executed": 0,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.11866507859570508,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.12255912531104037,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6352941176470588,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.03908415887740213,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 5.0,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.6437492323711496,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 5.105170931475323,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.11779934071352316,
+            "mdd_nav": -0.03908415887740213,
+            "mean_E_hurdle": 0.11314753242242122,
+            "win_hurdle": 0.611764705882353,
+            "n_trades": 85,
+            "u": 0.06470756793207842,
+            "total_pnl": 105947.43639999999
+          }
+        },
+        "B75": {
+          "rule": "B75",
+          "n_trades": 84,
+          "trades_per_year": 4.9411764705882355,
+          "n_clusters_signal": 35,
+          "n_clusters": 35,
+          "cagr_nav": 0.11922069065398988,
+          "mdd_nav": -0.050305326865443534,
+          "mean_net": 0.1525787818240067,
+          "mean_E_hurdle": 0.1313684643636892,
+          "win_hurdle": 0.6666666666666666,
+          "payoff": 2.6199964541402276,
+          "profit_factor": 5.531103625407147,
+          "mean_holding_days": 76.35714285714286,
+          "u": 0.07996874709020368,
+          "u_peak": 0.7757860000000001,
+          "max_concurrent": 17,
+          "final_nav": 1363314.3712085655,
+          "total_pnl": 122610.93783400001,
+          "total_fees": 2567.4621659999993,
+          "dividends_net_total": 1416.6,
+          "skip_reasons": {
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 79,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 0,
+          "n_partial_executed": 0,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.11922069065398988,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.1313684643636892,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6666666666666666,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.050305326865443534,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.9411764705882355,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.6199964541402276,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 5.531103625407147,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.11833241295116714,
+            "mdd_nav": -0.05088371388756596,
+            "mean_E_hurdle": 0.12149504072304855,
+            "win_hurdle": 0.6428571428571429,
+            "n_trades": 84,
+            "u": 0.08012204635069703,
+            "total_pnl": 114875.15761000001
+          }
+        },
+        "F050": {
+          "rule": "F050",
+          "n_trades": 84,
+          "trades_per_year": 4.9411764705882355,
+          "n_clusters_signal": 35,
+          "n_clusters": 35,
+          "cagr_nav": 0.12065351913278399,
+          "mdd_nav": -0.04396082136797508,
+          "mean_net": 0.16360083100805092,
+          "mean_E_hurdle": 0.14305548048633482,
+          "win_hurdle": 0.6785714285714286,
+          "payoff": 2.7750426462163715,
+          "profit_factor": 5.858423364234562,
+          "mean_holding_days": 73.96326187817783,
+          "u": 0.07647468307468477,
+          "u_peak": 0.765221,
+          "max_concurrent": 17,
+          "final_nav": 1393356.8932495746,
+          "total_pnl": 131663.723364,
+          "total_fees": 2653.276636,
+          "dividends_net_total": 1330.2,
+          "skip_reasons": {
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 64,
+            "PARTIAL_DONE": 15,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 15,
+          "n_partial_executed": 15,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.12065351913278399,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.14305548048633482,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6785714285714286,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.04396082136797508,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.9411764705882355,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.7750426462163715,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 5.858423364234562,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.11979162623902839,
+            "mdd_nav": -0.04446046190473685,
+            "mean_E_hurdle": 0.13329435466367434,
+            "win_hurdle": 0.6547619047619048,
+            "n_trades": 84,
+            "u": 0.07660567087274832,
+            "total_pnl": 124014.34314000001
+          }
+        },
+        "F033": {
+          "rule": "F033",
+          "n_trades": 84,
+          "trades_per_year": 4.9411764705882355,
+          "n_clusters_signal": 35,
+          "n_clusters": 35,
+          "cagr_nav": 0.12011164010435094,
+          "mdd_nav": -0.04633032905775991,
+          "mean_net": 0.15963864903855174,
+          "mean_E_hurdle": 0.1388477784506037,
+          "win_hurdle": 0.6785714285714286,
+          "payoff": 2.7193069825093987,
+          "profit_factor": 5.740759185297619,
+          "mean_holding_days": 74.84713411661285,
+          "u": 0.07775139985451018,
+          "u_peak": 0.765221,
+          "max_concurrent": 17,
+          "final_nav": 1381922.6282999646,
+          "total_pnl": 128411.81770400002,
+          "total_fees": 2648.982296,
+          "dividends_net_total": 1359.0,
+          "skip_reasons": {
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 64,
+            "PARTIAL_DONE": 15,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 15,
+          "n_partial_executed": 15,
+          "n_partial_skipped_lot": 0,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.12011164010435094,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.1388477784506037,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6785714285714286,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.04633032905775991,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.9411764705882355,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.7193069825093987,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 5.740759185297619,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.11924022820343505,
+            "mdd_nav": -0.04685890420885286,
+            "mean_E_hurdle": 0.12904922002194985,
+            "win_hurdle": 0.6547619047619048,
+            "n_trades": 84,
+            "u": 0.07789166706415598,
+            "total_pnl": 120733.63748
+          }
+        },
+        "F025": {
+          "rule": "F025",
+          "n_trades": 84,
+          "trades_per_year": 4.9411764705882355,
+          "n_clusters_signal": 35,
+          "n_clusters": 35,
+          "cagr_nav": 0.11988726883180423,
+          "mdd_nav": -0.04716905141880645,
+          "mean_net": 0.15782928528392967,
+          "mean_E_hurdle": 0.13691235711989014,
+          "win_hurdle": 0.6785714285714286,
+          "payoff": 2.69385482243005,
+          "profit_factor": 5.687026847352327,
+          "mean_holding_days": 75.30094139054223,
+          "u": 0.07842561057225994,
+          "u_peak": 0.765221,
+          "max_concurrent": 17,
+          "final_nav": 1377214.0455550472,
+          "total_pnl": 126899.335554,
+          "total_fees": 2642.2644459999997,
+          "dividends_net_total": 1387.8,
+          "skip_reasons": {
+            "SUPPRESSED_IN_POSITION": 1
+          },
+          "exit_reasons": {
+            "EXIT_FIXED": 65,
+            "PARTIAL_DONE": 14,
+            "EXIT_DEFERRED": 5
+          },
+          "n_partial_triggered": 15,
+          "n_partial_executed": 14,
+          "n_partial_skipped_lot": 1,
+          "n_merged_into_timeout": 0,
+          "ca_coverage": 1.0,
+          "verdict": {
+            "items": [
+              {
+                "key": "cagr_nav",
+                "label": "综合年化（闲置按主仓10%）",
+                "value": 0.11988726883180423,
+                "pass_line": "≥10%",
+                "sat_line": "≥15%",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "mean_E_hurdle",
+                "label": "每笔平均 E_hurdle",
+                "value": 0.13691235711989014,
+                "pass_line": ">0",
+                "sat_line": "≥3pp",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "win_hurdle",
+                "label": "赢过门槛比例",
+                "value": 0.6785714285714286,
+                "pass_line": "≥55%",
+                "sat_line": "≥60%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "mdd_nav",
+                "label": "卫星仓最大回撤",
+                "value": -0.04716905141880645,
+                "pass_line": "≤15%",
+                "sat_line": "≤10%",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "trades_per_year",
+                "label": "一年笔数",
+                "value": 4.9411764705882355,
+                "pass_line": "≤10",
+                "sat_line": "≤6",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "n_clusters",
+                "label": "独立机会数（信号层）",
+                "value": 35,
+                "pass_line": "≥30",
+                "sat_line": "≥50",
+                "pass": true,
+                "satisfied": false
+              },
+              {
+                "key": "payoff",
+                "label": "盈亏比",
+                "value": 2.69385482243005,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              },
+              {
+                "key": "profit_factor",
+                "label": "利润因子",
+                "value": 5.687026847352327,
+                "pass_line": "≥1.3",
+                "sat_line": "≥1.5",
+                "pass": true,
+                "satisfied": true
+              }
+            ],
+            "n_items": 8,
+            "n_pass": 8,
+            "n_sat": 6,
+            "pass_all": true,
+            "sat_all": false,
+            "failed": [],
+            "not_satisfied": [
+              "cagr_nav",
+              "n_clusters"
+            ]
+          },
+          "nav_adj_parallel": {
+            "cagr_nav": 0.11901026170837992,
+            "mdd_nav": -0.04770930034503518,
+            "mean_E_hurdle": 0.12707636608524286,
+            "win_hurdle": 0.6547619047619048,
+            "n_trades": 84,
+            "u": 0.07856960584850801,
+            "total_pnl": 119192.35533
+          }
+        }
+      }
+    },
+    "account_reconciliation": {
+      "rows": [
+        {
+          "P": 20000.0,
+          "rule": "B60",
+          "max_abs_pnl_diff_yuan": 1.8189894035458565e-12
+        },
+        {
+          "P": 20000.0,
+          "rule": "B75",
+          "max_abs_pnl_diff_yuan": 3.637978807091713e-12
+        },
+        {
+          "P": 20000.0,
+          "rule": "F050",
+          "max_abs_pnl_diff_yuan": 3.637978807091713e-12
+        },
+        {
+          "P": 20000.0,
+          "rule": "F033",
+          "max_abs_pnl_diff_yuan": 7.275957614183426e-12
+        },
+        {
+          "P": 20000.0,
+          "rule": "F025",
+          "max_abs_pnl_diff_yuan": 7.275957614183426e-12
+        },
+        {
+          "P": 10000.0,
+          "rule": "B60",
+          "max_abs_pnl_diff_yuan": 1.3642420526593924e-12
+        },
+        {
+          "P": 10000.0,
+          "rule": "B75",
+          "max_abs_pnl_diff_yuan": 1.8189894035458565e-12
+        },
+        {
+          "P": 10000.0,
+          "rule": "F050",
+          "max_abs_pnl_diff_yuan": 2.7284841053187847e-12
+        },
+        {
+          "P": 10000.0,
+          "rule": "F033",
+          "max_abs_pnl_diff_yuan": 3.637978807091713e-12
+        },
+        {
+          "P": 10000.0,
+          "rule": "F025",
+          "max_abs_pnl_diff_yuan": 3.637978807091713e-12
+        }
+      ],
+      "max_abs_pnl_diff_yuan": 7.275957614183426e-12,
+      "tolerance_yuan": 100.0,
+      "pass": true
+    },
+    "shadow_summary": {
+      "K099_F050_P20000": {
+        "label": "k=0.99 frac=50%",
+        "n_events": 85,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "mean_counterfactual_leg1_hold_net": 0.4173809647632328,
+        "mean_leg1_actual_net": 0.550073856414309,
+        "total_extra_fees_vs_B75": 73.01460999999998,
+        "total_extra_fees_vs_B75_executed_only": 73.01460999999998
+      },
+      "K099_F033_P20000": {
+        "label": "k=0.99 frac=1/3",
+        "n_events": 85,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "mean_counterfactual_leg1_hold_net": 0.4170894621430323,
+        "mean_leg1_actual_net": 0.5497803972121201,
+        "total_extra_fees_vs_B75": 67.77154999999999,
+        "total_extra_fees_vs_B75_executed_only": 67.77154999999999
+      },
+      "K099_F025_P20000": {
+        "label": "k=0.99 frac=25%",
+        "n_events": 85,
+        "n_triggered": 15,
+        "n_partial_executed": 15,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "mean_counterfactual_leg1_hold_net": 0.41680703892067805,
+        "mean_leg1_actual_net": 0.5494979739897661,
+        "total_extra_fees_vs_B75": 67.38446999999996,
+        "total_extra_fees_vs_B75_executed_only": 67.38446999999996
+      },
+      "K100_F050_P20000": {
+        "label": "k=1.00 frac=50%",
+        "n_events": 85,
+        "n_triggered": 14,
+        "n_partial_executed": 14,
+        "n_partial_skipped_lot": 0,
+        "n_merged_into_timeout": 0,
+        "mean_counterfactual_leg1_hold_net": 0.44634938316792605,
+        "mean_leg1_actual_net": 0.5461414206561794,
+        "total_extra_fees_vs_B75": 59.12868999999997,
+        "total_extra_fees_vs_B75_executed_only": 59.12868999999997
+      }
+    },
+    "classification": {
+      "label": "Clue-Weak",
+      "criteria": {
+        "C1_main_frac50_stat": false,
+        "C2_platform_all_three_positive": true,
+        "C3_h2_wide_pool_positive": true,
+        "C4_nonoverlap_positive": true,
+        "C5_account_floor_and_drawdown": true
+      },
+      "c5_detail": {
+        "cagr_vs_B75_ok": true,
+        "cagr_diff_pp": 0.23768085488529156,
+        "mdd_vs_B60_ok": true,
+        "mdd_diff_pp": 1.6185495388100213,
+        "eight_lines_ok": true
+      },
+      "risk_buffer_fracs": [],
+      "reasons": [
+        "C1_main_frac50_stat=FAIL",
+        "C2_platform_all_three_positive=PASS",
+        "C3_h2_wide_pool_positive=PASS",
+        "C4_nonoverlap_positive=PASS",
+        "C5_account_floor_and_drawdown=PASS"
+      ],
+      "nonoverlap_note": {
+        "n_events_selected": 44,
+        "n_weeks_selected": 15,
+        "mean_delta": 0.01277110548165511
+      }
+    }
+  },
+  "r3b": {
+    "tests": {
+      "B_V1_MarketRegime_H3_H60": {
+        "test_id": "B_V1_MarketRegime_H3_H60",
+        "variable": "V1_MarketRegime",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 60,
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "n_a": 26,
+        "n_b": 53,
+        "weeks_a": 10,
+        "weeks_b": 23,
+        "mean_a": 0.08115239594445081,
+        "mean_b": 0.11215655977917004,
+        "diff": -0.031004163834719226,
+        "ci95": [
+          -0.18803390533408962,
+          0.12731725601638796
+        ],
+        "p_gt0": 0.3588,
+        "p_raw": 0.7178,
+        "group_a_desc": {
+          "n": 26,
+          "weeks": 10,
+          "mean_net": 0.09884470363675851,
+          "win_hurdle": 0.6538461538461539,
+          "mean_E_main": 0.07000030995585561,
+          "mae": -0.09361890415958557
+        },
+        "group_b_desc": {
+          "n": 53,
+          "weeks": 23,
+          "mean_net": 0.12882322644583669,
+          "win_hurdle": 0.5471698113207547,
+          "mean_E_main": 0.07815102801326697,
+          "mae": -0.10041424165426718
+        },
+        "ex2024_diff": -0.00849614089530304,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V1_MarketRegime_H3_H45": {
+        "test_id": "B_V1_MarketRegime_H3_H45",
+        "variable": "V1_MarketRegime",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 45,
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "n_a": 26,
+        "n_b": 53,
+        "weeks_a": 10,
+        "weeks_b": 23,
+        "mean_a": 0.04814205587913271,
+        "mean_b": 0.09486828921569737,
+        "diff": -0.046726233336564664,
+        "ci95": [
+          -0.15051340343481717,
+          0.06262515768377502
+        ],
+        "p_gt0": 0.1947,
+        "p_raw": 0.3896,
+        "group_a_desc": {
+          "n": 26,
+          "weeks": 10,
+          "mean_net": 0.061977525964602806,
+          "win_hurdle": 0.6153846153846154,
+          "mean_E_main": 0.06288819618597181,
+          "mae": -0.07458793057528473
+        },
+        "group_b_desc": {
+          "n": 53,
+          "weeks": 23,
+          "mean_net": 0.10737353030584411,
+          "win_hurdle": 0.6226415094339622,
+          "mean_E_main": 0.049413791755071705,
+          "mae": -0.08787466241818834
+        },
+        "ex2024_diff": -0.018828042784745418,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V1_MarketRegime_H2_H60": {
+        "test_id": "B_V1_MarketRegime_H2_H60",
+        "variable": "V1_MarketRegime",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 60,
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "n_a": 999,
+        "n_b": 3180,
+        "weeks_a": 108,
+        "weeks_b": 153,
+        "mean_a": 0.03314580831436813,
+        "mean_b": 0.13688356223932896,
+        "diff": -0.10373775392496083,
+        "ci95": [
+          -0.16943248940680278,
+          -0.021206147047712738
+        ],
+        "p_gt0": 0.0062,
+        "p_raw": 0.0126,
+        "group_a_desc": {
+          "n": 999,
+          "weeks": 108,
+          "mean_net": 0.04997736209036635,
+          "win_hurdle": 0.5525525525525525,
+          "mean_E_main": 0.03761620992393379,
+          "mae": -0.11682927319924764
+        },
+        "group_b_desc": {
+          "n": 3180,
+          "weeks": 153,
+          "mean_net": 0.1536168781023618,
+          "win_hurdle": 0.7506289308176101,
+          "mean_E_main": 0.06345704835578414,
+          "mae": -0.07986637921547055
+        },
+        "ex2024_diff": -0.06622869724854114,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V1_MarketRegime_H2_H45": {
+        "test_id": "B_V1_MarketRegime_H2_H45",
+        "variable": "V1_MarketRegime",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 45,
+        "group_a": "ABOVE",
+        "group_b": "BELOW",
+        "n_a": 1053,
+        "n_b": 3271,
+        "weeks_a": 108,
+        "weeks_b": 158,
+        "mean_a": 0.026096082717607976,
+        "mean_b": 0.10524925325992421,
+        "diff": -0.07915317054231623,
+        "ci95": [
+          -0.12302280851963654,
+          -0.029269485095283886
+        ],
+        "p_gt0": 0.0018,
+        "p_raw": 0.0038,
+        "group_a_desc": {
+          "n": 1053,
+          "weeks": 108,
+          "mean_net": 0.03880158023792032,
+          "win_hurdle": 0.51661918328585,
+          "mean_E_main": 0.036294699239544155,
+          "mae": -0.10038626488112198
+        },
+        "group_b_desc": {
+          "n": 3271,
+          "weeks": 158,
+          "mean_net": 0.11780793392163147,
+          "win_hurdle": 0.7474778355243045,
+          "mean_E_main": 0.04718654557713959,
+          "mae": -0.07418770526223961
+        },
+        "ex2024_diff": -0.06450548896566306,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V2_NewLow60_H3_H60": {
+        "test_id": "B_V2_NewLow60_H3_H60",
+        "variable": "V2_NewLow60",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 60,
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "n_a": 2,
+        "n_b": 83,
+        "weeks_a": 1,
+        "weeks_b": 34,
+        "mean_a": -0.09504072380500614,
+        "mean_b": 0.1181641169098291,
+        "diff": -0.21320484071483525,
+        "ci95": [
+          -0.2912934658593338,
+          -0.13772607489082886
+        ],
+        "p_gt0": 0.0,
+        "p_raw": 0.0002,
+        "group_a_desc": {
+          "n": 2,
+          "weeks": 1,
+          "mean_net": -0.07837405713833948,
+          "win_hurdle": 0.0,
+          "mean_E_main": 0.021499746519536136,
+          "mae": -0.10532440338585203
+        },
+        "group_b_desc": {
+          "n": 83,
+          "weeks": 34,
+          "mean_net": 0.1353595653703378,
+          "win_hurdle": 0.6265060240963856,
+          "mean_E_main": 0.07646079587124786,
+          "mae": -0.09608780469293887
+        },
+        "ex2024_diff": -0.18436785643984416,
+        "ex2024_sign_ok": true,
+        "flags": [
+          "Underpowered-Layer"
+        ]
+      },
+      "B_V2_NewLow60_H3_H45": {
+        "test_id": "B_V2_NewLow60_H3_H45",
+        "variable": "V2_NewLow60",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 45,
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "n_a": 2,
+        "n_b": 83,
+        "weeks_a": 1,
+        "weeks_b": 34,
+        "mean_a": 0.036980150281031646,
+        "mean_b": 0.09043626615145837,
+        "diff": -0.05345611587042673,
+        "ci95": [
+          -0.1064360098346252,
+          -0.0012782322488615635
+        ],
+        "p_gt0": 0.0224,
+        "p_raw": 0.045,
+        "group_a_desc": {
+          "n": 2,
+          "weeks": 1,
+          "mean_net": 0.04948015028103164,
+          "win_hurdle": 0.5,
+          "mean_E_main": 0.05531356501842313,
+          "mae": -0.04188080165024721
+        },
+        "group_b_desc": {
+          "n": 83,
+          "weeks": 34,
+          "mean_net": 0.10336799305908889,
+          "win_hurdle": 0.6506024096385542,
+          "mean_E_main": 0.052620888283124403,
+          "mae": -0.08364785518411005
+        },
+        "ex2024_diff": -0.03531037887253577,
+        "ex2024_sign_ok": true,
+        "flags": [
+          "Underpowered-Layer"
+        ]
+      },
+      "B_V2_NewLow60_H2_H60": {
+        "test_id": "B_V2_NewLow60_H2_H60",
+        "variable": "V2_NewLow60",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 60,
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "n_a": 136,
+        "n_b": 4096,
+        "weeks_a": 26,
+        "weeks_b": 243,
+        "mean_a": 0.0642825709653988,
+        "mean_b": 0.11445721579933425,
+        "diff": -0.05017464483393545,
+        "ci95": [
+          -0.21633367593104788,
+          0.11829668987232309
+        ],
+        "p_gt0": 0.2896,
+        "p_raw": 0.5794,
+        "group_a_desc": {
+          "n": 136,
+          "weeks": 26,
+          "mean_net": 0.0811187637758563,
+          "win_hurdle": 0.5073529411764706,
+          "mean_E_main": 0.05670281415786687,
+          "mae": -0.13728573111993242
+        },
+        "group_b_desc": {
+          "n": 4096,
+          "weeks": 243,
+          "mean_net": 0.1312134006951676,
+          "win_hurdle": 0.7119140625,
+          "mean_E_main": 0.0571215313968996,
+          "mae": -0.08726584878771208
+        },
+        "ex2024_diff": -0.1193470169856207,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V2_NewLow60_H2_H45": {
+        "test_id": "B_V2_NewLow60_H2_H45",
+        "variable": "V2_NewLow60",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 45,
+        "group_a": "AT_60D_LOW",
+        "group_b": "ABOVE_60D_LOW",
+        "n_a": 144,
+        "n_b": 4233,
+        "weeks_a": 26,
+        "weeks_b": 248,
+        "mean_a": 0.005601657724463553,
+        "mean_b": 0.08962101532336474,
+        "diff": -0.08401935759890118,
+        "ci95": [
+          -0.14157390991583746,
+          -0.025984115332764884
+        ],
+        "p_gt0": 0.0029,
+        "p_raw": 0.005999999999999999,
+        "group_a_desc": {
+          "n": 144,
+          "weeks": 26,
+          "mean_net": 0.018284913897303065,
+          "win_hurdle": 0.4375,
+          "mean_E_main": 0.025177248620544452,
+          "mae": -0.10000828522853589
+        },
+        "group_b_desc": {
+          "n": 4233,
+          "weeks": 248,
+          "mean_net": 0.10221498597722199,
+          "win_hurdle": 0.702338766832034,
+          "mean_E_main": 0.04539770894999113,
+          "mae": -0.08017901582689178
+        },
+        "ex2024_diff": -0.07956623245137694,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V3_PriorTrigGap_H3_H60": {
+        "test_id": "B_V3_PriorTrigGap_H3_H60",
+        "variable": "V3_PriorTrigGap",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 60,
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "n_a": 40,
+        "n_b": 45,
+        "weeks_a": 20,
+        "weeks_b": 15,
+        "mean_a": 0.07948121011683948,
+        "mean_b": 0.14307315224960498,
+        "diff": -0.0635919421327655,
+        "ci95": [
+          -0.2130531397914677,
+          0.07947470855203394
+        ],
+        "p_gt0": 0.2021,
+        "p_raw": 0.4044,
+        "group_a_desc": {
+          "n": 40,
+          "weeks": 20,
+          "mean_net": 0.0969534323390617,
+          "win_hurdle": 0.525,
+          "mean_E_main": 0.06892213637196812,
+          "mae": -0.10291783274198762
+        },
+        "group_b_desc": {
+          "n": 45,
+          "weeks": 15,
+          "mean_net": 0.1599990781755309,
+          "win_hurdle": 0.6888888888888889,
+          "mean_E_main": 0.0807191132327538,
+          "mae": -0.09042718414680277
+        },
+        "ex2024_diff": -0.05417029895142297,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V3_PriorTrigGap_H3_H45": {
+        "test_id": "B_V3_PriorTrigGap_H3_H45",
+        "variable": "V3_PriorTrigGap",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 45,
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "n_a": 40,
+        "n_b": 45,
+        "weeks_a": 20,
+        "weeks_b": 15,
+        "mean_a": 0.07964880781497492,
+        "mean_b": 0.09764929063409133,
+        "diff": -0.018000482819116412,
+        "ci95": [
+          -0.12244419804411885,
+          0.0844869279136492
+        ],
+        "p_gt0": 0.3592,
+        "p_raw": 0.7186,
+        "group_a_desc": {
+          "n": 40,
+          "weeks": 20,
+          "mean_net": 0.09262797448164159,
+          "win_hurdle": 0.575,
+          "mean_E_main": 0.044494785337010456,
+          "mae": -0.08940432179910206
+        },
+        "group_b_desc": {
+          "n": 45,
+          "weeks": 15,
+          "mean_net": 0.11051966100446173,
+          "win_hurdle": 0.7111111111111111,
+          "mean_E_main": 0.05996376542346118,
+          "mae": -0.07667468248038996
+        },
+        "ex2024_diff": -0.03147404327856742,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V3_PriorTrigGap_H2_H60": {
+        "test_id": "B_V3_PriorTrigGap_H2_H60",
+        "variable": "V3_PriorTrigGap",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 60,
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "n_a": 1343,
+        "n_b": 2889,
+        "weeks_a": 64,
+        "weeks_b": 205,
+        "mean_a": 0.08818916469373543,
+        "mean_b": 0.12430638192512311,
+        "diff": -0.03611721723138768,
+        "ci95": [
+          -0.1203322463905099,
+          0.05520344566333251
+        ],
+        "p_gt0": 0.2253,
+        "p_raw": 0.4508,
+        "group_a_desc": {
+          "n": 1343,
+          "weeks": 64,
+          "mean_net": 0.10497227878325312,
+          "win_hurdle": 0.7155621742367834,
+          "mean_E_main": 0.0487069697930325,
+          "mae": -0.08720596540192824
+        },
+        "group_b_desc": {
+          "n": 2889,
+          "weeks": 205,
+          "mean_net": 0.14105381471616962,
+          "win_hurdle": 0.7005884389061959,
+          "mean_E_main": 0.06101347002254345,
+          "mae": -0.08964837816960536
+        },
+        "ex2024_diff": -0.0010101759094736512,
+        "ex2024_sign_ok": true,
+        "flags": []
+      },
+      "B_V3_PriorTrigGap_H2_H45": {
+        "test_id": "B_V3_PriorTrigGap_H2_H45",
+        "variable": "V3_PriorTrigGap",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 45,
+        "group_a": "REPEAT_20D",
+        "group_b": "FRESH_GAP",
+        "n_a": 1400,
+        "n_b": 2977,
+        "weeks_a": 68,
+        "weeks_b": 206,
+        "mean_a": 0.09062158699878882,
+        "mean_b": 0.08508638722802195,
+        "diff": 0.0055351997707668715,
+        "ci95": [
+          -0.05282637215571938,
+          0.0625883549204242
+        ],
+        "p_gt0": 0.5827,
+        "p_raw": 0.8348,
+        "group_a_desc": {
+          "n": 1400,
+          "weeks": 68,
+          "mean_net": 0.10327734096704279,
+          "win_hurdle": 0.7321428571428571,
+          "mean_E_main": 0.04428461398936157,
+          "mae": -0.08272939165796322
+        },
+        "group_b_desc": {
+          "n": 2977,
+          "weeks": 206,
+          "mean_net": 0.09765562172957085,
+          "win_hurdle": 0.6755122606650991,
+          "mean_E_main": 0.044943085724408686,
+          "mae": -0.07993880374437137
+        },
+        "ex2024_diff": 0.008237055709154409,
+        "ex2024_sign_ok": true,
+        "flags": []
+      }
+    },
+    "yearly_H3_H60": [
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2011,
+        "group": "BELOW",
+        "n": 7,
+        "mean_E_hurdle": 0.1305646293592236,
+        "mean_net": 0.1472312960258903
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2012,
+        "group": "BELOW",
+        "n": 13,
+        "mean_E_hurdle": 0.09046244539722206,
+        "mean_net": 0.10712911206388874
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2013,
+        "group": "BELOW",
+        "n": 3,
+        "mean_E_hurdle": 0.2649492372059508,
+        "mean_net": 0.2816159038726175
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2017,
+        "group": "ABOVE",
+        "n": 10,
+        "mean_E_hurdle": -0.11227235094691912,
+        "mean_net": -0.09413346205803025
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2018,
+        "group": "ABOVE",
+        "n": 5,
+        "mean_E_hurdle": 0.3049581988863764,
+        "mean_net": 0.3240137544419319
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2018,
+        "group": "BELOW",
+        "n": 21,
+        "mean_E_hurdle": -0.06559601087058409,
+        "mean_net": -0.048929344203917424
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2021,
+        "group": "ABOVE",
+        "n": 3,
+        "mean_E_hurdle": 0.30162133721079476,
+        "mean_net": 0.3182880038774614
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2022,
+        "group": "BELOW",
+        "n": 3,
+        "mean_E_hurdle": 0.6283114108075933,
+        "mean_net": 0.64497807747426
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2024,
+        "group": "ABOVE",
+        "n": 3,
+        "mean_E_hurdle": 0.2151153772262034,
+        "mean_net": 0.23178204389287008
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2024,
+        "group": "BELOW",
+        "n": 6,
+        "mean_E_hurdle": 0.42534462614319885,
+        "mean_net": 0.44201129280986556
+      },
+      {
+        "variable": "V1_MarketRegime",
+        "year": 2026,
+        "group": "ABOVE",
+        "n": 5,
+        "mean_E_hurdle": 0.03153693325640723,
+        "mean_net": 0.048203599923073895
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2010,
+        "group": "ABOVE_60D_LOW",
+        "n": 6,
+        "mean_E_hurdle": 0.2605467155090117,
+        "mean_net": 0.2800837525460487
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2011,
+        "group": "ABOVE_60D_LOW",
+        "n": 7,
+        "mean_E_hurdle": 0.1305646293592236,
+        "mean_net": 0.1472312960258903
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2012,
+        "group": "ABOVE_60D_LOW",
+        "n": 11,
+        "mean_E_hurdle": 0.12419029434308172,
+        "mean_net": 0.14085696100974843
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2012,
+        "group": "AT_60D_LOW",
+        "n": 2,
+        "mean_E_hurdle": -0.09504072380500614,
+        "mean_net": -0.07837405713833948
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2013,
+        "group": "ABOVE_60D_LOW",
+        "n": 3,
+        "mean_E_hurdle": 0.2649492372059508,
+        "mean_net": 0.2816159038726175
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2017,
+        "group": "ABOVE_60D_LOW",
+        "n": 10,
+        "mean_E_hurdle": -0.11227235094691912,
+        "mean_net": -0.09413346205803025
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2018,
+        "group": "ABOVE_60D_LOW",
+        "n": 26,
+        "mean_E_hurdle": 0.005664414082677521,
+        "mean_net": 0.022790482458745896
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2021,
+        "group": "ABOVE_60D_LOW",
+        "n": 3,
+        "mean_E_hurdle": 0.30162133721079476,
+        "mean_net": 0.3182880038774614
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2022,
+        "group": "ABOVE_60D_LOW",
+        "n": 3,
+        "mean_E_hurdle": 0.6283114108075933,
+        "mean_net": 0.64497807747426
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2024,
+        "group": "ABOVE_60D_LOW",
+        "n": 9,
+        "mean_E_hurdle": 0.3552682098375337,
+        "mean_net": 0.3719348765042004
+      },
+      {
+        "variable": "V2_NewLow60",
+        "year": 2026,
+        "group": "ABOVE_60D_LOW",
+        "n": 5,
+        "mean_E_hurdle": 0.03153693325640723,
+        "mean_net": 0.048203599923073895
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2010,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": 0.30306686072884087,
+        "mean_net": 0.31973352739550753
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2010,
+        "group": "REPEAT_20D",
+        "n": 3,
+        "mean_E_hurdle": 0.2180265702891825,
+        "mean_net": 0.24043397769658992
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2011,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": 0.08824741772107081,
+        "mean_net": 0.10491408438773749
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2011,
+        "group": "REPEAT_20D",
+        "n": 4,
+        "mean_E_hurdle": 0.1623025380878382,
+        "mean_net": 0.1789692047545049
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2012,
+        "group": "FRESH_GAP",
+        "n": 6,
+        "mean_E_hurdle": 0.12596304445544523,
+        "mean_net": 0.1426297111221119
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2012,
+        "group": "REPEAT_20D",
+        "n": 7,
+        "mean_E_hurdle": 0.06003336049017365,
+        "mean_net": 0.07670002715684034
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2013,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": 0.2649492372059508,
+        "mean_net": 0.2816159038726175
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2017,
+        "group": "FRESH_GAP",
+        "n": 6,
+        "mean_E_hurdle": -0.13905402999017924,
+        "mean_net": -0.12238736332351258
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2017,
+        "group": "REPEAT_20D",
+        "n": 4,
+        "mean_E_hurdle": -0.07209983238202894,
+        "mean_net": -0.051752610159806714
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2018,
+        "group": "FRESH_GAP",
+        "n": 9,
+        "mean_E_hurdle": -0.03891087971452228,
+        "mean_net": -0.02094791675155933
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2018,
+        "group": "REPEAT_20D",
+        "n": 17,
+        "mean_E_hurdle": 0.029263099034136247,
+        "mean_net": 0.04594610557008396
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2021,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": 0.30162133721079476,
+        "mean_net": 0.3182880038774614
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2022,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": 0.6283114108075933,
+        "mean_net": 0.64497807747426
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2024,
+        "group": "FRESH_GAP",
+        "n": 6,
+        "mean_E_hurdle": 0.35253840127060027,
+        "mean_net": 0.36920506793726693
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2024,
+        "group": "REPEAT_20D",
+        "n": 3,
+        "mean_E_hurdle": 0.36072782697140066,
+        "mean_net": 0.3773944936380673
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2026,
+        "group": "FRESH_GAP",
+        "n": 3,
+        "mean_E_hurdle": -0.0022611722583415483,
+        "mean_net": 0.01440549440832512
+      },
+      {
+        "variable": "V3_PriorTrigGap",
+        "year": 2026,
+        "group": "REPEAT_20D",
+        "n": 2,
+        "mean_E_hurdle": 0.0822340915285304,
+        "mean_net": 0.09890075819519706
+      }
+    ],
+    "classification": {
+      "V1_MarketRegime": {
+        "label": "Regime-Not Supported",
+        "criteria": {
+          "dir_H60_same_sign_two_pools": true,
+          "weeks_H60_both_groups_ge10": true,
+          "holm12_both_H60_lt005": false,
+          "dir_H45_same_sign_two_pools": true,
+          "H3_ex2024_not_reversed": true
+        },
+        "underpowered_tests": [],
+        "reasons": [
+          "dir_H60_same_sign_two_pools=PASS",
+          "weeks_H60_both_groups_ge10=PASS",
+          "holm12_both_H60_lt005=FAIL",
+          "dir_H45_same_sign_two_pools=PASS",
+          "H3_ex2024_not_reversed=PASS"
+        ]
+      },
+      "V2_NewLow60": {
+        "label": "Underpowered",
+        "criteria": {
+          "dir_H60_same_sign_two_pools": true,
+          "weeks_H60_both_groups_ge10": false,
+          "holm12_both_H60_lt005": false,
+          "dir_H45_same_sign_two_pools": true,
+          "H3_ex2024_not_reversed": true
+        },
+        "underpowered_tests": [
+          "H3_H60",
+          "H3_H45"
+        ],
+        "reasons": [
+          "dir_H60_same_sign_two_pools=PASS",
+          "weeks_H60_both_groups_ge10=FAIL",
+          "holm12_both_H60_lt005=FAIL",
+          "dir_H45_same_sign_two_pools=PASS",
+          "H3_ex2024_not_reversed=PASS"
+        ]
+      },
+      "V3_PriorTrigGap": {
+        "label": "Regime-Not Supported",
+        "criteria": {
+          "dir_H60_same_sign_two_pools": true,
+          "weeks_H60_both_groups_ge10": true,
+          "holm12_both_H60_lt005": false,
+          "dir_H45_same_sign_two_pools": false,
+          "H3_ex2024_not_reversed": true
+        },
+        "underpowered_tests": [],
+        "reasons": [
+          "dir_H60_same_sign_two_pools=PASS",
+          "weeks_H60_both_groups_ge10=PASS",
+          "holm12_both_H60_lt005=FAIL",
+          "dir_H45_same_sign_two_pools=FAIL",
+          "H3_ex2024_not_reversed=PASS"
+        ]
+      }
+    },
+    "hard_prohibition_obeyed": "未做任何过滤账户回测、未展示过滤后年化/回撤"
+  },
+  "r3c": {
+    "cutpoints": {
+      "low": -0.34394946253400654,
+      "high": -0.2867892394962581
+    },
+    "tests": {
+      "C_H3_H60": {
+        "test_id": "C_H3_H60",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 60,
+        "n_deep": 28,
+        "n_shallow": 28,
+        "weeks_deep": 17,
+        "weeks_shallow": 19,
+        "mean_deep": 0.23036438640791,
+        "mean_shallow": 0.04614987467214419,
+        "diff": 0.1842145117357658,
+        "ci95": [
+          0.007430705242757486,
+          0.3516810492827915
+        ],
+        "p_gt0": 0.9799,
+        "p_raw": 0.0404
+      },
+      "C_H3_H45": {
+        "test_id": "C_H3_H45",
+        "pool": "H3-MR-L",
+        "pool_key": "H3",
+        "h": 45,
+        "n_deep": 28,
+        "n_shallow": 28,
+        "weeks_deep": 17,
+        "weeks_shallow": 19,
+        "mean_deep": 0.17045909928403308,
+        "mean_shallow": 0.015328744625552072,
+        "diff": 0.15513035465848102,
+        "ci95": [
+          0.03913513588470957,
+          0.2580427291244603
+        ],
+        "p_gt0": 0.9951,
+        "p_raw": 0.01
+      },
+      "C_H2_H60": {
+        "test_id": "C_H2_H60",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 60,
+        "n_deep": 1420,
+        "n_shallow": 1777,
+        "weeks_deep": 142,
+        "weeks_shallow": 218,
+        "mean_deep": 0.167935874685793,
+        "mean_shallow": 0.0746552407390698,
+        "diff": 0.09328063394672319,
+        "ci95": [
+          -0.02035278840644957,
+          0.16381292126416458
+        ],
+        "p_gt0": 0.9229,
+        "p_raw": 0.1544
+      },
+      "C_H2_H45": {
+        "test_id": "C_H2_H45",
+        "pool": "H2",
+        "pool_key": "H2",
+        "h": 45,
+        "n_deep": 1447,
+        "n_shallow": 1888,
+        "weeks_deep": 142,
+        "weeks_shallow": 225,
+        "mean_deep": 0.12094141214061764,
+        "mean_shallow": 0.05915675288089572,
+        "diff": 0.06178465925972192,
+        "ci95": [
+          0.0051385388533762184,
+          0.10011285629403999
+        ],
+        "p_gt0": 0.9832,
+        "p_raw": 0.0338
+      }
+    },
+    "buckets": {
+      "H3_H60": {
+        "SHALLOW": {
+          "n": 28,
+          "weeks": 19,
+          "mean_net": 0.06335225562452515,
+          "win_hurdle": 0.5,
+          "win_net": 0.5357142857142857,
+          "mean_E_hurdle": 0.04614987467214419,
+          "mean_E_main": 0.04651112018349883,
+          "mean_mae": -0.13382794668304127,
+          "monthly_std": 0.2564329103630222,
+          "n_months": 14,
+          "nonoverlap60_std": 0.1872950241762195,
+          "n_windows60": 10
+        },
+        "MID": {
+          "n": 29,
+          "weeks": 21,
+          "mean_net": 0.08172899812635472,
+          "win_hurdle": 0.5862068965517241,
+          "win_net": 0.6206896551724138,
+          "mean_E_hurdle": 0.06466003260911332,
+          "mean_E_main": 0.05484334180460202,
+          "mean_mae": -0.08185361388064341,
+          "monthly_std": 0.19235190066482563,
+          "n_months": 16,
+          "nonoverlap60_std": 0.21270737725344083,
+          "n_windows60": 11
+        },
+        "DEEP": {
+          "n": 28,
+          "weeks": 17,
+          "mean_net": 0.24764613243965602,
+          "win_hurdle": 0.75,
+          "win_net": 0.7857142857142857,
+          "mean_E_hurdle": 0.23036438640791,
+          "mean_E_main": 0.12487418831718644,
+          "mean_mae": -0.07374997452220769,
+          "monthly_std": 0.26818548234292805,
+          "n_months": 15,
+          "nonoverlap60_std": 0.2547767072261969,
+          "n_windows60": 11
+        },
+        "n_na": 0
+      },
+      "H3_H45": {
+        "SHALLOW": {
+          "n": 28,
+          "weeks": 19,
+          "mean_net": 0.02850334780015525,
+          "win_hurdle": 0.5,
+          "win_net": 0.5,
+          "mean_E_hurdle": 0.015328744625552072,
+          "mean_E_main": 0.010270830095972974,
+          "mean_mae": -0.10733376505838733,
+          "monthly_std": 0.13658650462650568,
+          "n_months": 14,
+          "nonoverlap60_std": 0.13249985485542984,
+          "n_windows60": 10
+        },
+        "MID": {
+          "n": 29,
+          "weeks": 21,
+          "mean_net": 0.09508811055548853,
+          "win_hurdle": 0.5862068965517241,
+          "win_net": 0.6206896551724138,
+          "mean_E_hurdle": 0.08200381936774907,
+          "mean_E_main": 0.07594855707439659,
+          "mean_mae": -0.06867782260760465,
+          "monthly_std": 0.1220949485774522,
+          "n_months": 16,
+          "nonoverlap60_std": 0.09340141070502384,
+          "n_windows60": 11
+        },
+        "DEEP": {
+          "n": 28,
+          "weeks": 17,
+          "mean_net": 0.18295909928403312,
+          "win_hurdle": 0.8571428571428571,
+          "win_net": 0.8571428571428571,
+          "mean_E_hurdle": 0.17045909928403308,
+          "mean_E_main": 0.07100248070326523,
+          "mean_mae": -0.07248326094022318,
+          "monthly_std": 0.14473461771311955,
+          "n_months": 15,
+          "nonoverlap60_std": 0.14097545422125463,
+          "n_windows60": 11
+        },
+        "n_na": 0
+      },
+      "H2_H60": {
+        "SHALLOW": {
+          "n": 1777,
+          "weeks": 218,
+          "mean_net": 0.09141585475770297,
+          "win_hurdle": 0.6454698930782217,
+          "win_net": 0.6893640967923467,
+          "mean_E_hurdle": 0.0746552407390698,
+          "mean_E_main": 0.03671685161556392,
+          "mean_mae": -0.09549987811581058,
+          "monthly_std": 0.21147013278762924,
+          "n_months": 110,
+          "nonoverlap60_std": 0.2268450469508926,
+          "n_windows60": 40
+        },
+        "MID": {
+          "n": 1035,
+          "weeks": 141,
+          "mean_net": 0.11955136086569275,
+          "win_hurdle": 0.7111111111111111,
+          "win_net": 0.7410628019323672,
+          "mean_E_hurdle": 0.10282887025914418,
+          "mean_E_main": 0.049734553473598946,
+          "mean_mae": -0.09061852302153048,
+          "monthly_std": 0.22881958653844495,
+          "n_months": 71,
+          "nonoverlap60_std": 0.17858130857429333,
+          "n_windows60": 29
+        },
+        "DEEP": {
+          "n": 1420,
+          "weeks": 142,
+          "mean_net": 0.18471873853555826,
+          "win_hurdle": 0.776056338028169,
+          "win_net": 0.7985915492957747,
+          "mean_E_hurdle": 0.167935874685793,
+          "mean_E_main": 0.08800018814164694,
+          "mean_mae": -0.0793086769913381,
+          "monthly_std": 0.22010564628856927,
+          "n_months": 75,
+          "nonoverlap60_std": 0.1895022370383329,
+          "n_windows60": 34
+        },
+        "n_na": 0
+      },
+      "H2_H45": {
+        "SHALLOW": {
+          "n": 1888,
+          "weeks": 225,
+          "mean_net": 0.07176091954756239,
+          "win_hurdle": 0.6329449152542372,
+          "win_net": 0.6721398305084746,
+          "mean_E_hurdle": 0.05915675288089572,
+          "mean_E_main": 0.02673118455031955,
+          "mean_mae": -0.0873369730118736,
+          "monthly_std": 0.20457414765201767,
+          "n_months": 112,
+          "nonoverlap60_std": 0.2559505593917375,
+          "n_windows60": 40
+        },
+        "MID": {
+          "n": 1042,
+          "weeks": 141,
+          "mean_net": 0.10227047493342799,
+          "win_hurdle": 0.7140115163147792,
+          "win_net": 0.7437619961612284,
+          "mean_E_hurdle": 0.0897142262663348,
+          "mean_E_main": 0.041707018570008816,
+          "mean_mae": -0.08284242433282386,
+          "monthly_std": 0.17010867957195092,
+          "n_months": 71,
+          "nonoverlap60_std": 0.15120983188212234,
+          "n_windows60": 29
+        },
+        "DEEP": {
+          "n": 1447,
+          "weeks": 142,
+          "mean_net": 0.133558128718979,
+          "win_hurdle": 0.7581202487906012,
+          "win_net": 0.7823082239115411,
+          "mean_E_hurdle": 0.12094141214061764,
+          "mean_E_main": 0.0703986427130051,
+          "mean_mae": -0.07089492457976657,
+          "monthly_std": 0.2043496402177549,
+          "n_months": 75,
+          "nonoverlap60_std": 0.19668730287753597,
+          "n_windows60": 34
+        },
+        "n_na": 0
+      }
+    },
+    "classification": {
+      "label": "Not Confirmed",
+      "criteria": {
+        "H3_H60_deep_minus_shallow_gt0": true,
+        "H2_H60_deep_minus_shallow_gt0": true,
+        "H3_H60_holm_lt005": false,
+        "H2_H60_holm_lt005": false,
+        "H3_H45_same_sign_gt0": true,
+        "H2_H45_same_sign_gt0": true
+      },
+      "reasons": [
+        "H3_H60_deep_minus_shallow_gt0=PASS",
+        "H2_H60_deep_minus_shallow_gt0=PASS",
+        "H3_H60_holm_lt005=FAIL",
+        "H2_H60_holm_lt005=FAIL",
+        "H3_H45_same_sign_gt0=PASS",
+        "H2_H45_same_sign_gt0=PASS"
+      ]
+    }
+  },
+  "skip_reason_distribution": {
+    "P20000_B60": {
+      "n_trades": 77,
+      "skip_reasons": {
+        "MAX_POSITIONS": 8
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P20000_B75": {
+      "n_trades": 75,
+      "skip_reasons": {
+        "MAX_POSITIONS": 9,
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P20000_F050": {
+      "n_trades": 75,
+      "skip_reasons": {
+        "MAX_POSITIONS": 9,
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P20000_F033": {
+      "n_trades": 75,
+      "skip_reasons": {
+        "MAX_POSITIONS": 9,
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P20000_F025": {
+      "n_trades": 75,
+      "skip_reasons": {
+        "MAX_POSITIONS": 9,
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P10000_B60": {
+      "n_trades": 85,
+      "skip_reasons": {},
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P10000_B75": {
+      "n_trades": 84,
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P10000_F050": {
+      "n_trades": 84,
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P10000_F033": {
+      "n_trades": 84,
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 0,
+      "n_merged_into_timeout": 0
+    },
+    "P10000_F025": {
+      "n_trades": 84,
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 1
+      },
+      "n_partial_skipped_lot": 1,
+      "n_merged_into_timeout": 0
+    }
+  },
+  "limitations": [
+    "本轮是同一段 2010–2026 历史的样本内探索，不是预注册验证，不能当证明；任何线索若要使用必须另立新 SPEC 并预注册封存，由用户拍板。",
+    "R3-A 主池只有 85 笔信号、35 个独立周（非重叠批次更少），统计功效有限；所有 25 个检验事先写死并做族内 Holm/BH 校正，未通过就是未通过。",
+    "R3-A 信号级/账户级主口径为 NAV_account（合并 CA 缓存，H3 交易 CA 覆盖 100%）；NAV_adj 价格口径并列对照，其中 2 笔送转交易（603828、600189）在价格口径下会失真，故不作为主口径。",
+    "R3-A H2 宽池复核为价格口径（H2 涉及 1,929 只股票，绝大多数无 CA 缓存），仅作方向一致性描述，不占正式检验名额；其中 7 笔信号因 75 天路径末端没有有效可卖 bar（退市/长期停牌/连续跌停顺延超出路径窗口）记 DATA_END，fail-closed 不入配对统计（n_excluded_data_end=7）。",
+    "R3-B / R3-C 使用冻结事件表 net（价格口径、P=1万、不含分红），与 R2 实验室同口径；R3-B 只做分层统计，严禁把分组条件当过滤器回测。",
+    "R3-B 的 V1（MA200）在 2010-06-04 与 2010-07-02 两个触发周（H3 6 笔、H2 53 笔）因 H00300 历史不足 200 个交易日而记 NA（fail-closed，不入 ABOVE/BELOW 两组比较）。",
+    "R3-B 的 V2（60 日新低）在 H3-MR-L 主池只有 2 笔 / 1 个独立周 → Underpowered-Layer，不能评为线索。",
+    "R3-C 只回答机制问题，不产出任何按跌幅过滤的交易建议；跌得深往往伴随基本面雷和退市风险（见 pe_explore_v1：H3-MR-L 后来退市股票 2 笔平均净收益 −8.22%、胜率 0%；H2 后来退市股票 166 笔平均净收益 4.92%）。",
+    "分批止盈按『拆腿法』精确口径实现（每条腿分别 apply_corporate_actions_to_trade / leg_ca_plan 处理分红送转与按各自持有天数计税）；账户账本与拆腿法单笔对拍见 baseline_selfcheck / account_reconciliation。",
+    "R3-A 的 E_hurdle 时间门槛按资金加权持有天数计算（部分止盈时两腿按初始资金权重加权），等价于两腿 E_hurdle 的加权和。"
+  ],
+  "final_verification": {
+    "pytest": {
+      "returncode": 0,
+      "seconds": 22.6,
+      "tail": "........................................................................ [ 46%]\n........................................................................ [ 92%]\n...........                                                              [100%]\n============================== warnings summary ===============================\ntests/test_module_c_sw_full.py::test_lightweight_breadth_exactly_matches_v1_on_synthetic\n  D:\\Code\\WorkSpace\\ashare-quant-lab\\src\\aql\\analysis\\module_a_eval.py:136: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).\n  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n    df.sort_values([\"code\", \"date\"], inplace=True, ignore_index=True)\n\ntests/test_module_c_sw_full.py::test_lightweight_breadth_exactly_matches_v1_on_synthetic\n  D:\\Code\\WorkSpace\\ashare-quant-lab\\src\\aql\\analysis\\module_c_sw_full.py:77: Pandas4Warning: The inplace keyword in DataFrame.sort_values is deprecated and will be removed in a future version (PDEP-8).\n  See https://pandas.pydata.org/docs/dev/whatsnew/v3.1.0.html#deprecation-inplace for more details.\n    out.sort_values([\"code\", \"date\"], inplace=True, ignore_index=True)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n155 passed, 2 warnings in 22.17s",
+      "n_passed": 155,
+      "pass": true
+    },
+    "health_check": {
+      "returncode": 0,
+      "seconds": 2.8,
+      "tail": "{\n  \"n_checks\": 50,\n  \"n_failed\": 0,\n  \"all_pass\": true,\n  \"failed_ids\": []\n}\nwrote D:\\Code\\WorkSpace\\ashare-quant-lab\\reports\\data_health_v1\\health_report.json and health_report.md",
+      "parsed": {
+        "n_checks": 50,
+        "n_failed": 0,
+        "all_pass": true,
+        "failed_ids": []
+      },
+      "pass": true
+    },
+    "golden_check": {
+      "returncode": 0,
+      "seconds": 57.1,
+      "tail": "{\n  \"n_sha_checks\": 4,\n  \"n_sha_failed\": 0,\n  \"n_manifest_checks\": 22,\n  \"n_manifest_failed\": 0,\n  \"rerun_performed\": true,\n  \"rerun_mismatches\": 0,\n  \"all_pass\": true,\n  \"n_failed\": 0\n}\nwrote D:\\Code\\WorkSpace\\ashare-quant-lab\\reports\\golden_check_v1\\golden_check.json and golden_check.md",
+      "parsed": {
+        "n_sha_checks": 4,
+        "n_sha_failed": 0,
+        "n_manifest_checks": 22,
+        "n_manifest_failed": 0,
+        "rerun_performed": true,
+        "rerun_mismatches": 0,
+        "all_pass": true,
+        "n_failed": 0
+      },
+      "pass": true
+    },
+    "all_pass": true
+  }
+}
