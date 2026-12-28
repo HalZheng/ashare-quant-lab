@@ -1,0 +1,148 @@
+{
+  "prereg_version": "SPEC-prereg-osratio-rel-v1",
+  "frozen_date": "2026-12-27",
+  "spec_parent": "SPEC-v1.4.md (v1.4 remains highest framework authority; this preregisters one independent exploratory family OSR-REL)",
+  "signal_start": "2027-01-01",
+  "signal_end": "2029-12-31",
+  "data_end_allow": "2030-03-31",
+  "min_benchmark_date_required": "2030-03-25",
+  "time_lock_datetime": "2030-04-01T00:00:00",
+  "extension": {
+    "allowed_once_only": true,
+    "only_if_primary_verdict_in": [
+      "Directionally Consistent"
+    ],
+    "extended_signal_end": "2031-12-31",
+    "extended_time_lock_datetime": "2032-04-01T00:00:00"
+  },
+  "industries_l1_31": [
+    "801010",
+    "801030",
+    "801040",
+    "801050",
+    "801080",
+    "801110",
+    "801120",
+    "801130",
+    "801140",
+    "801150",
+    "801160",
+    "801170",
+    "801180",
+    "801200",
+    "801210",
+    "801230",
+    "801710",
+    "801720",
+    "801730",
+    "801740",
+    "801750",
+    "801760",
+    "801770",
+    "801780",
+    "801790",
+    "801880",
+    "801890",
+    "801950",
+    "801960",
+    "801970",
+    "801980"
+  ],
+  "equity_universe": {
+    "include_prefixes": [
+      "60",
+      "00",
+      "30",
+      "68"
+    ],
+    "exclude_prefixes": [
+      "689"
+    ],
+    "exclude_bj_reason": "SW 801xxx indices do not include BJ constituents"
+  },
+  "clean_taxonomy_start": "2021-07-30",
+  "rsi_w_period": 14,
+  "rsi_w_threshold": 30.0,
+  "n_valid_min": 30,
+  "os_mkt_min_valid_industries": 25,
+  "vol_window_days": 120,
+  "ann_trading_days": 242,
+  "regime_ma_days": 200,
+  "regime_index": "000300_TR_H00300",
+  "warm_start_ew_or_cap_index": "2021-07-30",
+  "cap_index_min_constituents": 20,
+  "hs": {
+    "main": 60,
+    "confirm": 45
+  },
+  "model_main_cols": [
+    "D",
+    "os_mkt",
+    "os_rel",
+    "vol120",
+    "regime_bin",
+    "rel_lag20",
+    "rel_lag60"
+  ],
+  "model_no_mom_cols": [
+    "D",
+    "os_mkt",
+    "os_rel",
+    "vol120",
+    "regime_bin"
+  ],
+  "fixed_effects": [
+    "industry",
+    "year_of_signal_date"
+  ],
+  "inference": {
+    "method": "Hansen-Hodrick fixed overlap-kernel covariance (aql.analysis.panel_hac.ols_overlap_hh)",
+    "W_rule": "ceil(H / 5)",
+    "tail": "two-sided standard normal via erfc",
+    "bh_fdr_m": 4,
+    "family_q_threshold": 0.1,
+    "t1_raw_p_threshold": 0.05
+  },
+  "mse_per_1sd_decimal_h60": 0.004,
+  "attribution_thresholds": {
+    "mom_attenuation_refute_threshold": 0.6,
+    "ci_upper_std_units_mse_compare": true,
+    "style_t3_suspect_ratio": 0.5
+  },
+  "power_guard": {
+    "g_min_clusters_main_for_confirm": 120
+  },
+  "g0_guards": {
+    "min_median_industries_in_panel": 25,
+    "min_mcap_weight_coverage_ratio": 0.6,
+    "max_week_share_below_coverage": 0.1
+  },
+  "portfolio_g10": {
+    "initial_cash_C": 200000.0,
+    "per_position_P": 10000.0,
+    "max_concurrent_positions": 3,
+    "top_k_industries_per_week": 3,
+    "cooling_rule": "next_signal_cal >= last_signal_cal + H + 1 (same industry)",
+    "entry": "T+1 open of synthetic cap-weighted open index",
+    "exit": "T+H close of cap-weighted close index",
+    "share_unit": 1.0,
+    "fee_rate_commission": 0.00025,
+    "min_commission": 5.0,
+    "stamp_duty_etf": 0.0,
+    "slippage_per_side": 0.0002,
+    "cash_rate_file": "data/cash_rate_shibor_1w.parquet",
+    "benchmark_tr_for_hold_and_bcm": "H00852 (CSI1000 total return)",
+    "g10_thresholds": {
+      "cagr_nav": 0.05,
+      "cagr_excess": 0.035,
+      "calmar": 0.5,
+      "mdd_nav_max": 0.2,
+      "beat_b_cash_matched": true,
+      "beat_h00852_cagr": true
+    },
+    "h_main": 60,
+    "h_confirm_report_only": 45
+  },
+  "pr4_decision": "No ETF mapping layer (chose DRAFT PR-4 alternative): pure statistical test on cap-weighted TR-proxy index + theoretical G10 on synthetic cap-weighted index. Avoids future ETF liquidation/mapping drift and missing ETF NAV/premium data.",
+  "pr5_decision": "Allow exactly ONE pre-registered extension to 2031-12-31 ONLY if primary 36-month verdict is Directionally Consistent (never for Inconclusive with non-positive point estimate, never for Refuted/Supported)."
+}

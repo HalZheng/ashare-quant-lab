@@ -1,0 +1,19 @@
+{
+  "generated_at": "2026-12-27T15:18:52",
+  "study_version": "module_c_sw_v1",
+  "code_version": "aql.module_c_sw.v1.0.0",
+  "files": {
+    "module_c_sw_panel.csv": {
+      "rows": 15128,
+      "sha256": "410886dc3e0c864506168c1ad4316901304a4e73021c9221eb70841c7eeb9f24"
+    },
+    "module_c_sw_report.json": {
+      "rows": 4,
+      "sha256": "886cf3741772fb28c80a4a4b2e24392ef681ee1a03bc36fc9a5c8da1570f01f3"
+    },
+    "module_c_sw_report.md": {
+      "rows": 4,
+      "sha256": "ebf137995c37f6d16585e105c0420f4c3efcf4b47c53198724f8cf68760d4ef7"
+    }
+  }
+}

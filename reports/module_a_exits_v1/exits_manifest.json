@@ -1,0 +1,44 @@
+{
+  "generated_at": "2026-12-27T14:05:30",
+  "study_version": "exits_v1",
+  "code_version": "aql.module_a_exits.v1.0.0",
+  "params_hash": "c0ebc0e2f0595abf04e4acc2f4008b797e69e2cf4cfcc38d19470c78165e718e",
+  "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+  "data_fix": {
+    "name": "special_treatment_v1",
+    "path": "data\\stocks\\special_treatment\\special_treatment_intervals.parquet",
+    "sha256": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+    "n_intervals": 114,
+    "n_codes_in_intervals": 114,
+    "n_codes_hit": 114,
+    "rows_flagged": 2295,
+    "start_min": "2014-04-21",
+    "start_max": "2026-10-23"
+  },
+  "files": {
+    "exits_event_summary.csv": {
+      "rows": 36,
+      "sha256": "1c77b523059c3c41349ec0dfa2c200d7dd07d6bffb236ef8dbd683f62a384a01"
+    },
+    "exits_portfolio_summary.csv": {
+      "rows": 29,
+      "sha256": "30788b55daa7ab329881b7b9dedf7069127ebbae25dbdc33f018962b5a867240"
+    },
+    "exits_events.parquet": {
+      "rows": 6489,
+      "sha256": "c27bf3ccf44ef5d4ec02cea6c9d7a0ab52694cd7999a7085cbeda433a9f89b3e"
+    },
+    "exits_nav.parquet": {
+      "rows": 148464,
+      "sha256": "5ccf23456f465a1d4d2a31deb402c176bebd1a19e4a4e9eb9e27e78f81ff7271"
+    },
+    "exits_report.json": {
+      "rows": 9,
+      "sha256": "e2cdfb439a6afdb95b750c4f58dbcf9a99a7c4c404251c8591ae73d680dae673"
+    },
+    "exits_report.md": {
+      "rows": 9,
+      "sha256": "d98eba90d79b992741b76c1779e4919c2e48f5b435fe5d01d2e2f4f80ce1fc30"
+    }
+  }
+}

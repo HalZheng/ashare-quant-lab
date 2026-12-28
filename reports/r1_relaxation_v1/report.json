@@ -1,0 +1,206 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T13:10:40",
+    "spec": "SPEC-v1.5.md §7.2 (R1 Option 3 relaxation sensitivity)",
+    "code_version": "aql.r1_relaxation.v1.0.0",
+    "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.r1_relaxation_sensitivity",
+    "runtime_seconds": 22.1,
+    "note": "Sensitivity of the satellite lines only; per-trade lines unchanged. Exploratory."
+  },
+  "lines": {
+    "main_portfolio_cagr": 0.1,
+    "cash_excess_pass": 0.05,
+    "mdd_floor_now": 0.15,
+    "mdd_floor_relaxed": 0.2,
+    "metric_rule": "NAV_account if CA_coverage>=95% else NAV_adj"
+  },
+  "n_records": 201,
+  "max_cagr_record": {
+    "label": "H3-MR-L-base × P=100000 × H60",
+    "source": "sizing_extrapolation",
+    "cagr": 0.09744873360190809,
+    "mdd": -0.17588136717449498,
+    "cagr_excess": 0.07154479161571792,
+    "metric_used": "NAV_account",
+    "detail": "max_positions=2, n_trades=28"
+  },
+  "metric_sensitivity_g1": {
+    "account": {
+      "cagr": 0.09584226466220103,
+      "mdd": -0.1453460960931484,
+      "cagr_excess": 0.06993832267601086,
+      "ca_coverage": 1.0
+    },
+    "nav_adj": {
+      "cagr": 0.09352951210664706,
+      "mdd": -0.191696055512091,
+      "cagr_excess": 0.06762557012045689,
+      "ca_coverage": 0.875
+    }
+  },
+  "combos": [
+    {
+      "name": "A 当前硬线",
+      "benchmark": "main10",
+      "mdd_floor": 0.15,
+      "n_sat_pass": 0,
+      "n_all_pass": 0,
+      "top_passing": []
+    },
+    {
+      "name": "B 放宽回撤至 20%",
+      "benchmark": "main10",
+      "mdd_floor": 0.2,
+      "n_sat_pass": 0,
+      "n_all_pass": 0,
+      "top_passing": []
+    },
+    {
+      "name": "C 基准改为现金（超额 ≥5%）",
+      "benchmark": "cash",
+      "mdd_floor": 0.15,
+      "n_sat_pass": 18,
+      "n_all_pass": 14,
+      "top_passing": [
+        {
+          "label": "G1-topN5(fullCA) × P=50000 × H60",
+          "cagr": 0.09584226466220103,
+          "mdd": -0.1453460960931484,
+          "cagr_excess": 0.06993832267601086,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5(fullCA) × P=40000 × H60",
+          "cagr": 0.09517947356697154,
+          "mdd": -0.1355379757758033,
+          "cagr_excess": 0.06927553158078137,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "POSTHOC-G1|H60 × P=40000",
+          "cagr": 0.09329265201820136,
+          "mdd": -0.14602004335136098,
+          "cagr_excess": 0.06738871003201119,
+          "metric_used": "NAV_adj",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5(fullCA) × P=45000 × H60",
+          "cagr": 0.09124854860752185,
+          "mdd": -0.13414617913080196,
+          "cagr_excess": 0.06534460662133168,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "S2-UP2|H60 × P=50000",
+          "cagr": 0.08812709222663329,
+          "mdd": -0.11998289703001874,
+          "cagr_excess": 0.062223150240443115,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "frozen:H3-MR-L × P=50000 × H60",
+          "cagr": 0.08785254567522038,
+          "mdd": -0.13204029709750797,
+          "cagr_excess": 0.06194860368903021,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": null
+        },
+        {
+          "label": "G0-base|H60 × P=50000",
+          "cagr": 0.08785254567522038,
+          "mdd": -0.13204029709750797,
+          "cagr_excess": 0.06194860368903021,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "frozen:H3-MR × P=50000 × H60",
+          "cagr": 0.08652516023833345,
+          "mdd": -0.13091089156861757,
+          "cagr_excess": 0.06062121825214328,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": null
+        }
+      ]
+    },
+    {
+      "name": "D 同时放宽（现金 + 20%）",
+      "benchmark": "cash",
+      "mdd_floor": 0.2,
+      "n_sat_pass": 31,
+      "n_all_pass": 23,
+      "top_passing": [
+        {
+          "label": "H3-MR-L-base × P=100000 × H60",
+          "cagr": 0.09744873360190809,
+          "mdd": -0.17588136717449498,
+          "cagr_excess": 0.07154479161571792,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5(fullCA) × P=50000 × H60",
+          "cagr": 0.09584226466220103,
+          "mdd": -0.1453460960931484,
+          "cagr_excess": 0.06993832267601086,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5(fullCA) × P=40000 × H60",
+          "cagr": 0.09517947356697154,
+          "mdd": -0.1355379757758033,
+          "cagr_excess": 0.06927553158078137,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5|H60 × P=50000",
+          "cagr": 0.09352951210664706,
+          "mdd": -0.191696055512091,
+          "cagr_excess": 0.06762557012045689,
+          "metric_used": "NAV_adj",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "POSTHOC-G1|H60 × P=50000",
+          "cagr": 0.09352951210664706,
+          "mdd": -0.191696055512091,
+          "cagr_excess": 0.06762557012045689,
+          "metric_used": "NAV_adj",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "POSTHOC-G1|H60 × P=40000",
+          "cagr": 0.09329265201820136,
+          "mdd": -0.14602004335136098,
+          "cagr_excess": 0.06738871003201119,
+          "metric_used": "NAV_adj",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "G1-topN5(fullCA) × P=45000 × H60",
+          "cagr": 0.09124854860752185,
+          "mdd": -0.13414617913080196,
+          "cagr_excess": 0.06534460662133168,
+          "metric_used": "NAV_account",
+          "per_trade_pass_all": true
+        },
+        {
+          "label": "POSTHOC-G1|H60 × P=45000",
+          "cagr": 0.08905015227365354,
+          "mdd": -0.17946112850885987,
+          "cagr_excess": 0.06314621028746337,
+          "metric_used": "NAV_adj",
+          "per_trade_pass_all": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-28T14:06:31",
+  "study_version": "v16_baseline_recalc_v1",
+  "code_version": "aql.v16_baseline_recalc.v1.0.0",
+  "runtime_seconds": 1.24,
+  "files": {
+    "v16_baseline_recalc.json": "a7c9563f3cdb37e4e66e92594cd8f26eae34bf57b688f2d74dc8caa497ec9c92",
+    "v16_baseline_recalc.md": "2c104cc851757be054a2e077b1ba1e1aa967066b904f2ac11e2e396825a4cebe",
+    "v16_trades_hurdle.parquet": "5c134612ad0d52b72711441c54446d8711af4937e2d7344b48ff7a3c46e7d64c"
+  }
+}

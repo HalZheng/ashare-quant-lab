@@ -1,0 +1,9 @@
+{
+  "generated_at": "2026-12-28T15:48:27",
+  "code_version": "aql.p2_baseline_switch.v1.0.0",
+  "files": {
+    "p2_switch_report.md": "00dded04c80dfb8d88caee65e8102f0822e306c951a6f8ccb0746920d5db0530",
+    "p2_switch_report.json": "771f2f688017a6af9982d53addd437888fd1ecf29ca5a5b9b4a2eb8e9a6a5813",
+    "SPEC-baseline-p2-v1-draft.md": "2ce1bd8e10a70095d4026fcfd9b777ba04dfa14f04b2a450e2c3b9cf4baf956e"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-12-27T13:27:42",
+  "spec": "SPEC-v1.4.md",
+  "code_version": "aql.forward_2027.v1.0.0",
+  "config_path": "reports\\module_a_frozen_config.json",
+  "params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+  "start": "2027-01-01",
+  "asof": "2026-12-27",
+  "data_max": "2026-12-25",
+  "panel_path": "data\\stocks\\panel.parquet",
+  "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+  "status": {
+    "implementation_status": "PENDING_DATA",
+    "statistical_status": "NOT_STARTED",
+    "overall": "NOT_STARTED",
+    "elapsed_months": 0.0,
+    "independent_trigger_weeks": 0,
+    "n_closed_events_primary": 0
+  },
+  "outputs": [
+    {
+      "file": "signal_log.parquet",
+      "rows": 0,
+      "sha256": "137cc45b6040e0c879c8793ac2c2b3ff17d9751d3a990001a7c8609aff963913"
+    },
+    {
+      "file": "event_log.parquet",
+      "rows": 0,
+      "sha256": "8f779a3facd7581200946b99fd633d5a9bbba477c59b6bce74bc4ecb23a3bd28"
+    },
+    {
+      "file": "trade_ledger.parquet",
+      "rows": 0,
+      "sha256": "c55511fc545f2105991a0696bb2641988b54402c91eeacc5e7c9cadb3c222e34"
+    },
+    {
+      "file": "nav_daily.parquet",
+      "rows": 0,
+      "sha256": "a796b5942f48fa5ceef066df65dd85030746ab69d2497433429b99729de48b6d"
+    },
+    {
+      "file": "breadth_log.parquet",
+      "rows": 0,
+      "sha256": "2e3fad47b10940ff4743708ac511d60e03f75399004d09464c49b8489d6aab08"
+    },
+    {
+      "file": "forward_report.json",
+      "rows": 1,
+      "sha256": "def3c199d6447e524b385e5c23d3e84f381145592e22e3c6a35ad138591987e1"
+    },
+    {
+      "file": "forward_report.md",
+      "rows": 1,
+      "sha256": "11bb1caf31541bceb76dd9b2d7879bdb76f2d5a6fd41c9fc19e698d3b8605316"
+    }
+  ]
+}

@@ -1,0 +1,449 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T15:48:27",
+    "study_version": "p2_switch_v1",
+    "code_version": "aql.p2_baseline_switch.v1.0.0",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.p2_baseline_switch",
+    "inputs": {
+      "v16_report": {
+        "path": "reports/v16_baseline_recalc_v1/v16_baseline_recalc.json",
+        "sha256": "a7c9563f3cdb37e4e66e92594cd8f26eae34bf57b688f2d74dc8caa497ec9c92"
+      },
+      "pgrid_report": {
+        "path": "reports\\module_a_econ_pgrid_v1\\module_a_econ_pgrid_report.json",
+        "sha256": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8"
+      },
+      "trades": {
+        "path": "reports\\module_a_econ_pgrid_v1\\module_a_pgrid_trades.parquet",
+        "sha256": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6"
+      },
+      "nav": {
+        "path": "reports\\module_a_econ_pgrid_v1\\module_a_pgrid_nav_account.parquet",
+        "sha256": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45"
+      },
+      "events": {
+        "path": "reports/module_a_datacare_v1/module_a_events.parquet",
+        "sha256": "dd3c2d0f602c813086b282dd16b05a904bbc7620fc4c1a84a330d7e25cc4388b"
+      }
+    }
+  },
+  "summary": {
+    "p1": {
+      "P": 10000.0,
+      "max_positions": 20,
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "mean_net": 0.13974213184698808,
+      "mean_hurdle": 0.017183006535947707,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "payoff": 2.6437492323711496,
+      "profit_factor": 5.105170931475323,
+      "n_trades": 85,
+      "n_clusters_signal": 35,
+      "n_clusters": 35,
+      "trades_per_year": 5.0,
+      "u": 0.0646060341901067,
+      "calmar": 3.036142570393305,
+      "final_nav": 1351829.609197618,
+      "mean_holding_days": 61.858823529411765,
+      "n_pass": 8,
+      "n_sat": 6,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "n_clusters"
+      ]
+    },
+    "p2": {
+      "P": 20000.0,
+      "max_positions": 10,
+      "cagr_nav": 0.1301722548024098,
+      "mdd_nav": -0.08008962553797605,
+      "mean_net": 0.15058326690575805,
+      "mean_hurdle": 0.01723304473304473,
+      "mean_E_hurdle": 0.13335022217271333,
+      "win_hurdle": 0.6753246753246753,
+      "payoff": 2.655142718433151,
+      "profit_factor": 6.233813338930006,
+      "n_trades": 77,
+      "n_clusters_signal": 35,
+      "n_clusters": 32,
+      "trades_per_year": 4.529411764705882,
+      "u": 0.12131009699321046,
+      "calmar": 1.625332294014611,
+      "final_nav": 1609328.772711525,
+      "mean_holding_days": 62.03896103896104,
+      "n_pass": 8,
+      "n_sat": 6,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "n_clusters"
+      ]
+    },
+    "delta": {
+      "cagr_pp": 1.1507176206708047,
+      "mdd_pp": -4.100546666057204,
+      "mean_E_pp": 1.0791096861672969,
+      "win_hurdle_pp": 4.003055767761654,
+      "trades": -8,
+      "u_pp": 5.6704062803103765
+    },
+    "skipped_at_p2": [
+      {
+        "code": "603958",
+        "signal_date": "2018-02-23",
+        "entry_date": "2018-02-26",
+        "exit_date": "2018-05-24",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": 0.2928742415229824,
+        "E_hurdle_if_bought_at_1w": 0.27620757485631575
+      },
+      {
+        "code": "603800",
+        "signal_date": "2018-02-23",
+        "entry_date": "2018-02-26",
+        "exit_date": "2018-05-25",
+        "holding_days": 61,
+        "net_return_if_bought_at_1w": 0.6983655842194216,
+        "E_hurdle_if_bought_at_1w": 0.6814211397749772
+      },
+      {
+        "code": "002785",
+        "signal_date": "2018-07-20",
+        "entry_date": "2018-07-23",
+        "exit_date": "2018-10-22",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.05779918427552099,
+        "E_hurdle_if_bought_at_1w": -0.07446585094218766
+      },
+      {
+        "code": "603696",
+        "signal_date": "2018-08-24",
+        "entry_date": "2018-08-27",
+        "exit_date": "2018-11-26",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.28223505708128754,
+        "E_hurdle_if_bought_at_1w": -0.2989017237479542
+      },
+      {
+        "code": "603996",
+        "signal_date": "2018-08-24",
+        "entry_date": "2018-08-27",
+        "exit_date": "2018-11-26",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.1105507364773968,
+        "E_hurdle_if_bought_at_1w": -0.12721740314406346
+      },
+      {
+        "code": "002887",
+        "signal_date": "2018-08-24",
+        "entry_date": "2018-08-27",
+        "exit_date": "2018-11-26",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.10793247967910355,
+        "E_hurdle_if_bought_at_1w": -0.12459914634577021
+      },
+      {
+        "code": "603165",
+        "signal_date": "2018-09-07",
+        "entry_date": "2018-09-10",
+        "exit_date": "2018-12-10",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.02848486563467736,
+        "E_hurdle_if_bought_at_1w": -0.04515153230134403
+      },
+      {
+        "code": "002817",
+        "signal_date": "2018-09-07",
+        "entry_date": "2018-09-10",
+        "exit_date": "2018-12-10",
+        "holding_days": 60,
+        "net_return_if_bought_at_1w": -0.07922091501866076,
+        "E_hurdle_if_bought_at_1w": -0.09588758168532742
+      }
+    ],
+    "skipped_weight": {
+      "n_skipped": 8,
+      "mean_E_of_skipped": 0.023925684558080737,
+      "sum_E_of_skipped_pp": 19.14054764646459
+    },
+    "u_peak_p2": 1.072595,
+    "pgrid_p2_max_positions": 10,
+    "h45_p2": {
+      "cagr_nav": 0.12759302926745986,
+      "mdd_nav": -0.05978794441831814,
+      "mean_E_hurdle": 0.09528720909274693,
+      "win_hurdle": 0.6547619047619048,
+      "n_pass": 8
+    }
+  },
+  "rows": {
+    "P10000": {
+      "P": 10000.0,
+      "max_positions": 20,
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "mean_net": 0.13974213184698808,
+      "mean_hurdle": 0.017183006535947707,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "payoff": 2.6437492323711496,
+      "profit_factor": 5.105170931475323,
+      "n_trades": 85,
+      "n_clusters_signal": 35,
+      "n_clusters": 35,
+      "trades_per_year": 5.0,
+      "u": 0.0646060341901067,
+      "calmar": 3.036142570393305,
+      "final_nav": 1351829.609197618,
+      "mean_holding_days": 61.858823529411765,
+      "n_pass": 8,
+      "n_sat": 6,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "n_clusters"
+      ]
+    },
+    "P20000": {
+      "P": 20000.0,
+      "max_positions": 10,
+      "cagr_nav": 0.1301722548024098,
+      "mdd_nav": -0.08008962553797605,
+      "mean_net": 0.15058326690575805,
+      "mean_hurdle": 0.01723304473304473,
+      "mean_E_hurdle": 0.13335022217271333,
+      "win_hurdle": 0.6753246753246753,
+      "payoff": 2.655142718433151,
+      "profit_factor": 6.233813338930006,
+      "n_trades": 77,
+      "n_clusters_signal": 35,
+      "n_clusters": 32,
+      "trades_per_year": 4.529411764705882,
+      "u": 0.12131009699321046,
+      "calmar": 1.625332294014611,
+      "final_nav": 1609328.772711525,
+      "mean_holding_days": 62.03896103896104,
+      "n_pass": 8,
+      "n_sat": 6,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "n_clusters"
+      ]
+    },
+    "P30000": {
+      "P": 30000.0,
+      "max_positions": 6,
+      "cagr_nav": 0.1399593083295374,
+      "mdd_nav": -0.06891091099292224,
+      "mean_net": 0.1772557463445345,
+      "mean_hurdle": 0.01716579861111111,
+      "mean_E_hurdle": 0.1600899477334234,
+      "win_hurdle": 0.734375,
+      "payoff": 2.937873810280858,
+      "profit_factor": 8.813621430842574,
+      "n_trades": 64,
+      "n_clusters_signal": 35,
+      "n_clusters": 25,
+      "trades_per_year": 3.764705882352941,
+      "u": 0.15306489136760426,
+      "calmar": 2.031018111833008,
+      "final_nav": 1863992.130135921,
+      "mean_holding_days": 61.796875,
+      "n_pass": 8,
+      "n_sat": 6,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "n_clusters"
+      ]
+    },
+    "P50000": {
+      "P": 50000.0,
+      "max_positions": 4,
+      "cagr_nav": 0.14717211798640584,
+      "mdd_nav": -0.11433840721879773,
+      "mean_net": 0.18631314686421657,
+      "mean_hurdle": 0.016666666666666666,
+      "mean_E_hurdle": 0.16964648019754985,
+      "win_hurdle": 0.74,
+      "payoff": 2.995189616950874,
+      "profit_factor": 8.524770448244794,
+      "n_trades": 50,
+      "n_clusters_signal": 35,
+      "n_clusters": 23,
+      "trades_per_year": 2.9411764705882355,
+      "u": 0.194972194228904,
+      "calmar": 1.2871625691337258,
+      "final_nav": 2075453.0853507782,
+      "mean_holding_days": 60.0,
+      "n_pass": 8,
+      "n_sat": 5,
+      "failed": [],
+      "not_satisfied": [
+        "cagr_nav",
+        "mdd_nav",
+        "n_clusters"
+      ]
+    }
+  },
+  "p2_lines": [
+    {
+      "key": "cagr_nav",
+      "label": "综合年化（闲置按主仓10%）",
+      "value": 0.1301722548024098,
+      "pass_line": "≥10%",
+      "sat_line": "≥15%",
+      "pass": true,
+      "satisfied": false
+    },
+    {
+      "key": "mean_E_hurdle",
+      "label": "每笔平均 E_hurdle",
+      "value": 0.13335022217271333,
+      "pass_line": ">0",
+      "sat_line": "≥3pp",
+      "pass": true,
+      "satisfied": true
+    },
+    {
+      "key": "win_hurdle",
+      "label": "赢过门槛比例",
+      "value": 0.6753246753246753,
+      "pass_line": "≥55%",
+      "sat_line": "≥60%",
+      "pass": true,
+      "satisfied": true
+    },
+    {
+      "key": "mdd_nav",
+      "label": "卫星仓最大回撤",
+      "value": -0.08008962553797605,
+      "pass_line": "≤15%",
+      "sat_line": "≤10%",
+      "pass": true,
+      "satisfied": true
+    },
+    {
+      "key": "trades_per_year",
+      "label": "一年笔数",
+      "value": 4.529411764705882,
+      "pass_line": "≤10",
+      "sat_line": "≤6",
+      "pass": true,
+      "satisfied": true
+    },
+    {
+      "key": "n_clusters",
+      "label": "独立机会数（信号层）",
+      "value": 35,
+      "pass_line": "≥30",
+      "sat_line": "≥50",
+      "pass": true,
+      "satisfied": false
+    },
+    {
+      "key": "payoff",
+      "label": "盈亏比",
+      "value": 2.655142718433151,
+      "pass_line": "≥1.3",
+      "sat_line": "≥1.5",
+      "pass": true,
+      "satisfied": true
+    },
+    {
+      "key": "profit_factor",
+      "label": "利润因子",
+      "value": 6.233813338930006,
+      "pass_line": "≥1.3",
+      "sat_line": "≥1.5",
+      "pass": true,
+      "satisfied": true
+    }
+  ],
+  "per_year_p2": [
+    {
+      "year": 2010,
+      "n_trades": 6,
+      "mean_net": 0.28061365147305906,
+      "mean_E_hurdle": 0.26107661443602204,
+      "win_hurdle": 1.0,
+      "mean_holding_days": 70.33333333333333
+    },
+    {
+      "year": 2011,
+      "n_trades": 7,
+      "mean_net": 0.1477720436806433,
+      "mean_E_hurdle": 0.13110537701397668,
+      "win_hurdle": 0.8571428571428571,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2012,
+      "n_trades": 13,
+      "mean_net": 0.10765281809854922,
+      "mean_E_hurdle": 0.09098615143188257,
+      "win_hurdle": 0.5384615384615384,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2013,
+      "n_trades": 3,
+      "mean_net": 0.2863968881916072,
+      "mean_E_hurdle": 0.2697302215249406,
+      "win_hurdle": 1.0,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2017,
+      "n_trades": 10,
+      "mean_net": -0.045310499390780586,
+      "mean_E_hurdle": -0.06344938827966948,
+      "win_hurdle": 0.4,
+      "mean_holding_days": 65.3
+    },
+    {
+      "year": 2018,
+      "n_trades": 18,
+      "mean_net": 0.027686199489958967,
+      "mean_E_hurdle": 0.010371384675144158,
+      "win_hurdle": 0.3888888888888889,
+      "mean_holding_days": 62.333333333333336
+    },
+    {
+      "year": 2021,
+      "n_trades": 3,
+      "mean_net": 0.31880643813611825,
+      "mean_E_hurdle": 0.30213977146945165,
+      "win_hurdle": 1.0,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2022,
+      "n_trades": 3,
+      "mean_net": 0.6587795285460442,
+      "mean_E_hurdle": 0.6421128618793775,
+      "win_hurdle": 1.0,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2024,
+      "n_trades": 9,
+      "mean_net": 0.3746779948478993,
+      "mean_E_hurdle": 0.35801132818123266,
+      "win_hurdle": 1.0,
+      "mean_holding_days": 60.0
+    },
+    {
+      "year": 2026,
+      "n_trades": 5,
+      "mean_net": 0.0536083173391028,
+      "mean_E_hurdle": 0.036941650672436134,
+      "win_hurdle": 0.8,
+      "mean_holding_days": 60.0
+    }
+  ]
+}

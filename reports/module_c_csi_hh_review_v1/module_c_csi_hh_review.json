@@ -1,0 +1,3662 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T22:14:18",
+    "spec": "SPEC-v1.4.md §4.3 / §3.2 / §3.3 (formal frozen CSI Module C overlap-inference review)",
+    "study_version": "module_c_csi_hh_review_v1",
+    "code_version": "aql.module_c_csi_hh_review.v1.0.0",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.module_c_csi_hh_review --out-dir reports/module_c_csi_hh_review_v1 --n-boot 300",
+    "inference_note": "Replaces naive one-way weekly-cluster BH-FDR p with Hansen-Hodrick (1980) fixed overlap-kernel covariance (W=ceil(H/5) weeks) on identical frozen models, samples and BH family (m=3 per segment x H). Also reports naive cluster and block bootstrap (n_boot=300). Original frozen report files are NOT modified.",
+    "data_sources": {
+      "broad": "H00300.parquet (000300 total return)",
+      "industries": "INDEX_TOTAL_CODES mapped local files in data/index (H00986-H00995 for S1/S2; 932077CNY01-932086CNY01 + 931775CNY01 for S3/S2)",
+      "style_indices": "H00905, H00852, H20269 (all total return, local cache)",
+      "frozen_reference_json_sha256": "ec99e849feceb00afadfcec6e59d90da6125f3adb9397565868c2545143fceca",
+      "frozen_reference_md_sha256": "1c212c3581a0a20264bcc157c01887b5454500f3d038b72394790c6255110e00",
+      "parity_check": {
+        "max_abs_coef_diff_all": 0.0,
+        "by_segment": {
+          "S1": {
+            "45": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            },
+            "60": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            }
+          },
+          "S2": {
+            "45": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            },
+            "60": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            }
+          },
+          "S3": {
+            "45": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            },
+            "60": {
+              "n_obs_equal": true,
+              "max_coef_diff": 0.0
+            }
+          }
+        },
+        "passed": true
+      }
+    },
+    "segment_warmup_note": "Replicates frozen build_weekly_base which computes weekly RSI14 & residual index AFTER truncating daily history to [start, end] of each segment. Hence first ~14 weeks of S1/S2 (and ~120 trading days warm-up of residual regression) are excluded by NaN: S2 has only 27 (H45) / 24 (H60) weekly clusters.",
+    "pre_registered_h_gates": "H=60 main, H=45 confirmation (SPEC §4.5/§6.4); H=20 parallel report; H=90/120 diagnostic. We report all five H for completeness."
+  },
+  "parity_check": {
+    "max_abs_coef_diff_all": 0.0,
+    "by_segment": {
+      "S1": {
+        "45": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        },
+        "60": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        }
+      },
+      "S2": {
+        "45": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        },
+        "60": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        }
+      },
+      "S3": {
+        "45": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        },
+        "60": {
+          "n_obs_equal": true,
+          "max_coef_diff": 0.0
+        }
+      }
+    },
+    "passed": true
+  },
+  "synthesis": {
+    "IDX-0": [
+      "S1(H45)：重叠修正后不稳健（naive q=0.069 → HH q=0.424），D 系数 1.51%（块bootstrap CI [-0.62%, 3.33%]）",
+      "S1(H60)：重叠修正后不稳健（naive q=0.034 → HH q=0.469），D 系数 1.95%（块bootstrap CI [-0.81%, 4.41%]）",
+      "S2(H45)：HH 下通过 BH q<0.10（p_hh=0.0103, q=0.015），D 系数 8.16%（块bootstrap CI [-0.00%, 10.21%]）",
+      "S2(H60)：HH 下通过 BH q<0.10（p_hh=0.0029, q=0.004），D 系数 6.92%（块bootstrap CI [-0.00%, 8.52%]）",
+      "S3(H45)：HH 下通过 BH q<0.10（p_hh=0.0006, q=0.002），D 系数 8.59%（块bootstrap CI [1.99%, 15.32%]）",
+      "S3(H60)：HH 下通过 BH q<0.10（p_hh=0.0012, q=0.004），D 系数 9.25%（块bootstrap CI [0.88%, 17.63%]）"
+    ],
+    "IDX-3": [
+      "S1(H45)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0100, q=0.030，D_resid 系数 4.95%（HH 95% CI [1.18%, 8.72%]）",
+      "S1(H60)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0045, q=0.013，D_resid 系数 6.46%（HH 95% CI [2.01%, 10.92%]）",
+      "S2(H45)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0009, q=0.003，D_resid 系数 10.03%（HH 95% CI [4.13%, 15.94%]）",
+      "S2(H60)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0019, q=0.004，D_resid 系数 9.90%（HH 95% CI [3.67%, 16.14%]）",
+      "S3(H45)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0228, q=0.023，D_resid 系数 3.62%（HH 95% CI [0.50%, 6.74%]）",
+      "S3(H60)：显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0240, q=0.024，D_resid 系数 4.08%（HH 95% CI [0.54%, 7.62%]）"
+    ],
+    "IDX-V": [
+      "S1(H45)：naive 显著但重叠修正后不稳健（naive q=0.001 → HH q=0.42443647869182904）",
+      "S1(H60)：naive 显著但重叠修正后不稳健（naive q=0.001 → HH q=0.4687841539695185）",
+      "S2(H45)：naive 显著但重叠修正后不稳健（naive q=0.000 → HH q=0.2337664758713934）",
+      "S2(H60)：不显著（joint HH p=0.8771）",
+      "S3(H45)：联合项 HH 下通过 BH q<0.10（joint HH p=0.0204, q=0.023），D_high=-0.128 / D_low=+0.014",
+      "S3(H60)：联合项 HH 下通过 BH q<0.10（joint HH p=0.0053, q=0.008），D_high=-0.168 / D_low=+0.028"
+    ]
+  },
+  "segments": {
+    "S1": {
+      "role": "main",
+      "start": "2011-08-02",
+      "end": "2021-12-10",
+      "codes": [
+        "000986",
+        "000987",
+        "000988",
+        "000989",
+        "000990",
+        "000991",
+        "000992",
+        "000993",
+        "000994",
+        "000995"
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.015050197467826822,
+            "se_cluster": 0.008286458495318918,
+            "t": 1.8162400108959444,
+            "p": 0.06933356295920112,
+            "ci_cluster": [
+              -0.0011912611829982562,
+              0.0312916561186519
+            ],
+            "ci_block_boot": [
+              -0.006224065096052691,
+              0.03333902613000955
+            ],
+            "n_boot": 300,
+            "r2": 0.10400267531714813,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.06933356295920112
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.06779694503523497,
+            "se_D_high": 0.019193792772584133,
+            "t_D_high": 3.532232833735404,
+            "p_D_high": 0.00041206636906432337,
+            "coef_D_low": 0.015202806746655563,
+            "se_D_low": 0.01399562571604398,
+            "t_D_low": 1.0862541664877279,
+            "p_D_low": 0.27736655872212035,
+            "wald_joint": 14.7441456804762,
+            "p_joint": 0.0006285639152235605,
+            "ci_block_boot_D_high": [
+              0.012155540294316026,
+              0.10538013570350639
+            ],
+            "ci_block_boot_D_low": [
+              -0.037850269551259794,
+              0.05388930433884234
+            ],
+            "n_boot": 300,
+            "r2": 0.11422835376286111,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.0009428458728353408
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.04950843176628022,
+            "se_cluster": 0.014404080611299398,
+            "t": 3.437111545143876,
+            "p": 0.000587953414824538,
+            "ci_cluster": [
+              0.021276433768133398,
+              0.07774042976442704
+            ],
+            "ci_block_boot": [
+              0.0073159647515978156,
+              0.0935873775016222
+            ],
+            "n_boot": 300,
+            "r2": 0.113010838856064,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "bh_q": 0.0009428458728353408
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 4800,
+            "eigenvalues": [
+              1.3527029819117753,
+              1.1578211156028746,
+              0.865426003284549,
+              0.6240498992008003
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 4800,
+          "n_weeks": 480,
+          "n_industries": 10
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.01952877017514773,
+            "se_cluster": 0.00923167545825709,
+            "t": 2.1154090894389714,
+            "p": 0.03439509577410993,
+            "ci_cluster": [
+              0.0014346862769638348,
+              0.03762285407333163
+            ],
+            "ci_block_boot": [
+              -0.008060655638187402,
+              0.044094967294023575
+            ],
+            "n_boot": 300,
+            "r2": 0.13099476062513826,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.03439509577410993
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.05231992410382114,
+            "se_D_high": 0.025099777707076963,
+            "t_D_high": 2.084477588383955,
+            "p_D_high": 0.037116746740099016,
+            "coef_D_low": -0.004511693472789645,
+            "se_D_low": 0.022050936678139718,
+            "t_D_low": -0.20460325738735305,
+            "p_D_low": 0.8378821102166336,
+            "wald_joint": 14.49264601935215,
+            "p_joint": 0.0007127904999587117,
+            "ci_block_boot_D_high": [
+              -0.03564202844193873,
+              0.10052279618335315
+            ],
+            "ci_block_boot_D_low": [
+              -0.08546154795139514,
+              0.03799867648267455
+            ],
+            "n_boot": 300,
+            "r2": 0.14517928180774864,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.0010691857499380676
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.06464491413231994,
+            "se_cluster": 0.017685929269919604,
+            "t": 3.6551607295110373,
+            "p": 0.00025702090124157806,
+            "ci_cluster": [
+              0.029980492763277522,
+              0.09930933550136237
+            ],
+            "ci_block_boot": [
+              0.007114567851222281,
+              0.1244275457100048
+            ],
+            "n_boot": 300,
+            "r2": 0.14214489720000567,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "bh_q": 0.0007710627037247342
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 4760,
+            "eigenvalues": [
+              1.3570939298644584,
+              1.1581590162176016,
+              0.8652333491631429,
+              0.6195137047547978
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 4760,
+          "n_weeks": 476,
+          "n_industries": 10
+        }
+      },
+      "hh_by_h": {
+        "20": {
+          "n_obs_complete": 4850,
+          "n_weeks": 485,
+          "actual_signal_date_min": "2012-06-01",
+          "actual_signal_date_max": "2021-11-05",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.01605807984423782,
+              "se_hh": 0.011516287213911952,
+              "t_hh": 1.3943799373846177,
+              "p_hh": 0.1632029032391536,
+              "ci_hh": [
+                -0.006513843095029604,
+                0.03863000278350524
+              ],
+              "se_cluster": 0.00677211487139377,
+              "p_cluster": 0.01773014303514225
+            },
+            "n_obs": 4850,
+            "n_clusters": 485,
+            "W_overlap": 4,
+            "mde80_hh": 0.03224560419895346,
+            "bh_q_hh": 0.2448043548587304
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.03232914733366775,
+              "se_hh": 0.031495101893736506,
+              "t_hh": 1.0264817508051025,
+              "p_hh": 0.30466456126420927,
+              "ci_hh": [
+                -0.029401252378055805,
+                0.0940595470453913
+              ],
+              "se_cluster": 0.016723256455563718,
+              "p_cluster": 0.05321342073554478
+            },
+            "coef_D_low_hh": {
+              "coef": -0.0051791580805688325,
+              "se_hh": 0.021735579184804836,
+              "t_hh": -0.23828019656313273,
+              "p_hh": 0.8116637799096917,
+              "ci_hh": [
+                -0.04778089328278631,
+                0.03742257712164865
+              ],
+              "se_cluster": 0.009519740523881893,
+              "p_cluster": 0.5864111684126303
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.012056757928428474,
+              "se_hh": 0.021565783461514443,
+              "t_hh": 0.559068857848107,
+              "p_hh": 0.576114727443525,
+              "ci_hh": [
+                -0.03021217765613983,
+                0.05432569351299678
+              ],
+              "se_cluster": 0.008654926274754015,
+              "p_cluster": 0.16360422134301428
+            },
+            "p_joint_hh": 0.385940306886646,
+            "wald_joint_hh": 1.9041451336950361,
+            "n_obs": 4850,
+            "n_clusters": 485,
+            "W_overlap": 4,
+            "bh_q_hh": 0.385940306886646
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.018274365119626993,
+              "se_hh": 0.010536725166246498,
+              "t_hh": 1.7343496040085933,
+              "p_hh": 0.08285607112297581,
+              "ci_hh": [
+                -0.0023776162062161404,
+                0.03892634644547013
+              ],
+              "se_cluster": 0.008913928749433649,
+              "p_cluster": 0.04035555131965629
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 4850,
+            "n_clusters": 485,
+            "W_overlap": 4,
+            "mde80_hh": 0.029502830465490192,
+            "bh_q_hh": 0.2448043548587304
+          }
+        },
+        "45": {
+          "n_obs_complete": 4800,
+          "n_weeks": 480,
+          "actual_signal_date_min": "2012-06-01",
+          "actual_signal_date_max": "2021-09-30",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.015050197467826822,
+              "se_hh": 0.018842232112536078,
+              "t_hh": 0.7987481195401288,
+              "p_hh": 0.424436478691829,
+              "ci_hh": [
+                -0.02188057747274389,
+                0.05198097240839753
+              ],
+              "se_cluster": 0.008286458495318918,
+              "p_cluster": 0.06933356295920125
+            },
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "W_overlap": 9,
+            "mde80_hh": 0.052758249915101016,
+            "bh_q_hh": 0.42443647869182904
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.06779694503523497,
+              "se_hh": 0.05023853066322969,
+              "t_hh": 1.3495009535550875,
+              "p_hh": 0.17717611426204286,
+              "ci_hh": [
+                -0.030670575064695227,
+                0.16626446513516516
+              ],
+              "se_cluster": 0.019193792772584133,
+              "p_cluster": 0.0004120663690643264
+            },
+            "coef_D_low_hh": {
+              "coef": 0.015202806746655563,
+              "se_hh": 0.03672380761893737,
+              "t_hh": 0.4139768649374998,
+              "p_hh": 0.6788910500023795,
+              "ci_hh": [
+                -0.056775856186461686,
+                0.0871814696797728
+              ],
+              "se_cluster": 0.01399562571604398,
+              "p_cluster": 0.27736655872212046
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": -0.009533064707822336,
+              "se_hh": 0.03606654489851963,
+              "t_hh": -0.2643187678399886,
+              "p_hh": 0.7915342997359432,
+              "ci_hh": [
+                -0.08022349270892082,
+                0.061157363293276146
+              ],
+              "se_cluster": 0.012963255776033923,
+              "p_cluster": 0.46210125681382935
+            },
+            "p_joint_hh": 0.36188691306250664,
+            "wald_joint_hh": 2.032847021633515,
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "W_overlap": 9,
+            "bh_q_hh": 0.42443647869182904
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.04950843176628022,
+              "se_hh": 0.019218496323376397,
+              "t_hh": 2.5760824849788424,
+              "p_hh": 0.009992680510215832,
+              "ci_hh": [
+                0.011840178972462478,
+                0.08717668456009796
+              ],
+              "se_cluster": 0.014404080611299398,
+              "p_cluster": 0.0005879534148245121
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 4800,
+            "n_clusters": 480,
+            "W_overlap": 9,
+            "mde80_hh": 0.05381178970545391,
+            "bh_q_hh": 0.029978041530647495
+          }
+        },
+        "60": {
+          "n_obs_complete": 4760,
+          "n_weeks": 476,
+          "actual_signal_date_min": "2012-06-01",
+          "actual_signal_date_max": "2021-09-03",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.01952877017514773,
+              "se_hh": 0.022530349139935735,
+              "t_hh": 0.8667761894791229,
+              "p_hh": 0.3860646506434442,
+              "ci_hh": [
+                -0.024630714139126306,
+                0.06368825448942177
+              ],
+              "se_cluster": 0.00923167545825709,
+              "p_cluster": 0.03439509577410985
+            },
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "W_overlap": 12,
+            "mde80_hh": 0.06308497759182005,
+            "bh_q_hh": 0.4687841539695185
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.05231992410382114,
+              "se_hh": 0.05750249556057614,
+              "t_hh": 0.9098722341312055,
+              "p_hh": 0.36288989436421754,
+              "ci_hh": [
+                -0.060384967194908094,
+                0.16502481540255037
+              ],
+              "se_cluster": 0.025099777707076963,
+              "p_cluster": 0.03711674674009895
+            },
+            "coef_D_low_hh": {
+              "coef": -0.004511693472789645,
+              "se_hh": 0.042635980578587904,
+              "t_hh": -0.10581892128582707,
+              "p_hh": 0.9157260240632116,
+              "ci_hh": [
+                -0.08807821540682192,
+                0.07905482846124265
+              ],
+              "se_cluster": 0.02205093667813972,
+              "p_cluster": 0.8378821102166336
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.008870712724956459,
+              "se_hh": 0.041040432640629766,
+              "t_hh": 0.2161456922891819,
+              "p_hh": 0.8288741841163909,
+              "ci_hh": [
+                -0.07156853525067788,
+                0.0893099607005908
+              ],
+              "se_cluster": 0.020778135459877823,
+              "p_cluster": 0.6694337018539576
+            },
+            "p_joint_hh": 0.4687841539695185,
+            "wald_joint_hh": 1.5152256851003383,
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "W_overlap": 12,
+            "bh_q_hh": 0.4687841539695185
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.06464491413231994,
+              "se_hh": 0.02274001833276319,
+              "t_hh": 2.8427819708122812,
+              "p_hh": 0.004472165231594885,
+              "ci_hh": [
+                0.020074478200104093,
+                0.1092153500645358
+              ],
+              "se_cluster": 0.017685929269919607,
+              "p_cluster": 0.0002570209012415749
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 4760,
+            "n_clusters": 476,
+            "W_overlap": 12,
+            "mde80_hh": 0.06367205133173692,
+            "bh_q_hh": 0.013416495694784654
+          }
+        },
+        "90": {
+          "n_obs_complete": 4700,
+          "n_weeks": 470,
+          "actual_signal_date_min": "2012-06-01",
+          "actual_signal_date_max": "2021-07-23",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.03364192244820221,
+              "se_hh": 0.028219174794779627,
+              "t_hh": 1.192165351852378,
+              "p_hh": 0.233196416224233,
+              "ci_hh": [
+                -0.021667660149565858,
+                0.08895150504597027
+              ],
+              "se_cluster": 0.011714100501171365,
+              "p_cluster": 0.004079903200057608
+            },
+            "n_obs": 4700,
+            "n_clusters": 470,
+            "W_overlap": 18,
+            "mde80_hh": 0.07901368942538295,
+            "bh_q_hh": 0.233196416224233
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.10370036076209241,
+              "se_hh": 0.0746700035221701,
+              "t_hh": 1.388782052639156,
+              "p_hh": 0.16489903434887085,
+              "ci_hh": [
+                -0.04265284614136097,
+                0.25005356766554576
+              ],
+              "se_cluster": 0.03955489872846625,
+              "p_cluster": 0.00874970642926203
+            },
+            "coef_D_low_hh": {
+              "coef": 0.0008988600355281651,
+              "se_hh": 0.05425945753082517,
+              "t_hh": 0.01656596059806747,
+              "p_hh": 0.9867828803380372,
+              "ci_hh": [
+                -0.10544967672488917,
+                0.1072473967959455
+              ],
+              "se_cluster": 0.022585587709668925,
+              "p_cluster": 0.9682542125377863
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.007937421027992622,
+              "se_hh": 0.05135054119177633,
+              "t_hh": 0.154573269215394,
+              "p_hh": 0.8771577447548813,
+              "ci_hh": [
+                -0.09270963970788898,
+                0.10858448176387422
+              ],
+              "se_cluster": 0.02253729325756987,
+              "p_cluster": 0.7246953861488675
+            },
+            "p_joint_hh": 0.20166727248122782,
+            "wald_joint_hh": 3.2022722111695425,
+            "n_obs": 4700,
+            "n_clusters": 470,
+            "W_overlap": 18,
+            "bh_q_hh": 0.233196416224233
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.10680747797668023,
+              "se_hh": 0.026494632971167293,
+              "t_hh": 4.031287321206267,
+              "p_hh": 5.547217972776888e-05,
+              "ci_hh": [
+                0.05487799735319234,
+                0.15873695860016812
+              ],
+              "se_cluster": 0.028507208125420482,
+              "p_cluster": 0.0001791881460295782
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 4700,
+            "n_clusters": 470,
+            "W_overlap": 18,
+            "mde80_hh": 0.07418497231926842,
+            "bh_q_hh": 0.00016641653918330663
+          }
+        },
+        "120": {
+          "n_obs_complete": 4640,
+          "n_weeks": 464,
+          "actual_signal_date_min": "2012-06-01",
+          "actual_signal_date_max": "2021-06-11",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.046176028696688305,
+              "se_hh": 0.031319547830657914,
+              "t_hh": 1.4743517034906792,
+              "p_hh": 0.14038692090718546,
+              "ci_hh": [
+                -0.015210285051401207,
+                0.10756234244477782
+              ],
+              "se_cluster": 0.015960412841806954,
+              "p_cluster": 0.0038138690787159406
+            },
+            "n_obs": 4640,
+            "n_clusters": 464,
+            "W_overlap": 24,
+            "mde80_hh": 0.08769473392584215,
+            "bh_q_hh": 0.2105803813607782
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.1313863233285724,
+              "se_hh": 0.09131921448318313,
+              "t_hh": 1.4387587987056965,
+              "p_hh": 0.15021887356917582,
+              "ci_hh": [
+                -0.04759933705846653,
+                0.3103719837156113
+              ],
+              "se_cluster": 0.04150862277411839,
+              "p_cluster": 0.0015493493397432734
+            },
+            "coef_D_low_hh": {
+              "coef": 0.015513042520030204,
+              "se_hh": 0.06559326521339472,
+              "t_hh": 0.23650358721374196,
+              "p_hh": 0.8130419240330875,
+              "ci_hh": [
+                -0.11304975729822343,
+                0.14407584233828385
+              ],
+              "se_cluster": 0.03363372688639579,
+              "p_cluster": 0.6446302160921047
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.008005883019320481,
+              "se_hh": 0.06096196132999096,
+              "t_hh": 0.13132587673785837,
+              "p_hh": 0.8955175223828171,
+              "ci_hh": [
+                -0.1114795611874618,
+                0.12749132722610276
+              ],
+              "se_cluster": 0.0338100225635686,
+              "p_cluster": 0.8128195313688716
+            },
+            "p_joint_hh": 0.23961793382071195,
+            "wald_joint_hh": 2.857419133081175,
+            "n_obs": 4640,
+            "n_clusters": 464,
+            "W_overlap": 24,
+            "bh_q_hh": 0.23961793382071195
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.11628211388457445,
+              "se_hh": 0.028153137105426686,
+              "t_hh": 4.13034303953858,
+              "p_hh": 3.622223332801762e-05,
+              "ci_hh": [
+                0.06110196515793814,
+                0.17146226261121075
+              ],
+              "se_cluster": 0.02876494466885734,
+              "p_cluster": 5.288568476476951e-05
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 4640,
+            "n_clusters": 464,
+            "W_overlap": 24,
+            "mde80_hh": 0.07882878389519472,
+            "bh_q_hh": 0.00010866669998405286
+          }
+        }
+      },
+      "labels_by_h": {
+        "45": {
+          "IDX-0": "重叠修正后不稳健（naive q=0.069 → HH q=0.424）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0100, q=0.030",
+          "IDX-V": "naive 显著但重叠修正后不稳健（naive q=0.001 → HH q=0.42443647869182904）"
+        },
+        "60": {
+          "IDX-0": "重叠修正后不稳健（naive q=0.034 → HH q=0.469）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0045, q=0.013",
+          "IDX-V": "naive 显著但重叠修正后不稳健（naive q=0.001 → HH q=0.4687841539695185）"
+        }
+      },
+      "mechanism": {
+        "45": {
+          "h": 45,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.0007177539427890787,
+              "se_hh": 0.00044210591678402856,
+              "t_hh": -1.6234886608398544,
+              "p_hh": 0.10448498538697117,
+              "ci_hh": [
+                -0.0015842815396857747,
+                0.0001487736541076173
+              ],
+              "se_cluster": 0.00020397354275269983,
+              "p_cluster": 0.0004334085395099746
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.0001737949038946333,
+                "se_hh": 0.0006381868866796522,
+                "p_hh": 0.7853713400499306
+              },
+              "RSI_30_to_50": {
+                "slope": 0.000568100165789944,
+                "se_hh": 0.0015002588739110845,
+                "p_hh": 0.7049343504955408
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": 0.009071123832355435,
+                "se_hh": 0.00417638582596499,
+                "p_hh": 0.029855413351694695
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.004606067066188189,
+                "se_hh": 0.01869106370378463,
+                "t_hh": 0.246431510757493,
+                "p_hh": 0.8053482161390253,
+                "ci_hh": [
+                  -0.03202841779322968,
+                  0.041240551925606064
+                ],
+                "se_cluster": 0.009420736681257006,
+                "p_cluster": 0.6248922867380176
+              },
+              "D_resid": {
+                "coef": 0.049003854570952673,
+                "se_hh": 0.01931263981794232,
+                "t_hh": 2.537398047750358,
+                "p_hh": 0.011167989199846575,
+                "ci_hh": [
+                  0.011151080527785726,
+                  0.08685662861411962
+                ],
+                "se_cluster": 0.014798798506985181,
+                "p_cluster": 0.0009285029486001553
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 15,
+                "share": 0.003125,
+                "mean_ret_rel": -0.002125748326743837,
+                "median_ret_rel": -0.01909495961445362
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 54,
+                "share": 0.01125,
+                "mean_ret_rel": 0.013249253132289484,
+                "median_ret_rel": -9.602741145708915e-05
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 113,
+                "share": 0.023541666666666666,
+                "mean_ret_rel": 0.04921916089176942,
+                "median_ret_rel": 0.028743925206511367
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 4618,
+                "share": 0.9620833333333333,
+                "mean_ret_rel": -0.0007014187199523219,
+                "median_ret_rel": -0.005594057447773748
+              }
+            },
+            "corr_D_D_resid": 0.1429682842853957
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 3580,
+            "date_min_style_sample": "2014-10-17",
+            "baseline_on_same_rows": {
+              "coef": 0.080513828536424,
+              "se_hh": 0.019430319731922892,
+              "t_hh": 4.143721238109347,
+              "p_hh": 3.4171509026631245e-05,
+              "ci_hh": [
+                0.04243040186185513,
+                0.11859725521099287
+              ],
+              "se_cluster": 0.021608203682708084,
+              "p_cluster": 0.00019448309455470845
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.023258969809987637,
+                "se_hh": 0.013537158771838653,
+                "t_hh": 1.7181574215095463,
+                "p_hh": 0.08576790547935907,
+                "ci_hh": [
+                  -0.003273861382816122,
+                  0.049791801002791396
+                ],
+                "se_cluster": 0.009138212478819237,
+                "p_cluster": 0.010920176794208073
+              },
+              "style_size_spread": {
+                "coef": 0.4466865338546533,
+                "se_hh": 0.013892426692163222,
+                "t_hh": 32.153240305139136,
+                "p_hh": 7.957505059999641e-227,
+                "ci_hh": [
+                  0.4194573775380134,
+                  0.4739156901712932
+                ],
+                "se_cluster": 0.00786440174642471,
+                "p_cluster": 0.0
+              },
+              "style_value_spread": {
+                "coef": 0.13980900469344512,
+                "se_hh": 0.024064700844627175,
+                "t_hh": 5.809712973209875,
+                "p_hh": 6.258003899695382e-09,
+                "ci_hh": [
+                  0.09264219103797586,
+                  0.18697581834891439
+                ],
+                "se_cluster": 0.01577650281061217,
+                "p_cluster": 7.869729409324475e-19
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2013-12-20",
+              "n_obs": 4010,
+              "baseline_on_same_rows": {
+                "coef": 0.0572276849974524,
+                "se_hh": 0.022673454235333762,
+                "t_hh": 2.523994994475529,
+                "p_hh": 0.011602958073840916,
+                "ci_hh": [
+                  0.01278771469619823,
+                  0.10166765529870657
+                ],
+                "se_cluster": 0.01799317296625328,
+                "p_cluster": 0.0014700990502825974
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.05590438631534658,
+                "se_hh": 0.02213096294261628,
+                "t_hh": 2.5260711185637037,
+                "p_hh": 0.011534612851570107,
+                "ci_hh": [
+                  0.012527698947818675,
+                  0.09928107368287449
+                ],
+                "se_cluster": 0.018972243357172253,
+                "p_cluster": 0.0032124613211006498
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.12223784449393581,
+                "se_hh": 0.024660943268801336,
+                "t_hh": 4.956738400537153,
+                "p_hh": 7.168639268616806e-07,
+                "ci_hh": [
+                  0.07390239568708519,
+                  0.1705732933007864
+                ],
+                "se_cluster": 0.03186304000895847,
+                "p_cluster": 0.00012487527644117755
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.01897488412418747,
+                "se_hh": 0.013291839961420047,
+                "t_hh": 1.4275588766688905,
+                "p_hh": 0.1534188672853034,
+                "ci_hh": [
+                  -0.007077122200195823,
+                  0.045026890448570764
+                ],
+                "se_cluster": 0.008852527149128013,
+                "p_cluster": 0.03207757265759723
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": -0.041724015957511684,
+                "se_hh": 0.01547208358057807,
+                "t_hh": -2.6967289660900855,
+                "p_hh": 0.007002423885556158,
+                "ci_hh": [
+                  -0.07204929977544469,
+                  -0.01139873213957867
+                ],
+                "se_cluster": 0.012681196345856939,
+                "p_cluster": 0.0010010655071331026
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": 0.06153894441223652,
+                "se_hh": 0.023005597346991872,
+                "t_hh": 2.6749552938812573,
+                "p_hh": 0.007473921590842854,
+                "ci_hh": [
+                  0.016447973612132454,
+                  0.10662991521234058
+                ],
+                "se_cluster": 0.022077604490485875,
+                "p_cluster": 0.005313411532231309
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 128,
+            "share_of_complete_rows": 0.02666666666666667,
+            "top3_industries_share_of_triggers": 0.453125,
+            "industry_trigger_counts": {
+              "000993": 21,
+              "000990": 19,
+              "000986": 18,
+              "000994": 15,
+              "000991": 15,
+              "000987": 13,
+              "000989": 9,
+              "000992": 7,
+              "000995": 7,
+              "000988": 4
+            },
+            "top5_years_share_of_triggers": 0.7421875,
+            "year_trigger_counts_top10": {
+              "2014": 29,
+              "2012": 20,
+              "2017": 16,
+              "2018": 16,
+              "2015": 14,
+              "2020": 12,
+              "2013": 10,
+              "2021": 7,
+              "2016": 4
+            },
+            "top3_industry_net_sum_share": 0.6221408741914527
+          }
+        },
+        "60": {
+          "h": 60,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.0011662612454035831,
+              "se_hh": 0.0005495593863158241,
+              "t_hh": -2.122175099623081,
+              "p_hh": 0.03382303674284054,
+              "ci_hh": [
+                -0.0022433976425825985,
+                -8.912484822456795e-05
+              ],
+              "se_cluster": 0.00024635161245336256,
+              "p_cluster": 2.199936724498221e-06
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.0008060468113132923,
+                "se_hh": 0.0007821391502989801,
+                "p_hh": 0.3027439097271754
+              },
+              "RSI_30_to_50": {
+                "slope": -0.0005356488950586634,
+                "se_hh": 0.0017936953630309999,
+                "p_hh": 0.7652233729551554
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": 0.010313450571726997,
+                "se_hh": 0.004820435566970525,
+                "p_hh": 0.03239303640486677
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.0058798701816100436,
+                "se_hh": 0.022300652392698173,
+                "t_hh": 0.26366359504062176,
+                "p_hh": 0.7920391500489483,
+                "ci_hh": [
+                  -0.03782940850807838,
+                  0.049589148871298463
+                ],
+                "se_cluster": 0.0103213527213635,
+                "p_cluster": 0.5688946284062104
+              },
+              "D_resid": {
+                "coef": 0.06400046511064765,
+                "se_hh": 0.022842781073258687,
+                "t_hh": 2.801780786034453,
+                "p_hh": 0.005082139391878007,
+                "ci_hh": [
+                  0.019228614207060624,
+                  0.10877231601423468
+                ],
+                "se_cluster": 0.018181673069825276,
+                "p_cluster": 0.00043145947501625813
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 15,
+                "share": 0.0031512605042016808,
+                "mean_ret_rel": 0.017244466223648267,
+                "median_ret_rel": 0.009883981270231823
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 54,
+                "share": 0.01134453781512605,
+                "mean_ret_rel": 0.012504380657256679,
+                "median_ret_rel": 0.005222289371555888
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 113,
+                "share": 0.023739495798319327,
+                "mean_ret_rel": 0.0621901881100571,
+                "median_ret_rel": 0.031403087627583925
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 4578,
+                "share": 0.961764705882353,
+                "mean_ret_rel": -0.0008516884066231858,
+                "median_ret_rel": -0.005730423572657628
+              }
+            },
+            "corr_D_D_resid": 0.14282549926051058
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 3540,
+            "date_min_style_sample": "2014-10-17",
+            "baseline_on_same_rows": {
+              "coef": 0.08108319656771328,
+              "se_hh": 0.021293761679038303,
+              "t_hh": 3.807838079052609,
+              "p_hh": 0.0001401870122670022,
+              "ci_hh": [
+                0.0393474236767982,
+                0.12281896945862836
+              ],
+              "se_cluster": 0.023243906825370513,
+              "p_cluster": 0.00048598686017890433
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.01962417962582851,
+                "se_hh": 0.015350871857922891,
+                "t_hh": 1.2783755741990692,
+                "p_hh": 0.2011170322190606,
+                "ci_hh": [
+                  -0.010463529215700356,
+                  0.04971188846735737
+                ],
+                "se_cluster": 0.01040129880393417,
+                "p_cluster": 0.059200051468018135
+              },
+              "style_size_spread": {
+                "coef": 0.43844962409461374,
+                "se_hh": 0.014742706276851487,
+                "t_hh": 29.74010441916305,
+                "p_hh": 2.3284140418113358e-194,
+                "ci_hh": [
+                  0.40955391979198486,
+                  0.46734532839724263
+                ],
+                "se_cluster": 0.007541552290549626,
+                "p_cluster": 0.0
+              },
+              "style_value_spread": {
+                "coef": 0.1328247267004931,
+                "se_hh": 0.027887456004961612,
+                "t_hh": 4.762884311744375,
+                "p_hh": 1.908452646128144e-06,
+                "ci_hh": [
+                  0.07816531293076835,
+                  0.18748414047021789
+                ],
+                "se_cluster": 0.01612536970608148,
+                "p_cluster": 1.7657732085248827e-16
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2013-12-20",
+              "n_obs": 3970,
+              "baseline_on_same_rows": {
+                "coef": 0.07116596009158306,
+                "se_hh": 0.02663321089266721,
+                "t_hh": 2.672075867171421,
+                "p_hh": 0.007538360297378193,
+                "ci_hh": [
+                  0.018964866741955334,
+                  0.1233670534412108
+                ],
+                "se_cluster": 0.022406311957981293,
+                "p_cluster": 0.001492402612885108
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.06813353634541203,
+                "se_hh": 0.026056826752648633,
+                "t_hh": 2.614805593642993,
+                "p_hh": 0.008927825496094267,
+                "ci_hh": [
+                  0.017062155910220707,
+                  0.11920491678060335
+                ],
+                "se_cluster": 0.024227517973854036,
+                "p_cluster": 0.004919815084003646
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.13300535358057144,
+                "se_hh": 0.026296336612846336,
+                "t_hh": 5.057942311082047,
+                "p_hh": 4.2380459110320874e-07,
+                "ci_hh": [
+                  0.08146453381939263,
+                  0.18454617334175027
+                ],
+                "se_cluster": 0.034026806876765466,
+                "p_cluster": 9.274024744760358e-05
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.02366178150698458,
+                "se_hh": 0.012229119271326722,
+                "t_hh": 1.9348720853891501,
+                "p_hh": 0.053005994460426635,
+                "ci_hh": [
+                  -0.00030729226481579497,
+                  0.04763085527878495
+                ],
+                "se_cluster": 0.008771655310777409,
+                "p_cluster": 0.0069856512602970424
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": -0.05192215701285798,
+                "se_hh": 0.01716272142250462,
+                "t_hh": -3.025286942243032,
+                "p_hh": 0.0024839734399571397,
+                "ci_hh": [
+                  -0.08556109100096704,
+                  -0.018283223024748926
+                ],
+                "se_cluster": 0.013580726968969017,
+                "p_cluster": 0.00013171818439878312
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": 0.05742141506072867,
+                "se_hh": 0.024199481070061014,
+                "t_hh": 2.3728366279626134,
+                "p_hh": 0.017652069729887317,
+                "ci_hh": [
+                  0.009990432163409078,
+                  0.10485239795804827
+                ],
+                "se_cluster": 0.02480392297549715,
+                "p_cluster": 0.020612196537201585
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 128,
+            "share_of_complete_rows": 0.02689075630252101,
+            "top3_industries_share_of_triggers": 0.453125,
+            "industry_trigger_counts": {
+              "000993": 21,
+              "000990": 19,
+              "000986": 18,
+              "000994": 15,
+              "000991": 15,
+              "000987": 13,
+              "000989": 9,
+              "000992": 7,
+              "000995": 7,
+              "000988": 4
+            },
+            "top5_years_share_of_triggers": 0.7421875,
+            "year_trigger_counts_top10": {
+              "2014": 29,
+              "2012": 20,
+              "2017": 16,
+              "2018": 16,
+              "2015": 14,
+              "2020": 12,
+              "2013": 10,
+              "2021": 7,
+              "2016": 4
+            },
+            "top3_industry_net_sum_share": 0.6259244699342025
+          }
+        }
+      }
+    },
+    "S2": {
+      "role": "main",
+      "start": "2021-12-13",
+      "end": "2023-03-10",
+      "codes": [
+        "000986",
+        "000987",
+        "000988",
+        "000989",
+        "000990",
+        "000991",
+        "000992",
+        "000993",
+        "000994",
+        "000995",
+        "931775"
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.0815722787113321,
+            "se_cluster": 0.023347093507893688,
+            "t": 3.493894376349347,
+            "p": 0.0004760293139074445,
+            "ci_cluster": [
+              0.035811975435860476,
+              0.12733258198680372
+            ],
+            "ci_block_boot": [
+              -2.0576080897240745e-18,
+              0.10214933747143974
+            ],
+            "n_boot": 300,
+            "r2": 0.07128044973931169,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 0.0004760293139074445
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.05053012624963654,
+            "se_D_high": 0.00807704637092761,
+            "t_D_high": 6.256015371103211,
+            "p_D_high": 3.9493786019306754e-10,
+            "coef_D_low": 0.06800130180626057,
+            "se_D_low": 0.05086386120945647,
+            "t_D_low": 1.3369276376056554,
+            "p_D_low": 0.18124625838261776,
+            "wald_joint": 42.47381601035288,
+            "p_joint": 5.983124509656228e-10,
+            "ci_block_boot_D_high": [
+              -3.522677558037193e-15,
+              0.06805832416357323
+            ],
+            "ci_block_boot_D_low": [
+              -8.3715649499095e-15,
+              0.11293610552976846
+            ],
+            "n_boot": 300,
+            "r2": 0.12840180496182818,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 8.974686764484342e-10
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.10034194482888614,
+            "se_cluster": 0.009723388596085547,
+            "t": 10.319647706899415,
+            "p": 0.0,
+            "ci_cluster": [
+              0.08128410318055847,
+              0.11939978647721382
+            ],
+            "ci_block_boot": [
+              0.060570892679916985,
+              0.12878903691604907
+            ],
+            "n_boot": 300,
+            "r2": 0.23542988126198916,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "bh_q": 0.0
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 297,
+            "eigenvalues": [
+              1.258469414902757,
+              0.981844251614848,
+              0.7596863334823951
+            ],
+            "n_effective": 1
+          },
+          "n_obs_complete": 297,
+          "n_weeks": 27,
+          "n_industries": 11
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.06919822193000857,
+            "se_cluster": 0.020260693577933173,
+            "t": 3.4153925512883454,
+            "p": 0.0006369015176344028,
+            "ci_cluster": [
+              0.029487262517259555,
+              0.1089091813427576
+            ],
+            "ci_block_boot": [
+              -1.0508239355249533e-17,
+              0.08516926290306114
+            ],
+            "n_boot": 300,
+            "r2": 0.12171425379554446,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.0009553522764516043
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": 0.01288951297935123,
+            "se_D_high": 0.00822402857113255,
+            "t_D_high": 1.5672991488131693,
+            "p_D_high": 0.11704478425654408,
+            "coef_D_low": 0.020816316573137927,
+            "se_D_low": 0.04585856445759774,
+            "t_D_low": 0.4539242956980335,
+            "p_D_low": 0.6498833160108264,
+            "wald_joint": 2.5935666524908987,
+            "p_joint": 0.2734098503548111,
+            "ci_block_boot_D_high": [
+              -0.005168542306106518,
+              0.03514922972924002
+            ],
+            "ci_block_boot_D_low": [
+              -0.02333947299918161,
+              0.06612449340883435
+            ],
+            "n_boot": 300,
+            "r2": 0.20661973632824582,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.2734098503548111
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.0990324004778935,
+            "se_cluster": 0.010389905920593143,
+            "t": 9.531597421070767,
+            "p": 0.0,
+            "ci_cluster": [
+              0.07866818487353093,
+              0.11939661608225606
+            ],
+            "ci_block_boot": [
+              0.05082474461899096,
+              0.1271552173572101
+            ],
+            "n_boot": 300,
+            "r2": 0.2956410279263043,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "bh_q": 0.0
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 264,
+            "eigenvalues": [
+              1.2539377069775335,
+              0.9740817437403636,
+              0.7719805492821024
+            ],
+            "n_effective": 1
+          },
+          "n_obs_complete": 264,
+          "n_weeks": 24,
+          "n_industries": 11
+        }
+      },
+      "hh_by_h": {
+        "20": {
+          "n_obs_complete": 352,
+          "n_weeks": 32,
+          "actual_signal_date_min": "2022-06-17",
+          "actual_signal_date_max": "2023-02-03",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.11985566158428942,
+              "se_hh": 0.031613875109211216,
+              "t_hh": 3.7912360054009175,
+              "p_hh": 0.00014989942732317746,
+              "ci_hh": [
+                0.05789246637023544,
+                0.18181885679834342
+              ],
+              "se_cluster": 0.028782552685981892,
+              "p_cluster": 3.124768004426225e-05
+            },
+            "n_obs": 352,
+            "n_clusters": 32,
+            "W_overlap": 4,
+            "mde80_hh": 0.0885188503057914,
+            "bh_q_hh": 0.00044969828196953236
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.08560504200073733,
+              "se_hh": 0.03376872951505271,
+              "t_hh": 2.5350388726522306,
+              "p_hh": 0.011243484859792794,
+              "ci_hh": [
+                0.019418332151234022,
+                0.15179175185024063
+              ],
+              "se_cluster": 0.006706377044971609,
+              "p_cluster": 2.580686843150687e-37
+            },
+            "coef_D_low_hh": {
+              "coef": 0.07794442631030522,
+              "se_hh": 0.048696075202275514,
+              "t_hh": 1.600630563891173,
+              "p_hh": 0.10945876860371712,
+              "ci_hh": [
+                -0.017499881086154787,
+                0.17338873370676522
+              ],
+              "se_cluster": 0.06444129171642284,
+              "p_cluster": 0.22645481986899876
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.06488040853231487,
+              "se_hh": 0.039446658575049795,
+              "t_hh": 1.6447631022758427,
+              "p_hh": 0.10001867403100188,
+              "ci_hh": [
+                -0.012435042274782718,
+                0.14219585933941248
+              ],
+              "se_cluster": 0.007762444436327575,
+              "p_cluster": 6.365840647677363e-17
+            },
+            "p_joint_hh": 0.006686969324440793,
+            "wald_joint_hh": 10.015189046526608,
+            "n_obs": 352,
+            "n_clusters": 32,
+            "W_overlap": 4,
+            "bh_q_hh": 0.010030453986661188
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.0377793659732434,
+              "se_hh": 0.02086978560926125,
+              "t_hh": 1.8102421692572774,
+              "p_hh": 0.07025824081039667,
+              "ci_hh": [
+                -0.003125413820908654,
+                0.07868414576739545
+              ],
+              "se_cluster": 0.01042236809912362,
+              "p_cluster": 0.00028914585720040667
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 352,
+            "n_clusters": 32,
+            "W_overlap": 4,
+            "mde80_hh": 0.0584353997059315,
+            "bh_q_hh": 0.07025824081039667
+          }
+        },
+        "45": {
+          "n_obs_complete": 297,
+          "n_weeks": 27,
+          "actual_signal_date_min": "2022-06-17",
+          "actual_signal_date_max": "2022-12-23",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.0815722787113321,
+              "se_hh": 0.03180757739966525,
+              "t_hh": 2.564554907353321,
+              "p_hh": 0.010330823241319786,
+              "ci_hh": [
+                0.019229427007988215,
+                0.143915130414676
+              ],
+              "se_cluster": 0.023347093507893688,
+              "p_cluster": 0.0004760293139074486
+            },
+            "n_obs": 297,
+            "n_clusters": 27,
+            "W_overlap": 9,
+            "mde80_hh": 0.0890612167190627,
+            "bh_q_hh": 0.01549623486197968
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.05053012624963654,
+              "se_hh": 0.03213824426208783,
+              "t_hh": 1.572274012157063,
+              "p_hh": 0.11588701730875517,
+              "ci_hh": [
+                -0.012460832504055594,
+                0.11352108500332868
+              ],
+              "se_cluster": 0.00807704637092761,
+              "p_cluster": 3.9493783840844156e-10
+            },
+            "coef_D_low_hh": {
+              "coef": 0.06800130180626057,
+              "se_hh": 0.058974757876989976,
+              "t_hh": 1.1530577530830772,
+              "p_hh": 0.24888668041243092,
+              "ci_hh": [
+                -0.047589223632639774,
+                0.18359182724516093
+              ],
+              "se_cluster": 0.050863861209456476,
+              "p_cluster": 0.181246258382618
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.04329675739614207,
+              "se_hh": 0.04481162561516844,
+              "t_hh": 0.9661947497277672,
+              "p_hh": 0.333946739567651,
+              "ci_hh": [
+                -0.04453402880958807,
+                0.1311275436018722
+              ],
+              "se_cluster": 0.010563451925339251,
+              "p_cluster": 4.1541988447376826e-05
+            },
+            "p_joint_hh": 0.2337664758713934,
+            "wald_joint_hh": 2.9068652565719675,
+            "n_obs": 297,
+            "n_clusters": 27,
+            "W_overlap": 9,
+            "bh_q_hh": 0.2337664758713934
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.10034194482888614,
+              "se_hh": 0.030127724103067112,
+              "t_hh": 3.3305517697127,
+              "p_hh": 0.0008667404486380296,
+              "ci_hh": [
+                0.041291605586874607,
+                0.15939228407089767
+              ],
+              "se_cluster": 0.009723388596085547,
+              "p_cluster": 5.743350249027709e-25
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 297,
+            "n_clusters": 27,
+            "W_overlap": 9,
+            "mde80_hh": 0.08435762748858791,
+            "bh_q_hh": 0.002600221345914089
+          }
+        },
+        "60": {
+          "n_obs_complete": 264,
+          "n_weeks": 24,
+          "actual_signal_date_min": "2022-06-17",
+          "actual_signal_date_max": "2022-12-02",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.06919822193000857,
+              "se_hh": 0.02327589124470398,
+              "t_hh": 2.972956919351194,
+              "p_hh": 0.0029494584603853378,
+              "ci_hh": [
+                0.023577475090388773,
+                0.11481896876962838
+              ],
+              "se_cluster": 0.020260693577933173,
+              "p_cluster": 0.0006369015176343763
+            },
+            "n_obs": 264,
+            "n_clusters": 24,
+            "W_overlap": 12,
+            "mde80_hh": 0.06517249548517114,
+            "bh_q_hh": 0.004424187690578007
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 0.01288951297935123,
+              "se_hh": 0.02702910168698961,
+              "t_hh": 0.4768753741288992,
+              "p_hh": 0.6334508686791905,
+              "ci_hh": [
+                -0.040087526327148404,
+                0.06586655228585087
+              ],
+              "se_cluster": 0.008224028571132549,
+              "p_cluster": 0.11704478425654405
+            },
+            "coef_D_low_hh": {
+              "coef": 0.020816316573137927,
+              "se_hh": 0.0497919521294403,
+              "t_hh": 0.4180658858086816,
+              "p_hh": 0.6758989462848157,
+              "ci_hh": [
+                -0.07677590960056506,
+                0.11840854274684091
+              ],
+              "se_cluster": 0.04585856445759774,
+              "p_cluster": 0.6498833160108264
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.06973484997550727,
+              "se_hh": 0.029421312789603266,
+              "t_hh": 2.3702154446401784,
+              "p_hh": 0.01777772261751939,
+              "ci_hh": [
+                0.01206907690788487,
+                0.12740062304312968
+              ],
+              "se_cluster": 0.009190672730608916,
+              "p_cluster": 3.2596674511729406e-14
+            },
+            "p_joint_hh": 0.8771266882906041,
+            "wald_joint_hh": 0.2622076812221518,
+            "n_obs": 264,
+            "n_clusters": 24,
+            "W_overlap": 12,
+            "bh_q_hh": 0.8771266882906041
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.0990324004778935,
+              "se_hh": 0.03181336634204946,
+              "t_hh": 3.1129179921773,
+              "p_hh": 0.0018524748453104599,
+              "ci_hh": [
+                0.036678202447476556,
+                0.16138659850831044
+              ],
+              "se_cluster": 0.010389905920593143,
+              "p_cluster": 1.5488135743870886e-21
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 264,
+            "n_clusters": 24,
+            "W_overlap": 12,
+            "mde80_hh": 0.08907742575773848,
+            "bh_q_hh": 0.004424187690578007
+          }
+        },
+        "90": {
+          "n_obs_complete": 198,
+          "n_weeks": 18,
+          "actual_signal_date_min": "2022-06-17",
+          "actual_signal_date_max": "2022-10-21",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.1036488825808075,
+              "se_hh": 0.026817803000567277,
+              "t_hh": 3.864928181425414,
+              "p_hh": 0.0001111218917304843,
+              "ci_hh": [
+                0.051085988699695634,
+                0.15621177646191936
+              ],
+              "se_cluster": 0.009602951017257484,
+              "p_cluster": 3.6968431541595706e-27
+            },
+            "n_obs": 198,
+            "n_clusters": 18,
+            "W_overlap": 18,
+            "mde80_hh": 0.07508984840158837,
+            "bh_q_hh": 0.00016668283759572645
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.020007203833565246,
+              "se_hh": 0.035326886186796094,
+              "t_hh": -0.5663449568630029,
+              "p_hh": 0.5711593047177024,
+              "ci_hh": [
+                -0.08924790075968558,
+                0.04923349309255509
+              ],
+              "se_cluster": 0.013179080043317819,
+              "p_cluster": 0.128988379885565
+            },
+            "coef_D_low_hh": {
+              "coef": 0.010843112914583064,
+              "se_hh": 0.05473665860109147,
+              "t_hh": 0.19809599620622162,
+              "p_hh": 0.8429699573275049,
+              "ci_hh": [
+                -0.09644073794355622,
+                0.11812696377272235
+              ],
+              "se_cluster": 0.01987693972049858,
+              "p_cluster": 0.5854012990467736
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.12522766202742136,
+              "se_hh": 0.0373316842659334,
+              "t_hh": 3.3544605471148388,
+              "p_hh": 0.0007951989180383206,
+              "ci_hh": [
+                0.0520575608661919,
+                0.19839776318865082
+              ],
+              "se_cluster": 0.015474194052442674,
+              "p_cluster": 5.836725558676653e-16
+            },
+            "p_joint_hh": 0.8046417248731514,
+            "wald_joint_hh": 0.43471632580511677,
+            "n_obs": 198,
+            "n_clusters": 18,
+            "W_overlap": 18,
+            "bh_q_hh": 0.8046417248731514
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.09848083096086481,
+              "se_hh": 0.02436423530034387,
+              "t_hh": 4.042024292856623,
+              "p_hh": 5.2991741078291345e-05,
+              "ci_hh": [
+                0.05072692977219083,
+                0.1462347321495388
+              ],
+              "se_cluster": 0.01311311871585457,
+              "p_cluster": 5.908227945842891e-14
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 198,
+            "n_clusters": 18,
+            "W_overlap": 18,
+            "mde80_hh": 0.06821985884096284,
+            "bh_q_hh": 0.00015897522323487403
+          }
+        },
+        "120": {
+          "n_obs_complete": 132,
+          "n_weeks": 12,
+          "actual_signal_date_min": "2022-06-17",
+          "actual_signal_date_max": "2022-09-02",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": -2.0992419535625317e-17,
+              "se_hh": 0.0,
+              "t_hh": null,
+              "p_hh": null,
+              "ci_hh": [
+                -2.0992419535625317e-17,
+                -2.0992419535625317e-17
+              ],
+              "se_cluster": 0.0,
+              "p_cluster": null
+            },
+            "n_obs": 132,
+            "n_clusters": 12,
+            "W_overlap": 24,
+            "mde80_hh": 0.0,
+            "bh_q_hh": 1.0
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": 6.724442638568924e-14,
+              "se_hh": 1.89376049877608e-14,
+              "t_hh": 3.5508411137072877,
+              "p_hh": 0.00038400216116552796,
+              "ci_hh": [
+                3.012672060967808e-14,
+                1.043621321617004e-13
+              ],
+              "se_cluster": 1.907078279654465e-14,
+              "p_cluster": 0.00042181628636071746
+            },
+            "coef_D_low_hh": {
+              "coef": -4.2548871909116465e-14,
+              "se_hh": 0.0,
+              "t_hh": null,
+              "p_hh": null,
+              "ci_hh": [
+                -4.2548871909116465e-14,
+                -4.2548871909116465e-14
+              ],
+              "se_cluster": 0.0,
+              "p_cluster": null
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 2.5987214873716522e-15,
+              "se_hh": 4.0456193061090664e-15,
+              "t_hh": 0.6423544309884686,
+              "p_hh": 0.5206430801205042,
+              "ci_hh": [
+                -5.330692352602117e-15,
+                1.0528135327345422e-14
+              ],
+              "se_cluster": 4.068365998874331e-15,
+              "p_cluster": 0.5229771509352821
+            },
+            "p_joint_hh": 0.0,
+            "wald_joint_hh": 5585.085232297657,
+            "n_obs": 132,
+            "n_clusters": 12,
+            "W_overlap": 24,
+            "bh_q_hh": 0.0
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.05707828439967361,
+              "se_hh": 0.007692749249282018,
+              "t_hh": 7.419751060389867,
+              "p_hh": 1.173406723661901e-13,
+              "ci_hh": [
+                0.04200049587108085,
+                0.07215607292826637
+              ],
+              "se_cluster": 0.010346368629436492,
+              "p_cluster": 3.453346160888893e-08
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 132,
+            "n_clusters": 12,
+            "W_overlap": 24,
+            "mde80_hh": 0.02153969789798965,
+            "bh_q_hh": 1.7601100854928516e-13
+          }
+        }
+      },
+      "labels_by_h": {
+        "45": {
+          "IDX-0": "HH 下通过 BH q<0.10（p_hh=0.0103, q=0.015）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0009, q=0.003",
+          "IDX-V": "naive 显著但重叠修正后不稳健（naive q=0.000 → HH q=0.2337664758713934）"
+        },
+        "60": {
+          "IDX-0": "HH 下通过 BH q<0.10（p_hh=0.0029, q=0.004）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0019, q=0.004",
+          "IDX-V": "不显著（joint HH p=0.8771）"
+        }
+      },
+      "mechanism": {
+        "45": {
+          "h": 45,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.0014747515466772912,
+              "se_hh": 0.00033731481763598796,
+              "t_hh": -4.372033096597505,
+              "p_hh": 1.230948592936785e-05,
+              "ci_hh": [
+                -0.0021358885892438276,
+                -0.0008136145041107548
+              ],
+              "se_cluster": 0.0003646595450427322,
+              "p_cluster": 5.250490512927963e-05
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.0007510906438917943,
+                "se_hh": 0.0005786348731850508,
+                "p_hh": 0.19427392681795838
+              },
+              "RSI_30_to_50": {
+                "slope": 0.0018288932765419272,
+                "se_hh": 0.0023051504097001403,
+                "p_hh": 0.4275481102293052
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": -0.000631020899562274,
+                "se_hh": 0.0018071385330225853,
+                "p_hh": 0.7269524076959044
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.09036814896864968,
+                "se_hh": 0.03271338045927964,
+                "t_hh": 2.7624216054692505,
+                "p_hh": 0.0057374338118574885,
+                "ci_hh": [
+                  0.02624992326846158,
+                  0.1544863746688378
+                ],
+                "se_cluster": 0.020476707067864253,
+                "p_cluster": 1.0184588549633885e-05
+              },
+              "D_resid": {
+                "coef": 0.1016411674178923,
+                "se_hh": 0.030923818586872164,
+                "t_hh": 3.286824592259159,
+                "p_hh": 0.001013239258583834,
+                "ci_hh": [
+                  0.04103048298762285,
+                  0.16225185184816174
+                ],
+                "se_cluster": 0.009811968579214419,
+                "p_cluster": 3.8133577479994327e-25
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 0,
+                "share": 0.0,
+                "mean_ret_rel": null,
+                "median_ret_rel": null
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 4,
+                "share": 0.013468013468013467,
+                "mean_ret_rel": 0.10082542498665581,
+                "median_ret_rel": 0.09618216731625306
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 29,
+                "share": 0.09764309764309764,
+                "mean_ret_rel": 0.09011262852002175,
+                "median_ret_rel": 0.08993057083993561
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 264,
+                "share": 0.8888888888888888,
+                "mean_ret_rel": -0.0016105798716889272,
+                "median_ret_rel": 0.0018592949379603874
+              }
+            },
+            "corr_D_D_resid": -0.03843507982843489
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 297,
+            "date_min_style_sample": "2022-06-17",
+            "baseline_on_same_rows": {
+              "coef": 0.10034194482888614,
+              "se_hh": 0.030127724103067112,
+              "t_hh": 3.3305517697127,
+              "p_hh": 0.0008667404486380296,
+              "ci_hh": [
+                0.041291605586874607,
+                0.15939228407089767
+              ],
+              "se_cluster": 0.009723388596085547,
+              "p_cluster": 5.743350249027709e-25
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.07232400819692081,
+                "se_hh": 0.023998348523093592,
+                "t_hh": 3.0137077194009194,
+                "p_hh": 0.0025807630415027125,
+                "ci_hh": [
+                  0.02528724509165737,
+                  0.11936077130218425
+                ],
+                "se_cluster": 0.010572190818472202,
+                "p_cluster": 7.866039315592115e-12
+              },
+              "style_size_spread": {
+                "coef": 0.3144223047453765,
+                "se_hh": 0.04744943104786771,
+                "t_hh": 6.626471546691097,
+                "p_hh": 3.43805705764098e-11,
+                "ci_hh": [
+                  0.2214214198915558,
+                  0.4074231895991972
+                ],
+                "se_cluster": 0.04015331946119668,
+                "p_cluster": 4.857663853829257e-15
+              },
+              "style_value_spread": {
+                "coef": 0.148801336175064,
+                "se_hh": 0.07176269890964398,
+                "t_hh": 2.0735192298497434,
+                "p_hh": 0.03812398337810175,
+                "ci_hh": [
+                  0.008146446312161798,
+                  0.28945622603796617
+                ],
+                "se_cluster": 0.033964781650635475,
+                "p_cluster": 1.1810988674967638e-05
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2022-06-17",
+              "n_obs": 297,
+              "baseline_on_same_rows": {
+                "coef": 0.10034194482888614,
+                "se_hh": 0.030127724103067112,
+                "t_hh": 3.3305517697127,
+                "p_hh": 0.0008667404486380296,
+                "ci_hh": [
+                  0.041291605586874607,
+                  0.15939228407089767
+                ],
+                "se_cluster": 0.009723388596085547,
+                "p_cluster": 5.743350249027709e-25
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.0790097558369009,
+                "se_hh": 0.021875517145519677,
+                "t_hh": 3.6117891664601345,
+                "p_hh": 0.0003040917523934678,
+                "ci_hh": [
+                  0.03613374223168233,
+                  0.12188576944211946
+                ],
+                "se_cluster": 0.008470698123597391,
+                "p_cluster": 1.0847966580060826e-20
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.04741620313530039,
+                "se_hh": 0.04440498625950173,
+                "t_hh": 1.0678125843390915,
+                "p_hh": 0.285605060323359,
+                "ci_hh": [
+                  -0.039617569933323,
+                  0.1344499762039238
+                ],
+                "se_cluster": 0.015453652718487632,
+                "p_cluster": 0.0021529154406662665
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.08809883766410616,
+                "se_hh": 0.04854922846717369,
+                "t_hh": 1.8146289950554773,
+                "p_hh": 0.06958094352278331,
+                "ci_hh": [
+                  -0.007057650131554266,
+                  0.18325532545976658
+                ],
+                "se_cluster": 0.01667674352235904,
+                "p_cluster": 1.2726854856842002e-07
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": 0.05292574169358577,
+                "se_hh": 0.04260792610808243,
+                "t_hh": 1.2421571882970883,
+                "p_hh": 0.21417857188163683,
+                "ci_hh": [
+                  -0.030585793478255796,
+                  0.13643727686542734
+                ],
+                "se_cluster": 0.019335519785676183,
+                "p_cluster": 0.006195918278107887
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": 0.012243107164779995,
+                "se_hh": 0.02260643204687731,
+                "t_hh": 0.5415762708326708,
+                "p_hh": 0.5881104422758611,
+                "ci_hh": [
+                  -0.03206549964709954,
+                  0.05655171397665952
+                ],
+                "se_cluster": 0.010832020627554699,
+                "p_cluster": 0.2583625023565178
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 29,
+            "share_of_complete_rows": 0.09764309764309764,
+            "top3_industries_share_of_triggers": 0.6551724137931034,
+            "industry_trigger_counts": {
+              "000986": 8,
+              "000992": 7,
+              "000987": 4,
+              "931775": 4,
+              "000995": 3,
+              "000990": 1,
+              "000994": 1,
+              "000993": 1
+            },
+            "top5_years_share_of_triggers": 1.0,
+            "year_trigger_counts_top10": {
+              "2022": 29
+            },
+            "top3_industry_net_sum_share": 0.7894151718227921
+          }
+        },
+        "60": {
+          "h": 60,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.001228015152018791,
+              "se_hh": 0.00026200994427368654,
+              "t_hh": -4.686902840359559,
+              "p_hh": 2.7737056253672597e-06,
+              "ci_hh": [
+                -0.0017415546427952166,
+                -0.0007144756612423654
+              ],
+              "se_cluster": 0.00018514591795180255,
+              "p_cluster": 3.2962756298900586e-11
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.00018339305772790623,
+                "se_hh": 0.0004924403828662526,
+                "p_hh": 0.7095825684210362
+              },
+              "RSI_30_to_50": {
+                "slope": 0.0024220888652551065,
+                "se_hh": 0.0018501019738850642,
+                "p_hh": 0.19047844421714602
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": 0.0014787404787532828,
+                "se_hh": 0.001713090102260702,
+                "p_hh": 0.38802715992691805
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.07901524236539349,
+                "se_hh": 0.025208762581889133,
+                "t_hh": 3.134435580037587,
+                "p_hh": 0.0017218505573601854,
+                "ci_hh": [
+                  0.02960606770489079,
+                  0.1284244170258962
+                ],
+                "se_cluster": 0.015571582980604669,
+                "p_cluster": 3.888779223825021e-07
+              },
+              "D_resid": {
+                "coef": 0.1003517644505995,
+                "se_hh": 0.03288939792835531,
+                "t_hh": 3.051188856336044,
+                "p_hh": 0.0022793715478723045,
+                "ci_hh": [
+                  0.03588854451102309,
+                  0.1648149843901759
+                ],
+                "se_cluster": 0.010536219311504707,
+                "p_cluster": 1.659074821188233e-21
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 0,
+                "share": 0.0,
+                "mean_ret_rel": null,
+                "median_ret_rel": null
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 4,
+                "share": 0.015151515151515152,
+                "mean_ret_rel": 0.09374391712674279,
+                "median_ret_rel": 0.09946236651470819
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 29,
+                "share": 0.10984848484848485,
+                "mean_ret_rel": 0.08382041054829292,
+                "median_ret_rel": 0.073477601325864
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 231,
+                "share": 0.875,
+                "mean_ret_rel": -0.0035910917338887456,
+                "median_ret_rel": -0.0004626364326062449
+              }
+            },
+            "corr_D_D_resid": -0.04357208974687789
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 264,
+            "date_min_style_sample": "2022-06-17",
+            "baseline_on_same_rows": {
+              "coef": 0.0990324004778935,
+              "se_hh": 0.03181336634204946,
+              "t_hh": 3.1129179921773,
+              "p_hh": 0.0018524748453104599,
+              "ci_hh": [
+                0.036678202447476556,
+                0.16138659850831044
+              ],
+              "se_cluster": 0.010389905920593143,
+              "p_cluster": 1.5488135743870886e-21
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.07113310678497795,
+                "se_hh": 0.024580240323546994,
+                "t_hh": 2.893914211116763,
+                "p_hh": 0.0038047209791310203,
+                "ci_hh": [
+                  0.02295583575082584,
+                  0.11931037781913005
+                ],
+                "se_cluster": 0.0105070781402656,
+                "p_cluster": 1.2876648893246193e-11
+              },
+              "style_size_spread": {
+                "coef": 0.39958907733402776,
+                "se_hh": 0.057641191272207654,
+                "t_hh": 6.932352862850947,
+                "p_hh": 4.1389796041184494e-12,
+                "ci_hh": [
+                  0.28661234244050077,
+                  0.5125658122275547
+                ],
+                "se_cluster": 0.05139304559320531,
+                "p_cluster": 7.535297269546515e-15
+              },
+              "style_value_spread": {
+                "coef": 0.09396214672373675,
+                "se_hh": 0.07767397712775215,
+                "t_hh": 1.2096991836686188,
+                "p_hh": 0.22639434323195337,
+                "ci_hh": [
+                  -0.05827884844665747,
+                  0.24620314189413095
+                ],
+                "se_cluster": 0.042766424406466164,
+                "p_cluster": 0.028013245586207238
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2022-06-17",
+              "n_obs": 264,
+              "baseline_on_same_rows": {
+                "coef": 0.0990324004778935,
+                "se_hh": 0.03181336634204946,
+                "t_hh": 3.1129179921773,
+                "p_hh": 0.0018524748453104599,
+                "ci_hh": [
+                  0.036678202447476556,
+                  0.16138659850831044
+                ],
+                "se_cluster": 0.010389905920593143,
+                "p_cluster": 1.5488135743870886e-21
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.06979447518931237,
+                "se_hh": 0.02423989832259033,
+                "t_hh": 2.8793221102032236,
+                "p_hh": 0.003985310592214933,
+                "ci_hh": [
+                  0.02228427447703532,
+                  0.11730467590158941
+                ],
+                "se_cluster": 0.009739600395573018,
+                "p_cluster": 7.719190919025312e-13
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.04380585122787415,
+                "se_hh": 0.03130382000836091,
+                "t_hh": 1.3993771755707156,
+                "p_hh": 0.1616999076389309,
+                "ci_hh": [
+                  -0.017549635988513237,
+                  0.10516133844426154
+                ],
+                "se_cluster": 0.008162568822566156,
+                "p_cluster": 8.020153531160757e-08
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.1106291669718934,
+                "se_hh": 0.04744188373735025,
+                "t_hh": 2.3318881599298047,
+                "p_hh": 0.019706575513250855,
+                "ci_hh": [
+                  0.017643074846686924,
+                  0.20361525909709988
+                ],
+                "se_cluster": 0.014514406606519871,
+                "p_cluster": 2.4972705882344572e-14
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": 0.05522654925001939,
+                "se_hh": 0.026790028231080103,
+                "t_hh": 2.0614591658380195,
+                "p_hh": 0.039259255297507074,
+                "ci_hh": [
+                  0.002718093917102385,
+                  0.10773500458293639
+                ],
+                "se_cluster": 0.011246200471438334,
+                "p_cluster": 9.075873076663389e-07
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": -0.011596766493999901,
+                "se_hh": 0.02020550543150494,
+                "t_hh": -0.5739409258190555,
+                "p_hh": 0.5660077773651868,
+                "ci_hh": [
+                  -0.05119955713974958,
+                  0.02800602415174978
+                ],
+                "se_cluster": 0.012579996628031238,
+                "p_cluster": 0.3566111105458034
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 29,
+            "share_of_complete_rows": 0.10984848484848485,
+            "top3_industries_share_of_triggers": 0.6551724137931034,
+            "industry_trigger_counts": {
+              "000986": 8,
+              "000992": 7,
+              "000987": 4,
+              "931775": 4,
+              "000995": 3,
+              "000990": 1,
+              "000994": 1,
+              "000993": 1
+            },
+            "top5_years_share_of_triggers": 1.0,
+            "year_trigger_counts_top10": {
+              "2022": 29
+            },
+            "top3_industry_net_sum_share": 0.8219649592948187
+          }
+        }
+      }
+    },
+    "S3": {
+      "role": "exploratory",
+      "start": "2023-03-13",
+      "end": "2026-12-25",
+      "codes": [
+        "932077",
+        "932078",
+        "932079",
+        "932080",
+        "932081",
+        "932082",
+        "932083",
+        "932084",
+        "932085",
+        "932086",
+        "931775"
+      ],
+      "by_h": {
+        "45": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.08593760315000094,
+            "se_cluster": 0.016970835299034533,
+            "t": 5.0638405025879845,
+            "p": 4.1089346103362345e-07,
+            "ci_cluster": [
+              0.05267476596389326,
+              0.11920044033610863
+            ],
+            "ci_block_boot": [
+              0.01993702421252018,
+              0.15318388077124487
+            ],
+            "n_boot": 300,
+            "r2": 0.07380673998442888,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 1.2326803831008704e-06
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": -0.1279281456560702,
+            "se_D_high": 0.03375618026638038,
+            "t_D_high": -3.7897695961613524,
+            "p_D_high": 0.0001507870807486711,
+            "coef_D_low": 0.013537122728626352,
+            "se_D_low": 0.0361758747265912,
+            "t_D_low": 0.3742030519216677,
+            "p_D_low": 0.7082532535711752,
+            "wald_joint": 26.18108280481754,
+            "p_joint": 2.0646674154648377e-06,
+            "ci_block_boot_D_high": [
+              -0.18942585433612985,
+              1.1398796086263525e-16
+            ],
+            "ci_block_boot_D_low": [
+              -0.05326925929925234,
+              0.1168685903859159
+            ],
+            "n_boot": 300,
+            "r2": 0.08223441010061072,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 3.0970011231972563e-06
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.03620504957546062,
+            "se_cluster": 0.01009948881270096,
+            "t": 3.5848398118853018,
+            "p": 0.00033728515731890063,
+            "ci_cluster": [
+              0.016410051502566737,
+              0.056000047648354506
+            ],
+            "ci_block_boot": [
+              -0.007483139716406237,
+              0.07400590777691936
+            ],
+            "n_boot": 300,
+            "r2": 0.06222426645605128,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "bh_q": 0.00033728515731890063
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 1760,
+            "eigenvalues": [
+              1.3958453247024973,
+              1.0311818010184386,
+              0.857126258908727,
+              0.715846615370336
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 1760,
+          "n_weeks": 160,
+          "n_industries": 11
+        },
+        "60": {
+          "IDX-0": {
+            "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+            "coef_D": 0.09246714016482455,
+            "se_cluster": 0.02192089189859827,
+            "t": 4.218219796555694,
+            "p": 2.4623872652895784e-05,
+            "ci_cluster": [
+              0.04950219204357194,
+              0.13543208828607717
+            ],
+            "ci_block_boot": [
+              0.008799437708158593,
+              0.17627026806300358
+            ],
+            "n_boot": 300,
+            "r2": 0.09430083092697505,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 7.387161795868735e-05
+          },
+          "IDX-V": {
+            "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+            "coef_D_high": -0.16758609718710435,
+            "se_D_high": 0.0480868613758221,
+            "t_D_high": -3.485070399528426,
+            "p_D_high": 0.0004920075758962916,
+            "coef_D_low": 0.027666540460319737,
+            "se_D_low": 0.03314417835931697,
+            "t_D_low": 0.8347330309530077,
+            "p_D_low": 0.40386803950109185,
+            "wald_joint": 13.779098901925284,
+            "p_joint": 0.0010183725644275527,
+            "ci_block_boot_D_high": [
+              -0.2662584418914865,
+              2.98976781048921e-16
+            ],
+            "ci_block_boot_D_low": [
+              -0.03642095412100621,
+              0.1086456203118468
+            ],
+            "n_boot": 300,
+            "r2": 0.10584004203054631,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 0.0010183725644275527
+          },
+          "IDX-3": {
+            "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+            "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+            "coef_D_resid": 0.04080139985424236,
+            "se_cluster": 0.011722373858705015,
+            "t": 3.4806431142735916,
+            "p": 0.0005002115116476968,
+            "ci_cluster": [
+              0.017825547091180532,
+              0.06377725261730419
+            ],
+            "ci_block_boot": [
+              -0.015442468044152228,
+              0.07928367687792927
+            ],
+            "n_boot": 300,
+            "r2": 0.0849772999047036,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "bh_q": 0.0007503172674715453
+          },
+          "IDX-1": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "IDX-2R": {
+            "status": "Untestable",
+            "reason": "OSRatio/RevRatio require PIT index constituents; historical PIT constituents unavailable (index_stock_cons_csindex returns current snapshot only)"
+          },
+          "effective_independent_tests": {
+            "n": 1716,
+            "eigenvalues": [
+              1.412329311066443,
+              1.0402328482170273,
+              0.8353865435032961,
+              0.7120512972132343
+            ],
+            "n_effective": 2
+          },
+          "n_obs_complete": 1716,
+          "n_weeks": 156,
+          "n_industries": 11
+        }
+      },
+      "hh_by_h": {
+        "20": {
+          "n_obs_complete": 1815,
+          "n_weeks": 165,
+          "actual_signal_date_min": "2023-09-08",
+          "actual_signal_date_max": "2026-11-20",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.0392069148264598,
+              "se_hh": 0.01307620955160873,
+              "t_hh": 2.9983394401656924,
+              "p_hh": 0.002714551478275299,
+              "ci_hh": [
+                0.013577544105306691,
+                0.0648362855476129
+              ],
+              "se_cluster": 0.014280233313242973,
+              "p_cluster": 0.0060411878835386545
+            },
+            "n_obs": 1815,
+            "n_clusters": 165,
+            "W_overlap": 4,
+            "mde80_hh": 0.03661338674450444,
+            "bh_q_hh": 0.008143654434825898
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.0031256570306062636,
+              "se_hh": 0.027756292749808904,
+              "t_hh": -0.11261075312832558,
+              "p_hh": 0.9103391595190174,
+              "ci_hh": [
+                -0.05752799082023172,
+                0.05127667675901919
+              ],
+              "se_cluster": 0.02527445560890905,
+              "p_cluster": 0.9015776589938362
+            },
+            "coef_D_low_hh": {
+              "coef": 0.018413394783500237,
+              "se_hh": 0.0243859297106478,
+              "t_hh": 0.7550827465667739,
+              "p_hh": 0.4501993347497889,
+              "ci_hh": [
+                -0.02938302744936945,
+                0.06620981701636992
+              ],
+              "se_cluster": 0.023632167506545135,
+              "p_cluster": 0.43588160273061105
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.029653780650053946,
+              "se_hh": 0.017549472419807567,
+              "t_hh": 1.6897249068629896,
+              "p_hh": 0.09108059593441657,
+              "ci_hh": [
+                -0.0047431852927688825,
+                0.06405074659287677
+              ],
+              "se_cluster": 0.018320824536509045,
+              "p_cluster": 0.10553695051437526
+            },
+            "p_joint_hh": 0.7087960945612488,
+            "wald_joint_hh": 0.6883747792739273,
+            "n_obs": 1815,
+            "n_clusters": 165,
+            "W_overlap": 4,
+            "bh_q_hh": 0.7087960945612487
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.017772900668764673,
+              "se_hh": 0.009245806101162681,
+              "t_hh": 1.922266211761643,
+              "p_hh": 0.05457226922490339,
+              "ci_hh": [
+                -0.00034887928951417985,
+                0.035894680627043526
+              ],
+              "se_cluster": 0.01008637274016904,
+              "p_cluster": 0.07805737319152695
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 1815,
+            "n_clusters": 165,
+            "W_overlap": 4,
+            "mde80_hh": 0.025888257083255505,
+            "bh_q_hh": 0.08185840383735508
+          }
+        },
+        "45": {
+          "n_obs_complete": 1760,
+          "n_weeks": 160,
+          "actual_signal_date_min": "2023-09-08",
+          "actual_signal_date_max": "2026-10-16",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.08593760315000094,
+              "se_hh": 0.025171708299481208,
+              "t_hh": 3.4140552610714994,
+              "p_hh": 0.0006400359258309296,
+              "ci_hh": [
+                0.03660105488301778,
+                0.13527415141698412
+              ],
+              "se_cluster": 0.016970835299034533,
+              "p_cluster": 4.108934609067083e-07
+            },
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "W_overlap": 9,
+            "mde80_hh": 0.07048078323854738,
+            "bh_q_hh": 0.0019201077774927888
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.1279281456560702,
+              "se_hh": 0.04917474806694307,
+              "t_hh": -2.6015007841406272,
+              "p_hh": 0.009281685293189996,
+              "ci_hh": [
+                -0.2243106518672786,
+                -0.03154563944486177
+              ],
+              "se_cluster": 0.03375618026638038,
+              "p_cluster": 0.00015078708074854955
+            },
+            "coef_D_low_hh": {
+              "coef": 0.013537122728626352,
+              "se_hh": 0.04031385432021486,
+              "t_hh": 0.3357933136608657,
+              "p_hh": 0.737026732640134,
+              "ci_hh": [
+                -0.06547803173899477,
+                0.09255227719624748
+              ],
+              "se_cluster": 0.0361758747265912,
+              "p_cluster": 0.7082532535711751
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.09888707848531186,
+              "se_hh": 0.029682571120635177,
+              "t_hh": 3.331486281407949,
+              "p_hh": 0.0008638355767692683,
+              "ci_hh": [
+                0.040709239088866915,
+                0.1570649178817568
+              ],
+              "se_cluster": 0.03205826215486846,
+              "p_cluster": 0.002038225914702425
+            },
+            "p_joint_hh": 0.020435541873109166,
+            "wald_joint_hh": 7.780959290809709,
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "W_overlap": 9,
+            "bh_q_hh": 0.022845936170179684
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.03620504957546062,
+              "se_hh": 0.01590730670283696,
+              "t_hh": 2.276001227096709,
+              "p_hh": 0.022845936170179684,
+              "ci_hh": [
+                0.0050267284379001825,
+                0.06738337071302106
+              ],
+              "se_cluster": 0.01009948881270096,
+              "p_cluster": 0.000337285157318868
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 1760,
+            "n_clusters": 160,
+            "W_overlap": 9,
+            "mde80_hh": 0.04454045876794348,
+            "bh_q_hh": 0.022845936170179684
+          }
+        },
+        "60": {
+          "n_obs_complete": 1716,
+          "n_weeks": 156,
+          "actual_signal_date_min": "2023-09-08",
+          "actual_signal_date_max": "2026-09-18",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.09246714016482455,
+              "se_hh": 0.02864917738784224,
+              "t_hh": 3.227567022711952,
+              "p_hh": 0.0012484778974995608,
+              "ci_hh": [
+                0.03631475248465376,
+                0.14861952784499532
+              ],
+              "se_cluster": 0.02192089189859827,
+              "p_cluster": 2.4623872652991573e-05
+            },
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "W_overlap": 12,
+            "mde80_hh": 0.08021769668595827,
+            "bh_q_hh": 0.0037454336924986824
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.16758609718710435,
+              "se_hh": 0.05951109481818971,
+              "t_hh": -2.816047960453271,
+              "p_hh": 0.004861840816563785,
+              "ci_hh": [
+                -0.2842278430307562,
+                -0.050944351343452515
+              ],
+              "se_cluster": 0.048086861375822104,
+              "p_cluster": 0.0004920075758961958
+            },
+            "coef_D_low_hh": {
+              "coef": 0.027666540460319737,
+              "se_hh": 0.045857491121504,
+              "t_hh": 0.6033156150434501,
+              "p_hh": 0.5462987470170003,
+              "ci_hh": [
+                -0.0622141421378281,
+                0.11754722305846757
+              ],
+              "se_cluster": 0.03314417835931697,
+              "p_cluster": 0.40386803950109207
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.10562665145612696,
+              "se_hh": 0.037104352245516135,
+              "t_hh": 2.846745598931494,
+              "p_hh": 0.004416864404171604,
+              "ci_hh": [
+                0.03290212105491533,
+                0.1783511818573386
+              ],
+              "se_cluster": 0.030098576963088843,
+              "p_cluster": 0.0004491915502038813
+            },
+            "p_joint_hh": 0.0052660003656472155,
+            "wald_joint_hh": 10.492968296945092,
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "W_overlap": 12,
+            "bh_q_hh": 0.007899000548470824
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.04080139985424236,
+              "se_hh": 0.018081341900056145,
+              "t_hh": 2.256547112474858,
+              "p_hh": 0.024036388277238866,
+              "ci_hh": [
+                0.005361969730132317,
+                0.07624082997835241
+              ],
+              "se_cluster": 0.011722373858705015,
+              "p_cluster": 0.0005002115116477254
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 1716,
+            "n_clusters": 156,
+            "W_overlap": 12,
+            "mde80_hh": 0.0506277573201572,
+            "bh_q_hh": 0.024036388277238866
+          }
+        },
+        "90": {
+          "n_obs_complete": 1650,
+          "n_weeks": 150,
+          "actual_signal_date_min": "2023-09-08",
+          "actual_signal_date_max": "2026-08-07",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.12950281191997842,
+              "se_hh": 0.03198770386874505,
+              "t_hh": 4.0485185323512605,
+              "p_hh": 5.1542853496244276e-05,
+              "ci_hh": [
+                0.06680691233723814,
+                0.19219871150271872
+              ],
+              "se_cluster": 0.03217695141851928,
+              "p_cluster": 5.704621894053121e-05
+            },
+            "n_obs": 1650,
+            "n_clusters": 150,
+            "W_overlap": 18,
+            "mde80_hh": 0.08956557083248613,
+            "bh_q_hh": 0.00015462856048873282
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.08089209999351472,
+              "se_hh": 0.07094419891505745,
+              "t_hh": -1.1402214871770988,
+              "p_hh": 0.25419403776610683,
+              "ci_hh": [
+                -0.21994272986702734,
+                0.05815852987999788
+              ],
+              "se_cluster": 0.03190778125570565,
+              "p_cluster": 0.011238824111344163
+            },
+            "coef_D_low_hh": {
+              "coef": 0.1153562175386016,
+              "se_hh": 0.050925449091938434,
+              "t_hh": 2.265197844997751,
+              "p_hh": 0.023500541334274355,
+              "ci_hh": [
+                0.01554233731840228,
+                0.21517009775880092
+              ],
+              "se_cluster": 0.03722334511863059,
+              "p_cluster": 0.0019415616355181488
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.07425151573388558,
+              "se_hh": 0.04288542456714778,
+              "t_hh": 1.7313928096392377,
+              "p_hh": 0.08338172819424781,
+              "ci_hh": [
+                -0.00980391641772406,
+                0.1583069478854952
+              ],
+              "se_cluster": 0.02478366101644307,
+              "p_cluster": 0.0027355847526494997
+            },
+            "p_joint_hh": 0.008117079006835224,
+            "wald_joint_hh": 9.627569835497063,
+            "n_obs": 1650,
+            "n_clusters": 150,
+            "W_overlap": 18,
+            "bh_q_hh": 0.012175618510252836
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.031479011019359474,
+              "se_hh": 0.021569932286733408,
+              "t_hh": 1.4593931311838493,
+              "p_hh": 0.14445693545769042,
+              "ci_hh": [
+                -0.010798056262638002,
+                0.07375607830135694
+              ],
+              "se_cluster": 0.018000138665859276,
+              "p_cluster": 0.08032205670728305
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 1650,
+            "n_clusters": 150,
+            "W_overlap": 18,
+            "mde80_hh": 0.060395810402853536,
+            "bh_q_hh": 0.14445693545769042
+          }
+        },
+        "120": {
+          "n_obs_complete": 1584,
+          "n_weeks": 144,
+          "actual_signal_date_min": "2023-09-08",
+          "actual_signal_date_max": "2026-06-26",
+          "IDX-0": {
+            "key": "D",
+            "hh": {
+              "coef": 0.13291134167997384,
+              "se_hh": 0.03554930235835348,
+              "t_hh": 3.738789029955238,
+              "p_hh": 0.00018490881839826814,
+              "ci_hh": [
+                0.06323470905760104,
+                0.20258797430234665
+              ],
+              "se_cluster": 0.0449826513984105,
+              "p_cluster": 0.003129483826193243
+            },
+            "n_obs": 1584,
+            "n_clusters": 144,
+            "W_overlap": 24,
+            "mde80_hh": 0.09953804660338973,
+            "bh_q_hh": 0.0005547264551948044
+          },
+          "IDX-V": {
+            "coef_D_high_hh": {
+              "coef": -0.07826032051392681,
+              "se_hh": 0.08084133782325031,
+              "t_hh": -0.9680730505107847,
+              "p_hh": 0.33300788793993946,
+              "ci_hh": [
+                -0.23670934264749743,
+                0.08018870161964381
+              ],
+              "se_cluster": 0.035715630010432216,
+              "p_cluster": 0.028436852684741415
+            },
+            "coef_D_low_hh": {
+              "coef": 0.1814968248599796,
+              "se_hh": 0.06293691329035413,
+              "t_hh": 2.8837897407306796,
+              "p_hh": 0.003929210025791866,
+              "ci_hh": [
+                0.05814047481088551,
+                0.30485317490907365
+              ],
+              "se_cluster": 0.049688103263577255,
+              "p_cluster": 0.0002594751627159612
+            },
+            "coef_D_mid_ref_hh": {
+              "coef": 0.03364967292496471,
+              "se_hh": 0.05227165515511183,
+              "t_hh": 0.6437460766281855,
+              "p_hh": 0.5197401058814015,
+              "ci_hh": [
+                -0.06880277117905448,
+                0.1361021170289839
+              ],
+              "se_cluster": 0.0350037438167159,
+              "p_cluster": 0.33639310532945044
+            },
+            "p_joint_hh": 0.0006211759657833696,
+            "wald_joint_hh": 14.767792314839832,
+            "n_obs": 1584,
+            "n_clusters": 144,
+            "W_overlap": 24,
+            "bh_q_hh": 0.0009317639486750544
+          },
+          "IDX-3": {
+            "key": "D_resid",
+            "hh": {
+              "coef": 0.05038005561283841,
+              "se_hh": 0.026772670773430016,
+              "t_hh": 1.881771752963737,
+              "p_hh": 0.0598670126227797,
+              "ci_hh": [
+                -0.0020943791030844164,
+                0.10285449032876123
+              ],
+              "se_cluster": 0.021718810167617363,
+              "p_cluster": 0.02035977480430345
+            },
+            "prior": "SPEC prior: residual momentum positive -> residual reversal negative; SPEC test: two-sided",
+            "n_obs": 1584,
+            "n_clusters": 144,
+            "W_overlap": 24,
+            "mde80_hh": 0.07496347816560404,
+            "bh_q_hh": 0.05986701262277969
+          }
+        }
+      },
+      "labels_by_h": {
+        "45": {
+          "IDX-0": "HH 下通过 BH q<0.10（p_hh=0.0006, q=0.002）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0228, q=0.023",
+          "IDX-V": "联合项 HH 下通过 BH q<0.10（joint HH p=0.0204, q=0.023），D_high=-0.128 / D_low=+0.014"
+        },
+        "60": {
+          "IDX-0": "HH 下通过 BH q<0.10（p_hh=0.0012, q=0.004）",
+          "IDX-3": "显著为正 → **SPEC 负向先验被证伪（反向成立）**：HH p=0.0240, q=0.024",
+          "IDX-V": "联合项 HH 下通过 BH q<0.10（joint HH p=0.0053, q=0.008），D_high=-0.168 / D_low=+0.028"
+        }
+      },
+      "mechanism": {
+        "45": {
+          "h": 45,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.00016881622478225072,
+              "se_hh": 0.000473520750622922,
+              "t_hh": -0.35651283404195283,
+              "p_hh": 0.7214565425028188,
+              "ci_hh": [
+                -0.0010969168960031778,
+                0.0007592844464386764
+              ],
+              "se_cluster": 0.00024350048385798198,
+              "p_cluster": 0.4881281588629736
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.00028904147357480586,
+                "se_hh": 0.0006980944240891124,
+                "p_hh": 0.6788422340345455
+              },
+              "RSI_30_to_50": {
+                "slope": -0.0011620881969378026,
+                "se_hh": 0.0018014240252109805,
+                "p_hh": 0.5188661399067532
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": 0.002323936584984984,
+                "se_hh": 0.0021851479383943467,
+                "p_hh": 0.2875486790109868
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.07632680719482499,
+                "se_hh": 0.023837974351897908,
+                "t_hh": 3.2018998790787805,
+                "p_hh": 0.001365244404425243,
+                "ci_hh": [
+                  0.029604377465105088,
+                  0.12304923692454489
+                ],
+                "se_cluster": 0.016321199305455853,
+                "p_cluster": 2.9174997871691273e-06
+              },
+              "D_resid": {
+                "coef": 0.022174022697287826,
+                "se_hh": 0.014862514455895415,
+                "t_hh": 1.4919428851079908,
+                "p_hh": 0.1357141188703657,
+                "ci_hh": [
+                  -0.0069565056362671865,
+                  0.05130455103084284
+                ],
+                "se_cluster": 0.008207175075172813,
+                "p_cluster": 0.006896833921804747
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 16,
+                "share": 0.00909090909090909,
+                "mean_ret_rel": 0.09248784659897448,
+                "median_ret_rel": 0.08080554824489194
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 18,
+                "share": 0.010227272727272727,
+                "mean_ret_rel": 0.03981010274259981,
+                "median_ret_rel": 0.04500502360303138
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 67,
+                "share": 0.03806818181818182,
+                "mean_ret_rel": 0.012023838533985953,
+                "median_ret_rel": 0.023668753649847663
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 1659,
+                "share": 0.9426136363636364,
+                "mean_ret_rel": -0.0029017966549917183,
+                "median_ret_rel": -0.006160686156742035
+              }
+            },
+            "corr_D_D_resid": 0.2803540924767819
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 1760,
+            "date_min_style_sample": "2023-09-08",
+            "baseline_on_same_rows": {
+              "coef": 0.03620504957546062,
+              "se_hh": 0.01590730670283696,
+              "t_hh": 2.276001227096709,
+              "p_hh": 0.022845936170179684,
+              "ci_hh": [
+                0.0050267284379001825,
+                0.06738337071302106
+              ],
+              "se_cluster": 0.01009948881270096,
+              "p_cluster": 0.000337285157318868
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.023379238437880662,
+                "se_hh": 0.012795533028357536,
+                "t_hh": 1.8271406424466612,
+                "p_hh": 0.06767862581092078,
+                "ci_hh": [
+                  -0.001700006297700108,
+                  0.048458483173461436
+                ],
+                "se_cluster": 0.00951244837564905,
+                "p_cluster": 0.01398097078066079
+              },
+              "style_size_spread": {
+                "coef": 0.44146746119743474,
+                "se_hh": 0.03969548801605291,
+                "t_hh": 11.121351147488216,
+                "p_hh": 9.876478763726354e-29,
+                "ci_hh": [
+                  0.36366430468597105,
+                  0.5192706177088985
+                ],
+                "se_cluster": 0.01608357385091128,
+                "p_cluster": 7.271208098149277e-166
+              },
+              "style_value_spread": {
+                "coef": 0.24592736909336527,
+                "se_hh": 0.03727531376293819,
+                "t_hh": 6.5975935348902155,
+                "p_hh": 4.1788505154525405e-11,
+                "ci_hh": [
+                  0.17286775411800642,
+                  0.3189869840687241
+                ],
+                "se_cluster": 0.022749913294414375,
+                "p_cluster": 3.085508243530003e-27
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2023-09-08",
+              "n_obs": 1760,
+              "baseline_on_same_rows": {
+                "coef": 0.03620504957546062,
+                "se_hh": 0.01590730670283696,
+                "t_hh": 2.276001227096709,
+                "p_hh": 0.022845936170179684,
+                "ci_hh": [
+                  0.0050267284379001825,
+                  0.06738337071302106
+                ],
+                "se_cluster": 0.01009948881270096,
+                "p_cluster": 0.000337285157318868
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.03575815062418152,
+                "se_hh": 0.015424264037374083,
+                "t_hh": 2.318305141661021,
+                "p_hh": 0.02043274318080462,
+                "ci_hh": [
+                  0.005526593110928318,
+                  0.06598970813743472
+                ],
+                "se_cluster": 0.009629553105117181,
+                "p_cluster": 0.00020451275601733615
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.025971294387509083,
+                "se_hh": 0.02176889102795689,
+                "t_hh": 1.1930462766410663,
+                "p_hh": 0.23285124983140096,
+                "ci_hh": [
+                  -0.016695732027286418,
+                  0.06863832080230459
+                ],
+                "se_cluster": 0.011393790620674636,
+                "p_cluster": 0.022641796922524937
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.005531428833359005,
+                "se_hh": 0.024233207822567406,
+                "t_hh": 0.22825821797342938,
+                "p_hh": 0.8194455043866141,
+                "ci_hh": [
+                  -0.04196565849887311,
+                  0.05302851616559112
+                ],
+                "se_cluster": 0.010654218083887041,
+                "p_cluster": 0.6036370644160276
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": 0.010233755187951565,
+                "se_hh": 0.021543422181472077,
+                "t_hh": 0.475029227099902,
+                "p_hh": 0.634766141380481,
+                "ci_hh": [
+                  -0.0319913522877337,
+                  0.052458862663636835
+                ],
+                "se_cluster": 0.01460126502322959,
+                "p_cluster": 0.48337702806609756
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": 0.03067362074210159,
+                "se_hh": 0.02463988845035144,
+                "t_hh": 1.244876607453314,
+                "p_hh": 0.2131771108252847,
+                "ci_hh": [
+                  -0.01762056062058723,
+                  0.07896780210479042
+                ],
+                "se_cluster": 0.010083260880134306,
+                "p_cluster": 0.0023498548094616793
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 83,
+            "share_of_complete_rows": 0.04715909090909091,
+            "top3_industries_share_of_triggers": 0.5301204819277109,
+            "industry_trigger_counts": {
+              "932080": 22,
+              "932079": 11,
+              "932081": 11,
+              "932083": 10,
+              "932086": 7,
+              "932078": 7,
+              "931775": 4,
+              "932082": 4,
+              "932085": 3,
+              "932077": 2,
+              "932084": 2
+            },
+            "top5_years_share_of_triggers": 1.0,
+            "year_trigger_counts_top10": {
+              "2026": 26,
+              "2023": 20,
+              "2025": 19,
+              "2024": 18
+            },
+            "top3_industry_net_sum_share": 0.6099401045699967
+          }
+        },
+        "60": {
+          "h": 60,
+          "M1_continuous_vs_tail_nonlinearity": {
+            "linear_rsi14_resid_slope": {
+              "coef": -0.0001794056482532323,
+              "se_hh": 0.0005652829198896096,
+              "t_hh": -0.31737319834157957,
+              "p_hh": 0.7509604414357948,
+              "ci_hh": [
+                -0.0012873601712368671,
+                0.0009285488747304025
+              ],
+              "se_cluster": 0.00027682120842944,
+              "p_cluster": 0.5169253600149206
+            },
+            "piecewise_slopes": {
+              "RSI_50_to_100 (upper/mid-upper)": {
+                "slope": -0.0004314087826791746,
+                "se_hh": 0.0007781905689993407,
+                "p_hh": 0.5793227716696645
+              },
+              "RSI_30_to_50": {
+                "slope": -0.0018130190079014208,
+                "se_hh": 0.002003767755393615,
+                "p_hh": 0.3655687224346046
+              },
+              "RSI_0_to_30 (oversold tail)": {
+                "slope": 0.0030289482220228585,
+                "se_hh": 0.0024677444078018054,
+                "p_hh": 0.2196663896373312
+              }
+            },
+            "interpretation": "slope>0 w.r.t RSI means momentum (higher RSI -> higher return); slope<0 means reversal. Prior assumed linear residual momentum -> negative reversal tail, tested here."
+          },
+          "M2_price_vs_residual_oversold": {
+            "joint_model_D_and_D_resid": {
+              "D": {
+                "coef": 0.08092282430184804,
+                "se_hh": 0.02749889849686651,
+                "t_hh": 2.942766027921779,
+                "p_hh": 0.0032529416473830995,
+                "ci_hh": [
+                  0.02702498324798968,
+                  0.1348206653557064
+                ],
+                "se_cluster": 0.021096701873782372,
+                "p_cluster": 0.00012515392870208488
+              },
+              "D_resid": {
+                "coef": 0.025961786034026577,
+                "se_hh": 0.01710318635757601,
+                "t_hh": 1.517950251563889,
+                "p_hh": 0.12902694041942483,
+                "ci_hh": [
+                  -0.007560459226822403,
+                  0.05948403129487556
+                ],
+                "se_cluster": 0.00955275626391514,
+                "p_cluster": 0.006573199849403656
+              }
+            },
+            "cell_stats_unadjusted": {
+              "D=1 & D_resid=1 (both oversold)": {
+                "n": 16,
+                "share": 0.009324009324009324,
+                "mean_ret_rel": 0.10641128280627238,
+                "median_ret_rel": 0.11667811633861008
+              },
+              "D=1 & D_resid=0 (price oversold only)": {
+                "n": 17,
+                "share": 0.009906759906759906,
+                "mean_ret_rel": 0.02326607281478877,
+                "median_ret_rel": 0.05303885826306387
+              },
+              "D=0 & D_resid=1 (residual oversold only)": {
+                "n": 67,
+                "share": 0.03904428904428905,
+                "mean_ret_rel": 0.009647686151423198,
+                "median_ret_rel": 0.010278777406504735
+              },
+              "D=0 & D_resid=0 (neither)": {
+                "n": 1616,
+                "share": 0.9417249417249417,
+                "mean_ret_rel": -0.0039501679414803495,
+                "median_ret_rel": -0.012802804581230065
+              }
+            },
+            "corr_D_D_resid": 0.2848817254618912
+          },
+          "M3_style_controls": {
+            "sample_note": "Size-controlled sample starts when H00852 (CSI1000 TR) is available (2014-10-17 in local cache); pure-dividend-control sample uses H20269 availability (2013-12-19). Both report baseline_on_same_rows on the IDENTICAL row subset so sample-truncation cannot be confused with style attenuation.",
+            "n_obs_style_sample": 1716,
+            "date_min_style_sample": "2023-09-08",
+            "baseline_on_same_rows": {
+              "coef": 0.04080139985424236,
+              "se_hh": 0.018081341900056145,
+              "t_hh": 2.256547112474858,
+              "p_hh": 0.024036388277238866,
+              "ci_hh": [
+                0.005361969730132317,
+                0.07624082997835241
+              ],
+              "se_cluster": 0.011722373858705015,
+              "p_cluster": 0.0005002115116477254
+            },
+            "model_with_size_and_dividend_spreads": {
+              "D_resid": {
+                "coef": 0.021662914064100317,
+                "se_hh": 0.0150052399674026,
+                "t_hh": 1.4436899450565839,
+                "p_hh": 0.1488262110725459,
+                "ci_hh": [
+                  -0.0077473562720087805,
+                  0.051073184400209415
+                ],
+                "se_cluster": 0.010028709605610303,
+                "p_cluster": 0.030765712796074384
+              },
+              "style_size_spread": {
+                "coef": 0.4435455710715315,
+                "se_hh": 0.046320709503768764,
+                "t_hh": 9.57553491350221,
+                "p_hh": 1.0133139013647603e-21,
+                "ci_hh": [
+                  0.3527569804441447,
+                  0.5343341616989182
+                ],
+                "se_cluster": 0.016045109219741095,
+                "p_cluster": 3.326057260994717e-168
+              },
+              "style_value_spread": {
+                "coef": 0.2428105204516254,
+                "se_hh": 0.03951388376064202,
+                "t_hh": 6.144941912631679,
+                "p_hh": 7.999278303545354e-10,
+                "ci_hh": [
+                  0.16536330828076706,
+                  0.32025773262248375
+                ],
+                "se_cluster": 0.024355464003624337,
+                "p_cluster": 2.0737914499604214e-23
+              }
+            },
+            "dividend_only_control": {
+              "date_min": "2023-09-08",
+              "n_obs": 1716,
+              "baseline_on_same_rows": {
+                "coef": 0.04080139985424236,
+                "se_hh": 0.018081341900056145,
+                "t_hh": 2.256547112474858,
+                "p_hh": 0.024036388277238866,
+                "ci_hh": [
+                  0.005361969730132317,
+                  0.07624082997835241
+                ],
+                "se_cluster": 0.011722373858705015,
+                "p_cluster": 0.0005002115116477254
+              },
+              "D_resid_with_dividend_spread_only": {
+                "coef": 0.039239985289815114,
+                "se_hh": 0.017157904513332264,
+                "t_hh": 2.2869917045711694,
+                "p_hh": 0.02219630729231985,
+                "ci_hh": [
+                  0.005610492443683876,
+                  0.07286947813594635
+                ],
+                "se_cluster": 0.011130748882648644,
+                "p_cluster": 0.00042289496581422617
+              }
+            },
+            "D_resid_style_tilt": {
+              "tilt_to_size_spread_CSI1000_minus_CSI300": {
+                "coef": 0.03499424933431136,
+                "se_hh": 0.02126780103829075,
+                "t_hh": 1.6454098508495254,
+                "p_hh": 0.09988531945908762,
+                "ci_hh": [
+                  -0.006690640700738507,
+                  0.07667913936936123
+                ],
+                "se_cluster": 0.012354519127264195,
+                "p_cluster": 0.004618470199418247
+              },
+              "tilt_to_value_spread_DivLowVol_minus_CSI300": {
+                "coef": 0.014896148149627392,
+                "se_hh": 0.026002834515764336,
+                "t_hh": 0.5728663211926582,
+                "p_hh": 0.5667352095957545,
+                "ci_hh": [
+                  -0.03606940750127071,
+                  0.0658617038005255
+                ],
+                "se_cluster": 0.011393034066631176,
+                "p_cluster": 0.19105022065236146
+              }
+            },
+            "benchmark_switch": {
+              "ret_vs_CSI1000_TR_H00852": {
+                "coef": 0.005807150519931016,
+                "se_hh": 0.023016766085961014,
+                "t_hh": 0.25230088789376304,
+                "p_hh": 0.8008085018911435,
+                "ci_hh": [
+                  -0.03930571100855257,
+                  0.050920012048414606
+                ],
+                "se_cluster": 0.01443519171539826,
+                "p_cluster": 0.6874697341857603
+              },
+              "ret_vs_DividendLowVol_TR_H20269": {
+                "coef": 0.025905251704614992,
+                "se_hh": 0.02552660693004471,
+                "t_hh": 1.0148333374509175,
+                "p_hh": 0.3101852794066469,
+                "ci_hh": [
+                  -0.02412689787827264,
+                  0.07593740128750262
+                ],
+                "se_cluster": 0.011966087937689917,
+                "p_cluster": 0.030396189651937158
+              }
+            }
+          },
+          "M4_concentration": {
+            "n_D_resid_events_obs": 83,
+            "share_of_complete_rows": 0.04836829836829837,
+            "top3_industries_share_of_triggers": 0.5301204819277109,
+            "industry_trigger_counts": {
+              "932080": 22,
+              "932079": 11,
+              "932081": 11,
+              "932083": 10,
+              "932086": 7,
+              "932078": 7,
+              "931775": 4,
+              "932082": 4,
+              "932085": 3,
+              "932077": 2,
+              "932084": 2
+            },
+            "top5_years_share_of_triggers": 1.0,
+            "year_trigger_counts_top10": {
+              "2026": 26,
+              "2023": 20,
+              "2025": 19,
+              "2024": 18
+            },
+            "top3_industry_net_sum_share": 0.586719125565354
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "本报告是对已冻结 Module C pooled panel 的可检验假设（IDX-0 / IDX-V / IDX-3）的重叠自相关推断复核；原冻结报告 reports/module_c_pooled_panel.* 与代码 module_c.py 均保持不变。",
+    "IDX-1 / IDX-2 / IDX-2R 仍 Untestable（中证行业历史 PIT 成分免费不可得）；SW 替代研究与本正式中证复核分池，不混用结论。",
+    "原冻结实现按段截断历史后再预热周线 RSI14 与残差回归（120 日窗口），导致 S1 前 ~24 周（RSI 14 周 + 残差 120 日预热约 24 周）被剔除，S2 有效周簇仅 24–27 周：S2 在 G-P 下属于功效受限样本，任何 S2 显著或不显著都需谨慎（HH 在小 G 下 size 也偏大）。",
+    "原 BH-FDR 按‘每段、每 H 内 3 个可检验假设’（m=3）校正，未跨段、跨 H 全局校正；本复核保持 m=3 以便逐项对拍，但跨段/跨 H 共 6 组 H45/H60 面板 × 3 假设 = 18 次检验的联合出现概率更高，解读单组显著需克制。",
+    "机制归因部分（M1 非线性分段、M2 价格/残差四格、M3 风格控制、M4 集中度）是在已观察历史样本上提出的解释性检验，属于探索性归因，不构成新规则或新预注册确认；若要据此制定策略须另行预注册。"
+  ]
+}

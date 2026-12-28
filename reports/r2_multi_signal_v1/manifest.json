@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-12-28T15:17:05",
+  "code_version": "aql.r2_multi_signal_combo.v1.0.0",
+  "files": {
+    "r2_multi_signal_report.json": "e6d47826b53b2be771d838ecd2687b516beff2907c252742c9a38025744b806c",
+    "r2_multi_signal_report.md": "b967f5b1848a9e652e5edab47b672fe390d008cc61358c964155e1a73974e9a0",
+    "r2_multi_signal_trades.parquet": "8428f366ef08b3e7ba32b75012cbbf8885499e6eb9a84fa7b66f33706c920243"
+  },
+  "inputs": {
+    "panel": {
+      "path": "data/stocks/panel.parquet",
+      "sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db"
+    }
+  }
+}

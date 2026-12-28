@@ -1,0 +1,1695 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T13:06:00",
+    "spec": "SPEC-v1.5.md §7.2 (R1 Option 1 re-check; exploratory)",
+    "code_version": "aql.r1_g1_ca_recheck.v1.0.0",
+    "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "ca_meta": {
+      "base": {
+        "dir": "D:\\Code\\WorkSpace\\ashare-quant-lab\\data\\stocks\\corporate_actions_all",
+        "codes_cached": 254,
+        "action_rows": 2136
+      },
+      "extra": {
+        "dir": "D:\\Code\\WorkSpace\\ashare-quant-lab\\data\\stocks\\corporate_actions_g1_extra",
+        "codes_cached": 14,
+        "action_rows": 141
+      },
+      "combined_codes_cached": 268,
+      "combined_action_rows": 2277
+    },
+    "extra_ca_dir": "D:\\Code\\WorkSpace\\ashare-quant-lab\\data\\stocks\\corporate_actions_g1_extra",
+    "n_boot": 10000,
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.r1_g1_ca_recheck",
+    "runtime_seconds": 29.4,
+    "note": "EXPLORATORY ONLY; the 7 extra codes were fetched into a NEW cache dir; corporate_actions_all untouched."
+  },
+  "constraints": {
+    "main_portfolio_cagr": 0.1,
+    "mdd_floor": 0.15,
+    "signals_per_year_cap": 10.0,
+    "lines": {
+      "win_h_pass": 0.55,
+      "win_h_sat": 0.6,
+      "win_excess_pass": 0.55,
+      "win_excess_sat": 0.6,
+      "payoff_pass": 1.3,
+      "payoff_sat": 1.5,
+      "profit_factor_pass": 1.3,
+      "profit_factor_sat": 1.5,
+      "mean_net_pass": 0.05,
+      "mean_net_sat": 0.08,
+      "clusters_pass": 30,
+      "clusters_sat": 50,
+      "opps_per_year_lo": 2.0,
+      "opps_per_year_hi": 10.0,
+      "opps_per_year_sat_hi": 6.0,
+      "hold_days_lo": 20.0,
+      "hold_days_hi": 120.0,
+      "mdd_pass": 0.15,
+      "mdd_sat": 0.1,
+      "main_portfolio_cagr": 0.1,
+      "annual_gap_pass": 0.0,
+      "annual_gap_sat": 0.05
+    }
+  },
+  "rows": [
+    {
+      "label": "G1-topN5|H60",
+      "h": 60,
+      "P": 30000.0,
+      "max_positions": 6,
+      "n_signals_input": 133,
+      "n_executed": 133,
+      "signal_status": {
+        "EXECUTED": 133
+      },
+      "stats": {
+        "n_events": 133,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.823529411764706,
+        "win_H": 0.6691729323308271,
+        "win_H_ci": [
+          0.5423728813559322,
+          0.7890625
+        ],
+        "win_excess": 0.6541353383458647,
+        "win_excess_ci": [
+          0.5642763157894737,
+          0.7426470588235294
+        ],
+        "payoff": 2.5039228474628747,
+        "profit_factor": 5.064753032368087,
+        "mean_net": 0.1354945438497209,
+        "mean_net_ci": [
+          0.06560709264946364,
+          0.20906507789991705
+        ],
+        "median_net": 0.09925817859907954,
+        "mean_excess": 0.08274107941951434,
+        "mean_excess_ci": [
+          0.03930988065659329,
+          0.13086693042844608
+        ],
+        "cvar5": -0.26979689970519777,
+        "max_loss": -0.4137567702338323,
+        "max_gain": 1.3372562458294635,
+        "mean_holding_days": 61.18796992481203
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6691729323308271,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.6541353383458647,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.5039228474628747,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.064753032368087,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.1354945438497209,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 61.18796992481203,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 7,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.08620743987068114,
+        "cagr_excess": 0.060303497884490964,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.1064678182458928,
+        "u": 0.18005982104752669,
+        "roic_ann": 0.7854661735646311,
+        "calmar": 0.8097042025561255,
+        "final_nav": 818291.9245360753,
+        "n_trades": 77,
+        "gap_to_main_portfolio_10pct": -0.01379256012931887,
+        "skip_reasons": {
+          "MAX_POSITIONS": 56
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.08456333026274909,
+        "mdd_nav": -0.12679185429115714,
+        "n_trades": 77,
+        "gap_to_main_portfolio_10pct": -0.015436669737250913
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.1064678182458928,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.08620743987068114,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.08613559640068247,
+        "mdd_nav": -0.10659218019227423,
+        "cagr_nav_adj": 0.08456333026274909,
+        "ca_coverage": 0.8181818181818182
+      },
+      "delta_vs_prior_cagr": 7.184346999866698e-05
+    },
+    {
+      "label": "G1-topN5|H60",
+      "h": 60,
+      "P": 40000.0,
+      "max_positions": 5,
+      "n_signals_input": 133,
+      "n_executed": 133,
+      "signal_status": {
+        "EXECUTED": 133
+      },
+      "stats": {
+        "n_events": 133,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.823529411764706,
+        "win_H": 0.6691729323308271,
+        "win_H_ci": [
+          0.5423728813559322,
+          0.7890625
+        ],
+        "win_excess": 0.6541353383458647,
+        "win_excess_ci": [
+          0.5642763157894737,
+          0.7426470588235294
+        ],
+        "payoff": 2.503935458239234,
+        "profit_factor": 5.0647785405293595,
+        "mean_net": 0.13549471173257244,
+        "mean_net_ci": [
+          0.06560726011260803,
+          0.20906507789991705
+        ],
+        "median_net": 0.09925817859907947,
+        "mean_excess": 0.08274124730236584,
+        "mean_excess_ci": [
+          0.03931005464853266,
+          0.13086755690927399
+        ],
+        "cvar5": -0.2697937099310189,
+        "max_loss": -0.41373444181458063,
+        "max_gain": 1.3372562458294632,
+        "mean_holding_days": 61.18796992481203
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6691729323308271,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.6541353383458647,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.503935458239234,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.0647785405293595,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.13549471173257244,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 61.18796992481203,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 7,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.09517947356697154,
+        "cagr_excess": 0.06927553158078137,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.1355379757758033,
+        "u": 0.21938301576139668,
+        "roic_ann": 0.79933612902849,
+        "calmar": 0.7022347281060938,
+        "final_nav": 941399.5942882876,
+        "n_trades": 70,
+        "gap_to_main_portfolio_10pct": -0.004820526433028466,
+        "skip_reasons": {
+          "MAX_POSITIONS": 63
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.09329265201820136,
+        "mdd_nav": -0.14602004335136098,
+        "n_trades": 70,
+        "gap_to_main_portfolio_10pct": -0.006707347981798645
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.1355379757758033,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.09517947356697154,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.0950965170401128,
+        "mdd_nav": -0.1355379757758033,
+        "cagr_nav_adj": 0.09329265201820136,
+        "ca_coverage": 0.8
+      },
+      "delta_vs_prior_cagr": 8.295652685874622e-05
+    },
+    {
+      "label": "G1-topN5|H60",
+      "h": 60,
+      "P": 45000.0,
+      "max_positions": 4,
+      "n_signals_input": 133,
+      "n_executed": 133,
+      "signal_status": {
+        "EXECUTED": 133
+      },
+      "stats": {
+        "n_events": 133,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.823529411764706,
+        "win_H": 0.6691729323308271,
+        "win_H_ci": [
+          0.5423728813559322,
+          0.7890625
+        ],
+        "win_excess": 0.6541353383458647,
+        "win_excess_ci": [
+          0.5642763157894737,
+          0.7426470588235294
+        ],
+        "payoff": 2.503935458239234,
+        "profit_factor": 5.0647785405293595,
+        "mean_net": 0.13549471173257244,
+        "mean_net_ci": [
+          0.06560726011260805,
+          0.20906507789991705
+        ],
+        "median_net": 0.09925817859907944,
+        "mean_excess": 0.08274124730236586,
+        "mean_excess_ci": [
+          0.03931005464853267,
+          0.130867556909274
+        ],
+        "cvar5": -0.26979370993101887,
+        "max_loss": -0.4137344418145807,
+        "max_gain": 1.3372562458294632,
+        "mean_holding_days": 61.18796992481203
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6691729323308271,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.6541353383458647,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.503935458239234,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.0647785405293595,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.13549471173257244,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 61.18796992481203,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 7,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.09124854860752185,
+        "cagr_excess": 0.06534460662133168,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.13414617913080196,
+        "u": 0.19703859796314258,
+        "roic_ann": 0.8099122343969595,
+        "calmar": 0.6802172763977727,
+        "final_nav": 885458.9916279588,
+        "n_trades": 56,
+        "gap_to_main_portfolio_10pct": -0.008751451392478155,
+        "skip_reasons": {
+          "MAX_POSITIONS": 77
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.08905015227365354,
+        "mdd_nav": -0.17946112850885987,
+        "n_trades": 56,
+        "gap_to_main_portfolio_10pct": -0.010949847726346468
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.13414617913080196,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.09124854860752185,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.09123283841080654,
+        "mdd_nav": -0.13420536732263266,
+        "cagr_nav_adj": 0.08905015227365354,
+        "ca_coverage": 0.875
+      },
+      "delta_vs_prior_cagr": 1.571019671531282e-05
+    },
+    {
+      "label": "G1-topN5|H60",
+      "h": 60,
+      "P": 50000.0,
+      "max_positions": 4,
+      "n_signals_input": 133,
+      "n_executed": 133,
+      "signal_status": {
+        "EXECUTED": 133
+      },
+      "stats": {
+        "n_events": 133,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.823529411764706,
+        "win_H": 0.6691729323308271,
+        "win_H_ci": [
+          0.5423728813559322,
+          0.7890625
+        ],
+        "win_excess": 0.6541353383458647,
+        "win_excess_ci": [
+          0.5642763157894737,
+          0.7426470588235294
+        ],
+        "payoff": 2.5039354582392335,
+        "profit_factor": 5.064778540529359,
+        "mean_net": 0.13549471173257244,
+        "mean_net_ci": [
+          0.06560726011260803,
+          0.20906507789991705
+        ],
+        "median_net": 0.09925817859907944,
+        "mean_excess": 0.08274124730236584,
+        "mean_excess_ci": [
+          0.03931005464853266,
+          0.13086755690927399
+        ],
+        "cvar5": -0.26979370993101887,
+        "max_loss": -0.41373444181458063,
+        "max_gain": 1.3372562458294632,
+        "mean_holding_days": 61.18796992481203
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6691729323308271,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.6541353383458647,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.5039354582392335,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.064778540529359,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.13549471173257244,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 61.18796992481203,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 7,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.09584226466220103,
+        "cagr_excess": 0.06993832267601086,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.1453460960931484,
+        "u": 0.2194935084869059,
+        "roic_ann": 0.8097033579853772,
+        "calmar": 0.6594072165569435,
+        "final_nav": 951153.3562961742,
+        "n_trades": 56,
+        "gap_to_main_portfolio_10pct": -0.004157735337798979,
+        "skip_reasons": {
+          "MAX_POSITIONS": 77
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.09352951210664706,
+        "mdd_nav": -0.191696055512091,
+        "n_trades": 56,
+        "gap_to_main_portfolio_10pct": -0.006470487893352944
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.1453460960931484,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.09584226466220103,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.09582594605413264,
+        "mdd_nav": -0.1453460960931484,
+        "cagr_nav_adj": 0.09352951210664706,
+        "ca_coverage": 0.875
+      },
+      "delta_vs_prior_cagr": 1.6318608068388585e-05
+    },
+    {
+      "label": "G1-topN5|H45",
+      "h": 45,
+      "P": 30000.0,
+      "max_positions": 6,
+      "n_signals_input": 135,
+      "n_executed": 135,
+      "signal_status": {
+        "EXECUTED": 135
+      },
+      "stats": {
+        "n_events": 135,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.9411764705882355,
+        "win_H": 0.6666666666666666,
+        "win_H_ci": [
+          0.5422535211267606,
+          0.7835820895522388
+        ],
+        "win_excess": 0.5925925925925926,
+        "win_excess_ci": [
+          0.5116279069767442,
+          0.674074074074074
+        ],
+        "payoff": 2.817165581692552,
+        "profit_factor": 5.634331163385104,
+        "mean_net": 0.11122426214796681,
+        "mean_net_ci": [
+          0.05761530059011299,
+          0.16696887407452507
+        ],
+        "median_net": 0.07464651028232075,
+        "mean_excess": 0.06690882522191022,
+        "mean_excess_ci": [
+          0.0356023775392123,
+          0.10220316862230595
+        ],
+        "cvar5": -0.20489182034430495,
+        "max_loss": -0.29206978747170037,
+        "max_gain": 0.9934816849743969,
+        "mean_holding_days": 45.955555555555556
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6666666666666666,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.5925925925925926,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.817165581692552,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.634331163385104,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.11122426214796681,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 45.955555555555556,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "win_excess",
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.07684538515208339,
+        "cagr_excess": 0.05094144316589322,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.13771408791064388,
+        "u": 0.1459323193501455,
+        "roic_ann": 0.7277120872725055,
+        "calmar": 0.5580067102644191,
+        "final_nav": 706087.1039747009,
+        "n_trades": 84,
+        "gap_to_main_portfolio_10pct": -0.023154614847916616,
+        "skip_reasons": {
+          "MAX_POSITIONS": 51
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.07649941987901676,
+        "mdd_nav": -0.13808393332171864,
+        "n_trades": 84,
+        "gap_to_main_portfolio_10pct": -0.023500580120983244
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.13771408791064388,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.07684538515208339,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35
+    },
+    {
+      "label": "G1-topN5|H45",
+      "h": 45,
+      "P": 40000.0,
+      "max_positions": 5,
+      "n_signals_input": 135,
+      "n_executed": 135,
+      "signal_status": {
+        "EXECUTED": 135
+      },
+      "stats": {
+        "n_events": 135,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.9411764705882355,
+        "win_H": 0.6666666666666666,
+        "win_H_ci": [
+          0.5422535211267606,
+          0.7835820895522388
+        ],
+        "win_excess": 0.5925925925925926,
+        "win_excess_ci": [
+          0.5116279069767442,
+          0.674074074074074
+        ],
+        "payoff": 2.817165581692553,
+        "profit_factor": 5.634331163385106,
+        "mean_net": 0.11122426214796681,
+        "mean_net_ci": [
+          0.05761530059011297,
+          0.16696887407452504
+        ],
+        "median_net": 0.07464651028232079,
+        "mean_excess": 0.06690882522191023,
+        "mean_excess_ci": [
+          0.035602377539212304,
+          0.10220316862230595
+        ],
+        "cvar5": -0.20489182034430503,
+        "max_loss": -0.29206978747170037,
+        "max_gain": 0.993481684974397,
+        "mean_holding_days": 45.955555555555556
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6666666666666666,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.5925925925925926,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.817165581692553,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.634331163385106,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.11122426214796681,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 45.955555555555556,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "win_excess",
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.08048575205419772,
+        "cagr_excess": 0.05458181006800755,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.14644973096545044,
+        "u": 0.174958185014549,
+        "roic_ann": 0.6693855672400568,
+        "calmar": 0.5495793780132341,
+        "final_nav": 747875.9590050142,
+        "n_trades": 75,
+        "gap_to_main_portfolio_10pct": -0.019514247945802282,
+        "skip_reasons": {
+          "MAX_POSITIONS": 60
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.0800484157203929,
+        "mdd_nav": -0.14693720087521367,
+        "n_trades": 75,
+        "gap_to_main_portfolio_10pct": -0.01995158427960711
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.14644973096545044,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.08048575205419772,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 1,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.08038271414384202,
+        "mdd_nav": -0.1466679566808312,
+        "cagr_nav_adj": 0.0800484157203929,
+        "ca_coverage": 0.8266666666666667
+      },
+      "delta_vs_prior_cagr": 0.00010303791035570775
+    },
+    {
+      "label": "G1-topN5|H45",
+      "h": 45,
+      "P": 45000.0,
+      "max_positions": 4,
+      "n_signals_input": 135,
+      "n_executed": 135,
+      "signal_status": {
+        "EXECUTED": 135
+      },
+      "stats": {
+        "n_events": 135,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.9411764705882355,
+        "win_H": 0.6666666666666666,
+        "win_H_ci": [
+          0.5422535211267606,
+          0.7835820895522388
+        ],
+        "win_excess": 0.5925925925925926,
+        "win_excess_ci": [
+          0.5116279069767442,
+          0.674074074074074
+        ],
+        "payoff": 2.8171655816925525,
+        "profit_factor": 5.634331163385105,
+        "mean_net": 0.11122426214796681,
+        "mean_net_ci": [
+          0.05761530059011297,
+          0.16696887407452507
+        ],
+        "median_net": 0.07464651028232067,
+        "mean_excess": 0.06690882522191023,
+        "mean_excess_ci": [
+          0.03560237753921231,
+          0.10220316862230594
+        ],
+        "cvar5": -0.204891820344305,
+        "max_loss": -0.29206978747170037,
+        "max_gain": 0.9934816849743973,
+        "mean_holding_days": 45.955555555555556
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6666666666666666,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.5925925925925926,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.8171655816925525,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.634331163385105,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.11122426214796681,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 45.955555555555556,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "win_excess",
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.07287217783535183,
+        "cagr_excess": 0.046968235849161655,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.15254163769311324,
+        "u": 0.15800938651794372,
+        "roic_ann": 0.5991323259569551,
+        "calmar": 0.47771991265727554,
+        "final_nav": 662990.5198737712,
+        "n_trades": 60,
+        "gap_to_main_portfolio_10pct": -0.02712782216464818,
+        "skip_reasons": {
+          "MAX_POSITIONS": 75
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.0724307776741504,
+        "mdd_nav": -0.1529454967870877,
+        "n_trades": 60,
+        "gap_to_main_portfolio_10pct": -0.0275692223258496
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.15254163769311324,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.07287217783535183,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 0,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.07285154856411435,
+        "mdd_nav": -0.15260684382755807,
+        "cagr_nav_adj": 0.0724307776741504,
+        "ca_coverage": 0.9
+      },
+      "delta_vs_prior_cagr": 2.062927123747116e-05
+    },
+    {
+      "label": "G1-topN5|H45",
+      "h": 45,
+      "P": 50000.0,
+      "max_positions": 4,
+      "n_signals_input": 135,
+      "n_executed": 135,
+      "signal_status": {
+        "EXECUTED": 135
+      },
+      "stats": {
+        "n_events": 135,
+        "n_clusters": 33,
+        "year_min": 2010,
+        "year_max": 2026,
+        "span_years": 17,
+        "trigger_weeks_per_year": 1.9411764705882353,
+        "trades_per_year": 7.9411764705882355,
+        "win_H": 0.6666666666666666,
+        "win_H_ci": [
+          0.5422535211267606,
+          0.7835820895522388
+        ],
+        "win_excess": 0.5925925925925926,
+        "win_excess_ci": [
+          0.5116279069767442,
+          0.674074074074074
+        ],
+        "payoff": 2.8171655816925516,
+        "profit_factor": 5.634331163385104,
+        "mean_net": 0.1112242621479668,
+        "mean_net_ci": [
+          0.05761530059011297,
+          0.16696887407452504
+        ],
+        "median_net": 0.0746465102823207,
+        "mean_excess": 0.0669088252219102,
+        "mean_excess_ci": [
+          0.0356023775392123,
+          0.10220316862230594
+        ],
+        "cvar5": -0.204891820344305,
+        "max_loss": -0.29206978747170054,
+        "max_gain": 0.9934816849743972,
+        "mean_holding_days": 45.955555555555556
+      },
+      "per_trade_verdict": {
+        "items": [
+          {
+            "key": "win_H",
+            "label": "涨了算赢",
+            "value": 0.6666666666666666,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_excess",
+            "label": "跑赢同期市场",
+            "value": 0.5925925925925926,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "赢的均赚 ÷ 亏的均亏",
+            "value": 2.8171655816925516,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.634331163385104,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mean_net",
+            "label": "单笔均净赚",
+            "value": 0.1112242621479668,
+            "pass_line": "≥5%",
+            "sat_line": "≥8%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数",
+            "value": 33,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "opps_per_year",
+            "label": "一年几次机会（触发周/年）",
+            "value": 1.9411764705882353,
+            "pass_line": "≤10 次",
+            "sat_line": "≤6 次",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "holding_days",
+            "label": "每次持有（交易日）",
+            "value": 45.955555555555556,
+            "pass_line": "20–120",
+            "sat_line": "20–120",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "win_excess",
+          "n_clusters"
+        ]
+      },
+      "satellite": {
+        "cagr_nav": 0.07661349070495538,
+        "cagr_excess": 0.05070954871876521,
+        "cagr_cash": 0.02590394198619017,
+        "mdd_nav": -0.16113725884982888,
+        "u": 0.17585145974781766,
+        "roic_ann": 0.5997957973194488,
+        "calmar": 0.475454846705286,
+        "final_nav": 703501.0148945079,
+        "n_trades": 60,
+        "gap_to_main_portfolio_10pct": -0.023386509295044627,
+        "skip_reasons": {
+          "MAX_POSITIONS": 75
+        }
+      },
+      "satellite_nav_adj": {
+        "cagr_nav": 0.07614530000175734,
+        "mdd_nav": -0.16159230005473346,
+        "n_trades": 60,
+        "gap_to_main_portfolio_10pct": -0.023854699998242662
+      },
+      "satellite_verdict": {
+        "items": [
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.16113725884982888,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "annual_vs_main10",
+            "label": "卫星仓年化 vs 主仓 10%",
+            "value": 0.07661349070495538,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          }
+        ],
+        "n_items": 2,
+        "n_pass": 0,
+        "n_sat": 0,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ],
+        "not_satisfied": [
+          "mdd_nav",
+          "annual_vs_main10"
+        ]
+      },
+      "ca_coverage": 1.0,
+      "ca_missing_codes": [],
+      "ca_missing_n_codes": 0,
+      "pass_both": false,
+      "config": "G1-topN5",
+      "top_n": 5,
+      "oversold_ratio": 0.1,
+      "reversal_ratio": 0.4,
+      "n_trigger_weeks": 35,
+      "prior": {
+        "cagr_nav": 0.07659181371594936,
+        "mdd_nav": -0.16121029216037164,
+        "cagr_nav_adj": 0.07614530000175734,
+        "ca_coverage": 0.9
+      },
+      "delta_vs_prior_cagr": 2.1676989006014225e-05
+    }
+  ],
+  "summary": {
+    "n_rows": 8,
+    "best_h60": {
+      "P": 50000.0,
+      "cagr_nav": 0.09584226466220103,
+      "gap_to_main10": -0.004157735337798979,
+      "mdd_nav": -0.1453460960931484,
+      "cagr_nav_adj": 0.09352951210664706,
+      "mdd_nav_adj": -0.191696055512091,
+      "ca_coverage": 1.0,
+      "pass_both": false
+    },
+    "any_pass_both": false
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "generated_at": "2026-12-27T13:47:04",
+  "version": "special_treatment_v1",
+  "purpose": "dag: delist-period (退市整理期) exclusion overlay; ST/*ST cross-check",
+  "methods": {
+    "SZ": "Shenzhen Stock Exchange 简称变更 (akshare stock_info_sz_change_name); first date where 变更后简称 contains '退'; end=last panel bar",
+    "SH": "CNINFO announcements keyword '退市整理期': earliest 风险提示/首日 announcement date -> first trading day on/after that date; end=last panel bar; require 15 or 30 trading days",
+    "ST_crosscheck": "SZ name-derived ST flag vs baostock is_st, row-by-row on matched codes"
+  },
+  "counts": {
+    "intervals_total": 114,
+    "by_exchange": {
+      "SH": 58,
+      "SZ": 56
+    },
+    "by_n_trading_days": {
+      "15": 75,
+      "30": 39
+    },
+    "panel_codes_flagged": 114,
+    "sz_st_checked_rows": 5202333,
+    "sz_st_mismatch_rows": 0,
+    "sz_codes_not_in_change_table": [
+      "000166",
+      "000333",
+      "001267",
+      "001289",
+      "001872",
+      "001914",
+      "001965",
+      "001979",
+      "002945",
+      "002946",
+      "002952"
+    ]
+  },
+  "validations": {
+    "all_rule_days_valid": true,
+    "sz_st_name_vs_baostock_mismatch": 0
+  },
+  "files": {
+    "special_treatment_intervals.parquet": {
+      "rows": 114,
+      "sha256": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7"
+    },
+    "name_change_sz.parquet": {
+      "rows": 7524,
+      "sha256": "80f5b05e6701550f96594481558af0062f158490cdb620fbcbc51255fbf7a2e8"
+    },
+    "announcements_sh_delist.parquet": {
+      "rows": 578,
+      "sha256": "bf51a4c4bd1262bb0385fa6a1f45ee503427b9ada7c260c0eb3ef943701d0dd9"
+    }
+  },
+  "seconds": 2.9
+}

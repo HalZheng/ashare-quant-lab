@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-27T22:14:18",
+  "study_version": "module_c_csi_hh_review_v1",
+  "code_version": "aql.module_c_csi_hh_review.v1.0.0",
+  "runtime_seconds": 36.7,
+  "files": {
+    "module_c_csi_hh_review.json": "a4e46b4e8e1733d2feadfa65c00db013280d3f0bedaaeb8256a145c1d54132d7",
+    "module_c_csi_hh_review.md": "26b6f6411acbd1e30ae1bb5da2671fb4dd3aafeb5ac8ddda50d086805c8f9e49",
+    "module_c_csi_hh_panels.csv": "bcb3a7a24f7e7789595a3b779ef1574485af007ea2e86382a0d1c9be373562b0"
+  }
+}

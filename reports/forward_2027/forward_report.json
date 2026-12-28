@@ -1,0 +1,1034 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T13:27:42",
+    "spec": "SPEC-v1.4.md",
+    "code_version": "aql.forward_2027.v1.0.0",
+    "config_path": "reports\\module_a_frozen_config.json",
+    "params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+    "panel_path": "data\\stocks\\panel.parquet",
+    "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "start": "2027-01-01",
+    "asof": "2026-12-27",
+    "data_max": "2026-12-25",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.forward_2027 --panel data\\stocks\\panel.parquet --config reports\\module_a_frozen_config.json --out-dir reports/forward_2027 --start 2027-01-01",
+    "runtime_seconds": null
+  },
+  "status": {
+    "implementation_status": "PENDING_DATA",
+    "statistical_status": "NOT_STARTED",
+    "overall": "NOT_STARTED",
+    "elapsed_months": 0.0,
+    "independent_trigger_weeks": 0,
+    "n_closed_events_primary": 0
+  },
+  "frozen_config": {
+    "spec": "SPEC-v1.4.md",
+    "code_version": "aql.module_a_eval.v1.4.0",
+    "params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+    "recorded_params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+    "recomputed_params_hash": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+    "params_hash_verified": true,
+    "params": {
+      "rsi_w": 14,
+      "rsi_w_threshold": 30.0,
+      "rsi_d": 6,
+      "cap_threshold": 3000000000.0,
+      "min_listed_days": 365,
+      "min_weekly_bars": 20,
+      "min_daily_bars": 7,
+      "h_main": 60,
+      "h_confirm": 45,
+      "h_parallel": 20,
+      "h_diag": [
+        90,
+        120
+      ],
+      "h3_count": 20,
+      "h3_ratio": 0.0075,
+      "h3_oversold_ratio": 0.1,
+      "h3_reversal_ratio": 0.4,
+      "top_n": 3,
+      "adv20_drop": 0.2,
+      "n_random": 1000,
+      "seed": 42,
+      "budget": 10000.0,
+      "initial_cash": 200000.0,
+      "max_positions": 20,
+      "n_boot": 10000,
+      "adv_min_periods": 15
+    },
+    "fee_assumptions": {
+      "commission_rate": 0.00025,
+      "min_commission": 5.0,
+      "stamp_before_2023_08_28": 0.001,
+      "stamp_after_2023_08_28": 0.0005,
+      "transfer_before_2022_04_29": 2e-05,
+      "transfer_after_2022_04_29": 1e-05,
+      "slippage_stock_per_side": 0.0005,
+      "dividend_tax": "not applied in NAV_adj; NAV_account not published (CA coverage 0%)"
+    },
+    "ca_coverage": 0.0
+  },
+  "forward_window": {
+    "start": "2027-01-01",
+    "asof": "2026-12-27",
+    "panel_rows": 10556018,
+    "panel_date_start": "2010-01-04",
+    "panel_date_end": "2026-12-25",
+    "forward_rows": 0,
+    "forward_codes": 0,
+    "flags_ok_ratio_forward": null,
+    "n_forward_cal_days": 0,
+    "n_evaluated_weeks": 0,
+    "evaluated_week_first": null,
+    "evaluated_week_last": null,
+    "n_pending_incomplete_weeks": 0,
+    "pending_incomplete_weeks": []
+  },
+  "cash_rate": {
+    "source": "Shibor 1W (EM) as 7-day MMF proxy (O-9 pending)",
+    "last_rate_date": "2026-12-25",
+    "ffill_days_in_window": 0,
+    "ffill_days_on_full_calendar": 0,
+    "n_missing_before_first": 0
+  },
+  "regime": {
+    "note": "000300 total-return close vs MA200; 'NA' when index cache is >7 days stale at week date",
+    "index_rows": 4126,
+    "index_last": "2026-12-25",
+    "coverage_in_window": null
+  },
+  "implementation_validation": {
+    "status": "PENDING_DATA",
+    "checks": [
+      {
+        "check": "frozen_config_hash",
+        "status": "PASS",
+        "detail": {
+          "recorded": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+          "recomputed": "b0a29c68e0a580eb7d1d7f5ecfc43b29988e3cecc9d437043f5656c2cfe0d5b1",
+          "spec": "SPEC-v1.4.md",
+          "rule_code_version": "aql.module_a_eval.v1.4.0"
+        }
+      },
+      {
+        "check": "panel_columns_complete",
+        "status": "PASS",
+        "detail": {
+          "missing_columns": [],
+          "required": [
+            "code",
+            "date",
+            "open",
+            "high",
+            "low",
+            "close",
+            "adj_open",
+            "adj_high",
+            "adj_low",
+            "adj_close",
+            "volume",
+            "amount",
+            "float_shares",
+            "float_mcap",
+            "ipo_date",
+            "is_st",
+            "flags_ok",
+            "tradestatus",
+            "limit_up_open",
+            "one_word_board",
+            "limit_down_close"
+          ]
+        }
+      },
+      {
+        "check": "no_duplicate_code_date",
+        "status": "PASS",
+        "detail": {
+          "duplicate_code_date": 0
+        }
+      },
+      {
+        "check": "data_freshness",
+        "status": "PASS",
+        "detail": {
+          "asof": "2026-12-27",
+          "data_max": "2026-12-25",
+          "staleness_days": 2,
+          "max_allowed_days": 12
+        }
+      },
+      {
+        "check": "flags_ok_coverage_forward",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward rows (data_max < start)"
+        }
+      },
+      {
+        "check": "breadth_and_trigger_consistency",
+        "status": "NA",
+        "detail": {
+          "reason": "no completed forward weeks"
+        }
+      },
+      {
+        "check": "signal_log_status_complete",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward signals"
+        }
+      },
+      {
+        "check": "executed_signals_match_event_log",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward signals"
+        }
+      },
+      {
+        "check": "trade_arithmetic_identities",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward signals"
+        }
+      },
+      {
+        "check": "timeliness_no_lookahead",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward signals"
+        }
+      },
+      {
+        "check": "nav_ledger_reconciliation",
+        "status": "NA",
+        "detail": {
+          "reason": "no forward nav rows"
+        }
+      },
+      {
+        "check": "cash_rate_pit",
+        "status": "PASS",
+        "detail": {
+          "source": "Shibor 1W (EM) as 7-day MMF proxy (O-9 pending)",
+          "last_rate_date_in_cache": "2026-12-25",
+          "ffill_days_on_full_calendar": 0,
+          "note": "backward merge_asof only; ffill after cache end is disclosed and O-9 pending"
+        }
+      }
+    ]
+  },
+  "statistical_validation": {
+    "status": "NOT_STARTED",
+    "elapsed_months": 0.0,
+    "primary_baseline": "H3-A|H60",
+    "independent_trigger_weeks": 0,
+    "n_closed_events_primary": 0,
+    "thresholds": {
+      "min_months": 24,
+      "min_independent_trigger_weeks_or_trades": ">=5 independent trigger weeks or >=15 trades"
+    },
+    "threshold_met": false,
+    "evaluable_summaries": {},
+    "note": "Forward record only; rules frozen 2027-01-01, no tuning. Implementation Validation and Statistical Validation are separate tracks. Descriptive forward evidence does not change the historical conclusion and may end as Implementation Validated / Statistical Evidence Insufficient."
+  },
+  "signal_summary": {
+    "H1|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H1|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2-R1|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2-R1|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2-R2|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H2-R2|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-A|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-A|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-L|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-L|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-R|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-R|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-M|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-M|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-MR|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-MR|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-M-L|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-M-L|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-MR-L|H60": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    },
+    "H3-MR-L|H45": {
+      "n_trigger_weeks": 0,
+      "n_rows": 0,
+      "status_counts": {},
+      "selection_skip": {}
+    }
+  },
+  "event_summary": {
+    "H1|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H1|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2-R1|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2-R1|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2-R2|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H2-R2|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-A|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-A|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-L|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-L|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-R|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-R|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-M|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-M|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-MR|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-MR|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-M-L|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-M-L|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-MR-L|H60": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    },
+    "H3-MR-L|H45": {
+      "n_events": 0,
+      "n_clusters": 0,
+      "mean_return_net": null,
+      "mean_E_main": null,
+      "E_main_ci95": [
+        null,
+        null
+      ],
+      "win_H": null,
+      "win_excess": null,
+      "profit_factor": null,
+      "payoff": null,
+      "cvar5": null,
+      "max_loss": null,
+      "mde": null,
+      "tier": "Tier C"
+    }
+  },
+  "portfolio_summary": {
+    "H3-A|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-A|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-L|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-L|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-R|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-R|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-M|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-M|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-MR|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-MR|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-M-L|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-M-L|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-MR-L|H60": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    },
+    "H3-MR-L|H45": {
+      "n_days": 0,
+      "nav_start": null,
+      "final_nav": null,
+      "total_return": null,
+      "cagr_nav": null,
+      "cagr_reference_only": true,
+      "mdd_nav": null,
+      "calmar": null,
+      "u": null,
+      "max_concurrent": 0,
+      "n_closed_trades": 0,
+      "n_open_positions": 0,
+      "realized_pnl": 0.0,
+      "skip_reasons": {}
+    }
+  },
+  "outputs": [
+    {
+      "file": "signal_log.parquet",
+      "rows": 0,
+      "sha256": "137cc45b6040e0c879c8793ac2c2b3ff17d9751d3a990001a7c8609aff963913"
+    },
+    {
+      "file": "event_log.parquet",
+      "rows": 0,
+      "sha256": "8f779a3facd7581200946b99fd633d5a9bbba477c59b6bce74bc4ecb23a3bd28"
+    },
+    {
+      "file": "trade_ledger.parquet",
+      "rows": 0,
+      "sha256": "c55511fc545f2105991a0696bb2641988b54402c91eeacc5e7c9cadb3c222e34"
+    },
+    {
+      "file": "nav_daily.parquet",
+      "rows": 0,
+      "sha256": "a796b5942f48fa5ceef066df65dd85030746ab69d2497433429b99729de48b6d"
+    },
+    {
+      "file": "breadth_log.parquet",
+      "rows": 0,
+      "sha256": "2e3fad47b10940ff4743708ac511d60e03f75399004d09464c49b8489d6aab08"
+    }
+  ],
+  "limitations": [
+    "Corporate-action cash ledger not built (CA_coverage=0%): only NAV_adj (price-continuous qfq) is published; nav_account is intentionally null (SPEC v1.2 §2.2).",
+    "Cash rate uses Shibor 1W as 7-day MMF proxy (O-9 pending); if the cache ends before a forward date the last rate is carried forward (no lookahead) and disclosed above.",
+    "amount is proxied by volume*typical price; used only for ADV20 ranking (H3-L variants).",
+    "Historical isST from baostock only; delisting-period stocks whose name dropped ST are not flagged and can pass eligibility (known G7 caveat, no post-hoc rule change).",
+    "regime uses 000300 total return vs MA200; 'NA' when the index cache is stale at the week date; regime is a stratification variable, not a filter.",
+    "The forward record starts flat at the forward start date: no positions or per-stock dedup state are carried over from before 2027-01-01.",
+    "Completed-week rule is conservative: a holiday-shortened week whose last trading day equals data_max is evaluated only after next week's bars arrive.",
+    "Delisting exit is recognised only once out_date <= data_max (same condition as frozen simulate_trade); until then the stock is carried at its last known close as OPEN_POSITION. A later run with more data may revise it to DELISTED_EXIT at the last bar; runs are deterministic given the data snapshot and the snapshot SHA-256 is recorded.",
+    "Data refresh is a prerequisite for 2027 runs: the panel, isST flags, index cache and cash-rate cache must be extended past 2026-12-25; missing flags fail-closed (excluded from eligibility and reported by flags_ok_coverage_forward).",
+    "No tuning: any parameter/rule change is a new strategy and restarts validation; all baseline variants (not only the best) are recorded.",
+    "2021-2026 remains a development sample; forward records from 2027-01-01 are a separate record track, not a historical confirmation."
+  ]
+}

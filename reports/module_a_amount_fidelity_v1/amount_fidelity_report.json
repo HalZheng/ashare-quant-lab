@@ -1,0 +1,540 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T00:07:14",
+    "spec": "SPEC-v1.4.md",
+    "question": "Is H3-L's frozen conclusion sensitive to proxy ADV20 (volume*typical price) vs exact baostock amount?",
+    "frozen_report": "reports/module_a_full_datacare_v1.json",
+    "frozen_report_sha256": "53e09984b13622ceca777407aafa7b9b71ec25b171c2c2ad7c1d0ebff37c360d",
+    "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "exact_amount_manifest": {
+      "source": "baostock.query_history_k_data_plus (date,code,amount; adjustflag=3)",
+      "code_scope": "data/stocks_baostock_amount/candidates_pruned.json",
+      "codes_total": 250,
+      "codes_combined": 250,
+      "codes_missing": [],
+      "rows": 870095,
+      "start": "2010-01-04",
+      "end": "2026-12-25",
+      "zero_amount_rows": 31485,
+      "sha256": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1"
+    },
+    "patch_manifest": {
+      "panel_sha256_before": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "panel_sha256_after": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "patched_panel_path": "data\\stocks_baostock_amount\\panel_exact_amount.parquet",
+      "patched_panel_sha256": "a5133a4c75ebdadddd38c2b3056d31fa1b6575e965001cb92873f588a942eab1",
+      "candidate_rows": 837323,
+      "exact_amount_covered_rows": 837318,
+      "exact_amount_missing_rows": 5,
+      "exact_manifest": {
+        "source": "baostock.query_history_k_data_plus (date,code,amount; adjustflag=3)",
+        "code_scope": "data/stocks_baostock_amount/candidates_pruned.json",
+        "codes_total": 250,
+        "codes_combined": 250,
+        "codes_missing": [],
+        "rows": 870095,
+        "start": "2010-01-04",
+        "end": "2026-12-25",
+        "zero_amount_rows": 31485,
+        "sha256": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1"
+      }
+    },
+    "reproduce": {
+      "extract": ".venv/Scripts/python.exe -m aql.analysis.module_a_amount_fidelity extract",
+      "prune": ".venv/Scripts/python.exe -m aql.analysis.module_a_amount_fidelity prune",
+      "fetch": ".venv/Scripts/python.exe -m aql.analysis.module_a_amount_fidelity fetch",
+      "patch": ".venv/Scripts/python.exe -m aql.analysis.module_a_amount_fidelity patch",
+      "compare": ".venv/Scripts/python.exe -m aql.analysis.module_a_amount_fidelity compare",
+      "eval": ".venv/Scripts/python.exe -m aql.analysis.module_a_eval --panel data/stocks_baostock_amount/panel_exact_amount.parquet --out D:/Code/WorkSpace/ashare-quant-lab/reports/module_a_amount_fidelity_v1/exact_amount_full.json --out-dir D:/Code/WorkSpace/ashare-quant-lab/reports/module_a_amount_fidelity_v1/exact_amount --delist-period data/stocks/special_treatment/special_treatment_intervals.parquet"
+    }
+  },
+  "candidate_level_diff": {
+    "n_trigger_weeks": 85,
+    "dropped_set_agreement": 0.999324,
+    "dropped_changed_weeks": 1,
+    "topN_agreement": 1.0,
+    "exact_over_proxy_ratio": {
+      "n": 7550,
+      "median": 1.0,
+      "p05": 0.9988102886847976,
+      "p95": 1.0009063044115412,
+      "min": 0.9695998368387734,
+      "max": 1.0130445431159587
+    }
+  },
+  "variant_comparison": {
+    "H3-A_H60": {
+      "frozen_proxy": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 171,
+          "n_events": 167,
+          "n_clusters": 79,
+          "mean_net": 0.10009250063393813,
+          "mean_E_main": 0.0597181633297719,
+          "mean_E_main_ci": [
+            0.028673618521855182,
+            0.09433157872710399
+          ],
+          "mean_E_size": 0.036559489176821384,
+          "win_H": 0.6287425149700598,
+          "win_excess": 0.5688622754491018,
+          "profit_factor": 3.5079643548470596,
+          "payoff_ratio": 2.0713694285763586,
+          "tier": "Tier A",
+          "mde": 0.06146668240536288
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 84,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 166,
+          "cagr_nav": 0.05368723866860847,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.0277832966824183,
+          "u": 0.11822393925055472,
+          "roic_ann": 0.41371764485642043,
+          "mdd_nav": -0.11946458730968734,
+          "calmar": 0.4493987706117074
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 84,
+          "LIMIT_UP_OPEN": 1,
+          "MAX_POSITIONS": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      },
+      "exact_amount": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 171,
+          "n_events": 167,
+          "n_clusters": 79,
+          "mean_net": 0.10009250063393813,
+          "mean_E_main": 0.0597181633297719,
+          "mean_E_main_ci": [
+            0.028673618521855182,
+            0.09433157872710399
+          ],
+          "mean_E_size": 0.036559489176821384,
+          "win_H": 0.6287425149700598,
+          "win_excess": 0.5688622754491018,
+          "profit_factor": 3.5079643548470596,
+          "payoff_ratio": 2.0713694285763586,
+          "tier": "Tier A",
+          "mde": 0.06146668240536288
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 84,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 166,
+          "cagr_nav": 0.05368723866860847,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.0277832966824183,
+          "u": 0.11822393925055472,
+          "roic_ann": 0.41371764485642043,
+          "mdd_nav": -0.11946458730968734,
+          "calmar": 0.4493987706117074
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 84,
+          "LIMIT_UP_OPEN": 1,
+          "MAX_POSITIONS": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      }
+    },
+    "H3-A_H45": {
+      "frozen_proxy": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 174,
+          "n_events": 170,
+          "n_clusters": 79,
+          "mean_net": 0.06913159718285396,
+          "mean_E_main": 0.038992843541402304,
+          "mean_E_main_ci": [
+            0.017594189780804077,
+            0.06186516117165536
+          ],
+          "mean_E_size": 0.021949255912373785,
+          "win_H": 0.6529411764705882,
+          "win_excess": 0.5352941176470588,
+          "profit_factor": 2.9908685918500506,
+          "payoff_ratio": 1.5897409632356128,
+          "tier": "Tier A",
+          "mde": 0.04090605195949387
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 81,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 170,
+          "cagr_nav": 0.047553894379276374,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.021649952393086203,
+          "u": 0.09050371939913984,
+          "roic_ann": 0.37987173468211555,
+          "mdd_nav": -0.1005715573620275,
+          "calmar": 0.4728364124669621
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 81,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      },
+      "exact_amount": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 174,
+          "n_events": 170,
+          "n_clusters": 79,
+          "mean_net": 0.06913159718285396,
+          "mean_E_main": 0.038992843541402304,
+          "mean_E_main_ci": [
+            0.017594189780804077,
+            0.06186516117165536
+          ],
+          "mean_E_size": 0.021949255912373785,
+          "win_H": 0.6529411764705882,
+          "win_excess": 0.5352941176470588,
+          "profit_factor": 2.9908685918500506,
+          "payoff_ratio": 1.5897409632356128,
+          "tier": "Tier A",
+          "mde": 0.04090605195949387
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 81,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 170,
+          "cagr_nav": 0.047553894379276374,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.021649952393086203,
+          "u": 0.09050371939913984,
+          "roic_ann": 0.37987173468211555,
+          "mdd_nav": -0.1005715573620275,
+          "calmar": 0.4728364124669621
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 81,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      }
+    },
+    "H3-L_H60": {
+      "frozen_proxy": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 193,
+          "n_events": 189,
+          "n_clusters": 81,
+          "mean_net": 0.09952295665071217,
+          "mean_E_main": 0.0566559885281508,
+          "mean_E_main_ci": [
+            0.025534087045378146,
+            0.09074665312820437
+          ],
+          "mean_E_size": 0.032300529567265895,
+          "win_H": 0.6243386243386243,
+          "win_excess": 0.5608465608465608,
+          "profit_factor": 3.336704439716462,
+          "payoff_ratio": 2.0076780950836337,
+          "tier": "Tier A",
+          "mde": 0.06440447817282313
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 62,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 187,
+          "cagr_nav": 0.054871235628804804,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.028967293642614633,
+          "u": 0.13482886654002232,
+          "roic_ann": 0.3866773732160755,
+          "mdd_nav": -0.14998732399665815,
+          "calmar": 0.3658391533809043
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 62,
+          "LIMIT_UP_OPEN": 1,
+          "MAX_POSITIONS": 2,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      },
+      "exact_amount": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 193,
+          "n_events": 189,
+          "n_clusters": 81,
+          "mean_net": 0.09952295665071217,
+          "mean_E_main": 0.0566559885281508,
+          "mean_E_main_ci": [
+            0.025534087045378146,
+            0.09074665312820437
+          ],
+          "mean_E_size": 0.032300529567265895,
+          "win_H": 0.6243386243386243,
+          "win_excess": 0.5608465608465608,
+          "profit_factor": 3.336704439716462,
+          "payoff_ratio": 2.0076780950836337,
+          "tier": "Tier A",
+          "mde": 0.06440447817282313
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 62,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 187,
+          "cagr_nav": 0.054871235628804804,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.028967293642614633,
+          "u": 0.13482886654002232,
+          "roic_ann": 0.3866773732160755,
+          "mdd_nav": -0.14998732399665815,
+          "calmar": 0.3658391533809043
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 62,
+          "LIMIT_UP_OPEN": 1,
+          "MAX_POSITIONS": 2,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      }
+    },
+    "H3-L_H45": {
+      "frozen_proxy": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 195,
+          "n_events": 191,
+          "n_clusters": 81,
+          "mean_net": 0.06434977886591306,
+          "mean_E_main": 0.032421885252690054,
+          "mean_E_main_ci": [
+            0.011813270563388757,
+            0.053725804550762445
+          ],
+          "mean_E_size": 0.015011872434368903,
+          "win_H": 0.6282722513089005,
+          "win_excess": 0.518324607329843,
+          "profit_factor": 2.684121159946634,
+          "payoff_ratio": 1.5881050196350917,
+          "tier": "Tier A",
+          "mde": 0.043359708568325044
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 60,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 191,
+          "cagr_nav": 0.04832805383591765,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.02242411184972748,
+          "u": 0.1018100581401855,
+          "roic_ann": 0.3528678604254403,
+          "mdd_nav": -0.11855109161004851,
+          "calmar": 0.40765591593946415
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 60,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      },
+      "exact_amount": {
+        "summary": {
+          "n_trigger_weeks": 85,
+          "n_signals": 195,
+          "n_events": 191,
+          "n_clusters": 81,
+          "mean_net": 0.06434977886591306,
+          "mean_E_main": 0.032421885252690054,
+          "mean_E_main_ci": [
+            0.011813270563388757,
+            0.053725804550762445
+          ],
+          "mean_E_size": 0.015011872434368903,
+          "win_H": 0.6282722513089005,
+          "win_excess": 0.518324607329843,
+          "profit_factor": 2.684121159946634,
+          "payoff_ratio": 1.5881050196350917,
+          "tier": "Tier A",
+          "mde": 0.043359708568325044
+        },
+        "skip_reasons": {
+          "HOLDING_WINDOW": 60,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "portfolio": {
+          "n_trades": 191,
+          "cagr_nav": 0.04832805383591765,
+          "cagr_cash": 0.02590394198619017,
+          "cagr_excess": 0.02242411184972748,
+          "u": 0.1018100581401855,
+          "roic_ann": 0.3528678604254403,
+          "mdd_nav": -0.11855109161004851,
+          "calmar": 0.40765591593946415
+        },
+        "portfolio_skip_reasons": {
+          "HOLDING_WINDOW": 60,
+          "LIMIT_UP_OPEN": 1,
+          "OPEN_POSITION": 3
+        },
+        "gates": {
+          "G0": "PASS",
+          "G-P": "PASS",
+          "G1": "PASS",
+          "G2": "FAIL",
+          "G3": "PASS",
+          "G4": "PASS",
+          "G5": "PASS",
+          "G6": "MERGED",
+          "G7": "FAIL",
+          "G8": "FAIL",
+          "G9": "FAIL",
+          "G10": "FAIL"
+        },
+        "conclusion": "Inconclusive"
+      }
+    }
+  },
+  "conclusions": {
+    "H1": "Inconclusive",
+    "H2": "Inconclusive",
+    "H2-R1": "Inconclusive",
+    "H2-R2": "Inconclusive",
+    "H3-A": "Inconclusive",
+    "H3-L": "Inconclusive",
+    "H3-R": "Inconclusive",
+    "H3-M": "Inconclusive",
+    "H3-MR": "Inconclusive",
+    "H3-M-L": "Inconclusive",
+    "H3-MR-L": "Inconclusive"
+  }
+}

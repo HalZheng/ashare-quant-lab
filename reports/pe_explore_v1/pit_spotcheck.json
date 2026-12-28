@@ -1,0 +1,2543 @@
+{
+  "code_version": "aql.pe_pit_spotcheck.v2.0.0",
+  "generated_at": "2026-12-28T16:17:20",
+  "scope_note": "抽检 5 只非 000001（600519/601899/002594/600036/000860）+ 000001 作前期结论连续对照。非全市场逐日审计。",
+  "timing_rule_finding": {
+    "rule_for_our_strategy": "本项目信号在 signal_date 收盘后评估、次一交易日（T+1）开盘买入。东财 d 日 PE(TTM) 分母只跟随已公开披露（定期报告 pubDate 或业绩快报 performanceExpPubDate），不引用晚于 d 的未公告财报；公告落款日常为实际挂网次日（前一日晚间已公开），故落款日 d 当天收盘的 PE 已反映该公告，到 T+1 开盘更 100% 已知。",
+    "why_not_simple_strict_next_day_epsTTM_for_all_days": "1) A股公告落款日常为挂网次日，pubDate==d 当天收盘价对应 PE 多数已用新季报（pubDate<=d 吻合率高于 pubDate<d）；2) 银行/部分公司提前发布业绩快报（如平安银行 2019-01-04 快报、2023-01-17 快报），东财 PE 在快报公告后即切到全年利润，比正式年报 pubDate 早 1–2 个月；拿只含正式季报的 epsTTM 去逐日比，会在快报窗口看到合理差异。3) 送转/股本错记窗口，东财按当日总股本摊薄隐含 EPS，与按旧股本计的 epsTTM 不同，且东财总股本字段本身存在错记段（见比亚迪案例）。"
+  },
+  "per_stock": [
+    {
+      "code": "600519",
+      "is_reference_000001": false,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.9876203576341128,
+      "match_rate_within_1pct_pubDate_le": 0.9986244841815681,
+      "match_rate_within_5pct_pubDate_le": 1.0,
+      "median_rel_err_pubDate_le": 6.216570385991708e-09,
+      "n_trading_days_with_regular_pubDate_equal_today": 27,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.1111111111111111,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 1.0,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 2022,
+        "eps_implied_unchanged_within_0.01pct_share": 0.9990108803165183,
+        "eps_implied_unchanged_within_0.1pct_share": 0.9990108803165183,
+        "max_abs_daily_eps_change_on_calm_days": 0.0031363714530410203,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 1.0
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 31,
+        "n_with_disclosure_in_prior_7_calendar_days": 31,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 0,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2180,
+        "diff_gt_0.001": 0,
+        "max_abs_diff": 0.0,
+        "mismatch_examples": []
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2017-10-26",
+          "statDate": "2017-09-30",
+          "prev_epsTTM": 15.257618,
+          "new_epsTTM": 19.293643,
+          "rows": [
+            {
+              "date": "2018-01-02",
+              "close_em": 703.85,
+              "pe_ttm": 36.48092785,
+              "eps_implied": 19.29364304806189,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.491073989698188e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.491073989698188e-09
+            },
+            {
+              "date": "2018-01-03",
+              "close_em": 715.86,
+              "pe_ttm": 37.10341267,
+              "eps_implied": 19.293643050220265,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.602943636910708e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.602943636910708e-09
+            },
+            {
+              "date": "2018-01-04",
+              "close_em": 737.07,
+              "pe_ttm": 38.20273849,
+              "eps_implied": 19.293643051084846,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.647755355228785e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.647755355228785e-09
+            },
+            {
+              "date": "2018-01-05",
+              "close_em": 738.36,
+              "pe_ttm": 38.26959989,
+              "eps_implied": 19.293643051463842,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.6673989440433535e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.6673989440433535e-09
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2018-03-28",
+          "statDate": "2017-12-31",
+          "prev_epsTTM": 19.293643,
+          "new_epsTTM": 21.556605,
+          "rows": [
+            {
+              "date": "2018-03-23",
+              "close_em": 711.06,
+              "pe_ttm": 36.85462606,
+              "eps_implied": 19.2936430515502,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.671874996808727e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.671874996808727e-09
+            },
+            {
+              "date": "2018-03-26",
+              "close_em": 713.49,
+              "pe_ttm": 36.98057428,
+              "eps_implied": 19.29364305155945,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.6723543108349025e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.6723543108349025e-09
+            },
+            {
+              "date": "2018-03-27",
+              "close_em": 714.74,
+              "pe_ttm": 37.04536246,
+              "eps_implied": 19.2936430510498,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 2.6459388232010403e-09,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 19.293643,
+              "rel_err_pubDate_le": 2.6459388232010403e-09
+            },
+            {
+              "date": "2018-03-28",
+              "close_em": 682.05,
+              "pe_ttm": 31.63995388,
+              "eps_implied": 21.556605378970925,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 19.293643,
+              "rel_err_strict": 0.11729056969546528,
+              "pubDate_le_used": "2018-03-28",
+              "epsTTM_if_pubDate_le": 21.556605,
+              "rel_err_pubDate_le": 1.7580269433680775e-08
+            },
+            {
+              "date": "2018-03-29",
+              "close_em": 689.1,
+              "pe_ttm": 31.9669998,
+              "eps_implied": 21.556605384031066,
+              "strict_lt_pubDate": "2018-03-28",
+              "epsTTM_if_strict_next_day": 21.556605,
+              "rel_err_strict": 1.7815006803078998e-08,
+              "pubDate_le_used": "2018-03-28",
+              "epsTTM_if_pubDate_le": 21.556605,
+              "rel_err_pubDate_le": 1.7815006803078998e-08
+            },
+            {
+              "date": "2018-03-30",
+              "close_em": 683.62,
+              "pe_ttm": 31.71278538,
+              "eps_implied": 21.55660538197733,
+              "strict_lt_pubDate": "2018-03-28",
+              "epsTTM_if_strict_next_day": 21.556605,
+              "rel_err_strict": 1.7719735077319186e-08,
+              "pubDate_le_used": "2018-03-28",
+              "epsTTM_if_pubDate_le": 21.556605,
+              "rel_err_pubDate_le": 1.7719735077319186e-08
+            },
+            {
+              "date": "2018-04-02",
+              "close_em": 680.06,
+              "pe_ttm": 31.54763878,
+              "eps_implied": 21.556605384715258,
+              "strict_lt_pubDate": "2018-03-28",
+              "epsTTM_if_strict_next_day": 21.556605,
+              "rel_err_strict": 1.7846746135798806e-08,
+              "pubDate_le_used": "2018-03-28",
+              "epsTTM_if_pubDate_le": 21.556605,
+              "rel_err_pubDate_le": 1.7846746135798806e-08
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2019-03-29",
+          "statDate": "2018-12-31",
+          "prev_epsTTM": 25.337623,
+          "new_epsTTM": 28.023951,
+          "rows": [
+            {
+              "date": "2019-03-26",
+              "close_em": 773.0,
+              "pe_ttm": 30.50799227,
+              "eps_implied": 25.33762278287086,
+              "strict_lt_pubDate": "2018-10-29",
+              "epsTTM_if_strict_next_day": 25.337623,
+              "rel_err_strict": 8.56943610429899e-09,
+              "pubDate_le_used": "2018-10-29",
+              "epsTTM_if_pubDate_le": 25.337623,
+              "rel_err_pubDate_le": 8.56943610429899e-09
+            },
+            {
+              "date": "2019-03-27",
+              "close_em": 788.5,
+              "pe_ttm": 31.1197308,
+              "eps_implied": 25.337622779179053,
+              "strict_lt_pubDate": "2018-10-29",
+              "epsTTM_if_strict_next_day": 25.337623,
+              "rel_err_strict": 8.715140615414308e-09,
+              "pubDate_le_used": "2018-10-29",
+              "epsTTM_if_pubDate_le": 25.337623,
+              "rel_err_pubDate_le": 8.715140615414308e-09
+            },
+            {
+              "date": "2019-03-28",
+              "close_em": 806.8,
+              "pe_ttm": 31.84197693,
+              "eps_implied": 25.33762277931529,
+              "strict_lt_pubDate": "2018-10-29",
+              "epsTTM_if_strict_next_day": 25.337623,
+              "rel_err_strict": 8.709763792519715e-09,
+              "pubDate_le_used": "2018-10-29",
+              "epsTTM_if_pubDate_le": 25.337623,
+              "rel_err_pubDate_le": 8.709763792519715e-09
+            },
+            {
+              "date": "2019-03-29",
+              "close_em": 853.99,
+              "pe_ttm": 30.47357626,
+              "eps_implied": 28.023950740594827,
+              "strict_lt_pubDate": "2018-10-29",
+              "epsTTM_if_strict_next_day": 25.337623,
+              "rel_err_strict": 0.1060213004430142,
+              "pubDate_le_used": "2019-03-29",
+              "epsTTM_if_pubDate_le": 28.023951,
+              "rel_err_pubDate_le": 9.256552471765544e-09
+            },
+            {
+              "date": "2019-04-01",
+              "close_em": 859.0,
+              "pe_ttm": 30.65235191,
+              "eps_implied": 28.023950740294108,
+              "strict_lt_pubDate": "2019-03-29",
+              "epsTTM_if_strict_next_day": 28.023951,
+              "rel_err_strict": 9.267283273048421e-09,
+              "pubDate_le_used": "2019-03-29",
+              "epsTTM_if_pubDate_le": 28.023951,
+              "rel_err_pubDate_le": 9.267283273048421e-09
+            },
+            {
+              "date": "2019-04-02",
+              "close_em": 850.0,
+              "pe_ttm": 30.33119805,
+              "eps_implied": 28.023950738734502,
+              "strict_lt_pubDate": "2019-03-29",
+              "epsTTM_if_strict_next_day": 28.023951,
+              "rel_err_strict": 9.322935874562627e-09,
+              "pubDate_le_used": "2019-03-29",
+              "epsTTM_if_pubDate_le": 28.023951,
+              "rel_err_pubDate_le": 9.322935874562627e-09
+            },
+            {
+              "date": "2019-04-03",
+              "close_em": 844.5,
+              "pe_ttm": 30.13493736,
+              "eps_implied": 28.023950735698495,
+              "strict_lt_pubDate": "2019-03-29",
+              "epsTTM_if_strict_next_day": 28.023951,
+              "rel_err_strict": 9.431272026069448e-09,
+              "pubDate_le_used": "2019-03-29",
+              "epsTTM_if_pubDate_le": 28.023951,
+              "rel_err_pubDate_le": 9.431272026069448e-09
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2019-07-13",
+        "ex_stat": "2019-06-30",
+        "formal_pubDate_of_same_statDate": "2019-07-18",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2019-07-10",
+            "close_em": 982.52,
+            "pe_ttm": 32.55009711,
+            "eps_implied": 30.18485618275318,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 6.054465845406458e-09,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 6.054465845406458e-09
+          },
+          {
+            "date": "2019-07-11",
+            "close_em": 981.5,
+            "pe_ttm": 32.51630533,
+            "eps_implied": 30.184856183351627,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 6.0742919301744816e-09,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 6.0742919301744816e-09
+          },
+          {
+            "date": "2019-07-12",
+            "close_em": 986.09,
+            "pe_ttm": 32.66836834,
+            "eps_implied": 30.184856180668373,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 5.985397866625728e-09,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 5.985397866625728e-09
+          },
+          {
+            "date": "2019-07-15",
+            "close_em": 975.93,
+            "pe_ttm": 31.16366514,
+            "eps_implied": 31.31627796716853,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 0.037483099709620334,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 0.037483099709620334
+          },
+          {
+            "date": "2019-07-16",
+            "close_em": 968.0,
+            "pe_ttm": 30.9104422,
+            "eps_implied": 31.31627796641486,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 0.03748309968465176,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 0.03748309968465176
+          },
+          {
+            "date": "2019-07-17",
+            "close_em": 963.5,
+            "pe_ttm": 30.76674697,
+            "eps_implied": 31.316277958780898,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 0.03748309943174477,
+            "pubDate_le_used": "2019-04-25",
+            "epsTTM_if_pubDate_le": 30.184856,
+            "rel_err_pubDate_le": 0.03748309943174477
+          },
+          {
+            "date": "2019-07-18",
+            "close_em": 947.5,
+            "pe_ttm": 30.21663778,
+            "eps_implied": 31.356897047862088,
+            "strict_lt_pubDate": "2019-04-25",
+            "epsTTM_if_strict_next_day": 30.184856,
+            "rel_err_strict": 0.038828777180917734,
+            "pubDate_le_used": "2019-07-18",
+            "epsTTM_if_pubDate_le": 31.356897,
+            "rel_err_pubDate_le": 1.5263655592747833e-09
+          }
+        ]
+      }
+    },
+    {
+      "code": "601899",
+      "is_reference_000001": false,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.933058230169647,
+      "match_rate_within_1pct_pubDate_le": 0.938101788170564,
+      "match_rate_within_5pct_pubDate_le": 0.9500229252636405,
+      "median_rel_err_pubDate_le": 1.4170200839800652e-06,
+      "n_trading_days_with_regular_pubDate_equal_today": 11,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.0,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 1.0,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 2022,
+        "eps_implied_unchanged_within_0.01pct_share": 0.9960435212660732,
+        "eps_implied_unchanged_within_0.1pct_share": 0.9975272007912958,
+        "max_abs_daily_eps_change_on_calm_days": 0.09244658648137316,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 0.9362017804154302
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 36,
+        "n_with_disclosure_in_prior_7_calendar_days": 36,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 0,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2176,
+        "diff_gt_0.001": 1,
+        "max_abs_diff": 0.010000000000000231,
+        "mismatch_examples": [
+          {
+            "date": "2018-06-25",
+            "panel_close": 3.74,
+            "close_em": 3.73
+          }
+        ]
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2018-03-24",
+          "statDate": "2017-12-31",
+          "prev_epsTTM": 0.11417,
+          "new_epsTTM": 0.152303,
+          "rows": [
+            {
+              "date": "2018-03-21",
+              "close_em": 4.62,
+              "pe_ttm": 40.46584626,
+              "eps_implied": 0.11417035418747228,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 0.11417,
+              "rel_err_strict": 3.1022814424259883e-06,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 0.11417,
+              "rel_err_pubDate_le": 3.1022814424259883e-06
+            },
+            {
+              "date": "2018-03-22",
+              "close_em": 4.57,
+              "pe_ttm": 40.0279042,
+              "eps_implied": 0.11417035419006524,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 0.11417,
+              "rel_err_strict": 3.102304153887032e-06,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 0.11417,
+              "rel_err_pubDate_le": 3.102304153887032e-06
+            },
+            {
+              "date": "2018-03-23",
+              "close_em": 4.54,
+              "pe_ttm": 39.76513897,
+              "eps_implied": 0.11417035417442173,
+              "strict_lt_pubDate": "2017-10-26",
+              "epsTTM_if_strict_next_day": 0.11417,
+              "rel_err_strict": 3.102167134405016e-06,
+              "pubDate_le_used": "2017-10-26",
+              "epsTTM_if_pubDate_le": 0.11417,
+              "rel_err_pubDate_le": 3.102167134405016e-06
+            },
+            {
+              "date": "2018-03-26",
+              "close_em": 4.52,
+              "pe_ttm": 29.67773363,
+              "eps_implied": 0.152302734984821,
+              "strict_lt_pubDate": "2018-03-24",
+              "epsTTM_if_strict_next_day": 0.152303,
+              "rel_err_strict": 1.740052257645889e-06,
+              "pubDate_le_used": "2018-03-24",
+              "epsTTM_if_pubDate_le": 0.152303,
+              "rel_err_pubDate_le": 1.740052257645889e-06
+            },
+            {
+              "date": "2018-03-27",
+              "close_em": 4.61,
+              "pe_ttm": 30.26866196,
+              "eps_implied": 0.15230273495710217,
+              "strict_lt_pubDate": "2018-03-24",
+              "epsTTM_if_strict_next_day": 0.152303,
+              "rel_err_strict": 1.7402342555529134e-06,
+              "pubDate_le_used": "2018-03-24",
+              "epsTTM_if_pubDate_le": 0.152303,
+              "rel_err_pubDate_le": 1.7402342555529134e-06
+            },
+            {
+              "date": "2018-03-28",
+              "close_em": 4.49,
+              "pe_ttm": 29.48075752,
+              "eps_implied": 0.15230273499430758,
+              "strict_lt_pubDate": "2018-03-24",
+              "epsTTM_if_strict_next_day": 0.152303,
+              "rel_err_strict": 1.739989970112553e-06,
+              "pubDate_le_used": "2018-03-24",
+              "epsTTM_if_pubDate_le": 0.152303,
+              "rel_err_pubDate_le": 1.739989970112553e-06
+            },
+            {
+              "date": "2018-03-29",
+              "close_em": 4.4,
+              "pe_ttm": 28.8898292,
+              "eps_implied": 0.15230273497082497,
+              "strict_lt_pubDate": "2018-03-24",
+              "epsTTM_if_strict_next_day": 0.152303,
+              "rel_err_strict": 1.7401441535807028e-06,
+              "pubDate_le_used": "2018-03-24",
+              "epsTTM_if_pubDate_le": 0.152303,
+              "rel_err_pubDate_le": 1.7401441535807028e-06
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2021-07-31",
+          "statDate": "2021-06-30",
+          "prev_epsTTM": 0.313251,
+          "new_epsTTM": 0.407792,
+          "rows": [
+            {
+              "date": "2021-07-28",
+              "close_em": 10.02,
+              "pe_ttm": 33.05992337,
+              "eps_implied": 0.3030860019806513,
+              "strict_lt_pubDate": "2021-04-17",
+              "epsTTM_if_strict_next_day": 0.313251,
+              "rel_err_strict": 0.032450009798368484,
+              "pubDate_le_used": "2021-04-17",
+              "epsTTM_if_pubDate_le": 0.313251,
+              "rel_err_pubDate_le": 0.032450009798368484
+            },
+            {
+              "date": "2021-07-29",
+              "close_em": 10.24,
+              "pe_ttm": 33.78578995,
+              "eps_implied": 0.30308600198942515,
+              "strict_lt_pubDate": "2021-04-17",
+              "epsTTM_if_strict_next_day": 0.313251,
+              "rel_err_strict": 0.03245000977035941,
+              "pubDate_le_used": "2021-04-17",
+              "epsTTM_if_pubDate_le": 0.313251,
+              "rel_err_pubDate_le": 0.03245000977035941
+            },
+            {
+              "date": "2021-07-30",
+              "close_em": 10.25,
+              "pe_ttm": 33.81878389,
+              "eps_implied": 0.30308600194907837,
+              "strict_lt_pubDate": "2021-04-17",
+              "epsTTM_if_strict_next_day": 0.313251,
+              "rel_err_strict": 0.032450009899159575,
+              "pubDate_le_used": "2021-04-17",
+              "epsTTM_if_pubDate_le": 0.313251,
+              "rel_err_pubDate_le": 0.032450009899159575
+            },
+            {
+              "date": "2021-08-02",
+              "close_em": 10.81,
+              "pe_ttm": 26.50858689,
+              "eps_implied": 0.40779238987189936,
+              "strict_lt_pubDate": "2021-07-31",
+              "epsTTM_if_strict_next_day": 0.407792,
+              "rel_err_strict": 9.56055781809256e-07,
+              "pubDate_le_used": "2021-07-31",
+              "epsTTM_if_pubDate_le": 0.407792,
+              "rel_err_pubDate_le": 9.56055781809256e-07
+            },
+            {
+              "date": "2021-08-03",
+              "close_em": 10.41,
+              "pe_ttm": 25.52769561,
+              "eps_implied": 0.4077923898435265,
+              "strict_lt_pubDate": "2021-07-31",
+              "epsTTM_if_strict_next_day": 0.407792,
+              "rel_err_strict": 9.559862050161426e-07,
+              "pubDate_le_used": "2021-07-31",
+              "epsTTM_if_pubDate_le": 0.407792,
+              "rel_err_pubDate_le": 9.559862050161426e-07
+            },
+            {
+              "date": "2021-08-04",
+              "close_em": 10.53,
+              "pe_ttm": 25.821963,
+              "eps_implied": 0.40779238975750987,
+              "strict_lt_pubDate": "2021-07-31",
+              "epsTTM_if_strict_next_day": 0.407792,
+              "rel_err_strict": 9.557752723880954e-07,
+              "pubDate_le_used": "2021-07-31",
+              "epsTTM_if_pubDate_le": 0.407792,
+              "rel_err_pubDate_le": 9.557752723880954e-07
+            },
+            {
+              "date": "2021-08-05",
+              "close_em": 10.28,
+              "pe_ttm": 25.20890594,
+              "eps_implied": 0.40779238989853595,
+              "strict_lt_pubDate": "2021-07-31",
+              "epsTTM_if_strict_next_day": 0.407792,
+              "rel_err_strict": 9.561211008489357e-07,
+              "pubDate_le_used": "2021-07-31",
+              "epsTTM_if_pubDate_le": 0.407792,
+              "rel_err_pubDate_le": 9.561211008489357e-07
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2018-08-25",
+          "statDate": "2018-06-30",
+          "prev_epsTTM": 0.155765,
+          "new_epsTTM": 0.196635,
+          "rows": [
+            {
+              "date": "2018-08-22",
+              "close_em": 3.3,
+              "pe_ttm": 16.79491849,
+              "eps_implied": 0.19648800331867522,
+              "strict_lt_pubDate": "2018-04-25",
+              "epsTTM_if_strict_next_day": 0.155765,
+              "rel_err_strict": 0.26143872704827936,
+              "pubDate_le_used": "2018-04-25",
+              "epsTTM_if_pubDate_le": 0.155765,
+              "rel_err_pubDate_le": 0.26143872704827936
+            },
+            {
+              "date": "2018-08-23",
+              "close_em": 3.3,
+              "pe_ttm": 16.79491849,
+              "eps_implied": 0.19648800331867522,
+              "strict_lt_pubDate": "2018-04-25",
+              "epsTTM_if_strict_next_day": 0.155765,
+              "rel_err_strict": 0.26143872704827936,
+              "pubDate_le_used": "2018-04-25",
+              "epsTTM_if_pubDate_le": 0.155765,
+              "rel_err_pubDate_le": 0.26143872704827936
+            },
+            {
+              "date": "2018-08-24",
+              "close_em": 3.31,
+              "pe_ttm": 16.84581218,
+              "eps_implied": 0.19648800334659794,
+              "strict_lt_pubDate": "2018-04-25",
+              "epsTTM_if_strict_next_day": 0.155765,
+              "rel_err_strict": 0.2614387272275412,
+              "pubDate_le_used": "2018-04-25",
+              "epsTTM_if_pubDate_le": 0.155765,
+              "rel_err_pubDate_le": 0.2614387272275412
+            },
+            {
+              "date": "2018-08-27",
+              "close_em": 3.43,
+              "pe_ttm": 17.44349596,
+              "eps_implied": 0.19663489519906996,
+              "strict_lt_pubDate": "2018-08-25",
+              "epsTTM_if_strict_next_day": 0.196635,
+              "rel_err_strict": 5.329719024857172e-07,
+              "pubDate_le_used": "2018-08-25",
+              "epsTTM_if_pubDate_le": 0.196635,
+              "rel_err_pubDate_le": 5.329719024857172e-07
+            },
+            {
+              "date": "2018-08-28",
+              "close_em": 3.43,
+              "pe_ttm": 17.44349596,
+              "eps_implied": 0.19663489519906996,
+              "strict_lt_pubDate": "2018-08-25",
+              "epsTTM_if_strict_next_day": 0.196635,
+              "rel_err_strict": 5.329719024857172e-07,
+              "pubDate_le_used": "2018-08-25",
+              "epsTTM_if_pubDate_le": 0.196635,
+              "rel_err_pubDate_le": 5.329719024857172e-07
+            },
+            {
+              "date": "2018-08-29",
+              "close_em": 3.43,
+              "pe_ttm": 17.44349596,
+              "eps_implied": 0.19663489519906996,
+              "strict_lt_pubDate": "2018-08-25",
+              "epsTTM_if_strict_next_day": 0.196635,
+              "rel_err_strict": 5.329719024857172e-07,
+              "pubDate_le_used": "2018-08-25",
+              "epsTTM_if_pubDate_le": 0.196635,
+              "rel_err_pubDate_le": 5.329719024857172e-07
+            },
+            {
+              "date": "2018-08-30",
+              "close_em": 3.39,
+              "pe_ttm": 17.24007327,
+              "eps_implied": 0.19663489516016425,
+              "strict_lt_pubDate": "2018-08-25",
+              "epsTTM_if_strict_next_day": 0.196635,
+              "rel_err_strict": 5.331697599982934e-07,
+              "pubDate_le_used": "2018-08-25",
+              "epsTTM_if_pubDate_le": 0.196635,
+              "rel_err_pubDate_le": 5.331697599982934e-07
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2018-07-21",
+        "ex_stat": "2018-06-30",
+        "formal_pubDate_of_same_statDate": "2018-08-25",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2018-07-18",
+            "close_em": 3.31,
+            "pe_ttm": 21.25002571,
+            "eps_implied": 0.1557645174256121,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 3.0980925618364345e-06,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 3.0980925618364345e-06
+          },
+          {
+            "date": "2018-07-19",
+            "close_em": 3.27,
+            "pe_ttm": 20.99322782,
+            "eps_implied": 0.15576451739759187,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 3.0982724496483893e-06,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 3.0982724496483893e-06
+          },
+          {
+            "date": "2018-07-20",
+            "close_em": 3.28,
+            "pe_ttm": 21.05742729,
+            "eps_implied": 0.15576451742315384,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 3.0981083436604713e-06,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 3.0981083436604713e-06
+          },
+          {
+            "date": "2018-07-23",
+            "close_em": 3.41,
+            "pe_ttm": 17.35474911,
+            "eps_implied": 0.19648800327716176,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 0.261438726781766,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 0.261438726781766
+          },
+          {
+            "date": "2018-07-24",
+            "close_em": 3.57,
+            "pe_ttm": 18.16904818,
+            "eps_implied": 0.19648800336881486,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 0.26143872737017226,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 0.26143872737017226
+          },
+          {
+            "date": "2018-07-25",
+            "close_em": 3.59,
+            "pe_ttm": 18.27083557,
+            "eps_implied": 0.19648800331248342,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 0.2614387270085285,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 0.2614387270085285
+          },
+          {
+            "date": "2018-07-26",
+            "close_em": 3.56,
+            "pe_ttm": 18.11815449,
+            "eps_implied": 0.19648800334299393,
+            "strict_lt_pubDate": "2018-04-25",
+            "epsTTM_if_strict_next_day": 0.155765,
+            "rel_err_strict": 0.26143872720440375,
+            "pubDate_le_used": "2018-04-25",
+            "epsTTM_if_pubDate_le": 0.155765,
+            "rel_err_pubDate_le": 0.26143872720440375
+          }
+        ]
+      }
+    },
+    {
+      "code": "002594",
+      "is_reference_000001": false,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.8422741861531408,
+      "match_rate_within_1pct_pubDate_le": 0.8532783127005961,
+      "match_rate_within_5pct_pubDate_le": 0.9491059147180193,
+      "median_rel_err_pubDate_le": 2.3250772924261028e-07,
+      "n_trading_days_with_regular_pubDate_equal_today": 28,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.07142857142857142,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 0.9285714285714286,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 2041,
+        "eps_implied_unchanged_within_0.01pct_share": 0.9975502204801567,
+        "eps_implied_unchanged_within_0.1pct_share": 0.9980401763841255,
+        "max_abs_daily_eps_change_on_calm_days": 0.44690615662125766,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 0.8535031847133758
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 34,
+        "n_with_disclosure_in_prior_7_calendar_days": 34,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 0,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2180,
+        "diff_gt_0.001": 0,
+        "max_abs_diff": 0.0,
+        "mismatch_examples": []
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2020-10-30",
+          "statDate": "2020-09-30",
+          "prev_epsTTM": 0.667966,
+          "new_epsTTM": 1.265962,
+          "rows": [
+            {
+              "date": "2020-10-27",
+              "close_em": 140.28,
+              "pe_ttm": 210.01065117,
+              "eps_implied": 0.667966120853774,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.809280324138003e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.809280324138003e-07
+            },
+            {
+              "date": "2020-10-28",
+              "close_em": 151.6,
+              "pe_ttm": 226.95761846,
+              "eps_implied": 0.6679661208496451,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8092185108207297e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8092185108207297e-07
+            },
+            {
+              "date": "2020-10-29",
+              "close_em": 158.38,
+              "pe_ttm": 237.10783385,
+              "eps_implied": 0.6679661208502917,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8092281908626712e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8092281908626712e-07
+            },
+            {
+              "date": "2020-10-30",
+              "close_em": 159.81,
+              "pe_ttm": 126.23605988,
+              "eps_implied": 1.2659615655931862,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 0.8952485090456495,
+              "pubDate_le_used": "2020-10-30",
+              "epsTTM_if_pubDate_le": 1.265962,
+              "rel_err_pubDate_le": 3.431436440066783e-07
+            },
+            {
+              "date": "2020-11-02",
+              "close_em": 167.98,
+              "pe_ttm": 132.68965232,
+              "eps_implied": 1.2659615656757641,
+              "strict_lt_pubDate": "2020-10-30",
+              "epsTTM_if_strict_next_day": 1.265962,
+              "rel_err_strict": 3.4307841460446684e-07,
+              "pubDate_le_used": "2020-10-30",
+              "epsTTM_if_pubDate_le": 1.265962,
+              "rel_err_pubDate_le": 3.4307841460446684e-07
+            },
+            {
+              "date": "2020-11-03",
+              "close_em": 164.08,
+              "pe_ttm": 129.60899008,
+              "eps_implied": 1.2659615656191987,
+              "strict_lt_pubDate": "2020-10-30",
+              "epsTTM_if_strict_next_day": 1.265962,
+              "rel_err_strict": 3.4312309637138834e-07,
+              "pubDate_le_used": "2020-10-30",
+              "epsTTM_if_pubDate_le": 1.265962,
+              "rel_err_pubDate_le": 3.4312309637138834e-07
+            },
+            {
+              "date": "2020-11-04",
+              "close_em": 168.03,
+              "pe_ttm": 132.72914799,
+              "eps_implied": 1.2659615656740268,
+              "strict_lt_pubDate": "2020-10-30",
+              "epsTTM_if_strict_next_day": 1.265962,
+              "rel_err_strict": 3.430797869023628e-07,
+              "pubDate_le_used": "2020-10-30",
+              "epsTTM_if_pubDate_le": 1.265962,
+              "rel_err_pubDate_le": 3.430797869023628e-07
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2020-08-29",
+          "statDate": "2020-06-30",
+          "prev_epsTTM": 0.358249,
+          "new_epsTTM": 0.667966,
+          "rows": [
+            {
+              "date": "2020-08-26",
+              "close_em": 83.42,
+              "pe_ttm": 232.85490924,
+              "eps_implied": 0.35824883517495554,
+              "strict_lt_pubDate": "2020-04-29",
+              "epsTTM_if_strict_next_day": 0.358249,
+              "rel_err_strict": 4.6008514872719977e-07,
+              "pubDate_le_used": "2020-04-29",
+              "epsTTM_if_pubDate_le": 0.358249,
+              "rel_err_pubDate_le": 4.6008514872719977e-07
+            },
+            {
+              "date": "2020-08-27",
+              "close_em": 85.42,
+              "pe_ttm": 238.43762104,
+              "eps_implied": 0.3582488351771889,
+              "strict_lt_pubDate": "2020-04-29",
+              "epsTTM_if_strict_next_day": 0.358249,
+              "rel_err_strict": 4.600789145712147e-07,
+              "pubDate_le_used": "2020-04-29",
+              "epsTTM_if_pubDate_le": 0.358249,
+              "rel_err_pubDate_le": 4.600789145712147e-07
+            },
+            {
+              "date": "2020-08-28",
+              "close_em": 85.39,
+              "pe_ttm": 238.35388036,
+              "eps_implied": 0.3582488351816652,
+              "strict_lt_pubDate": "2020-04-29",
+              "epsTTM_if_strict_next_day": 0.358249,
+              "rel_err_strict": 4.600664196076196e-07,
+              "pubDate_le_used": "2020-04-29",
+              "epsTTM_if_pubDate_le": 0.358249,
+              "rel_err_pubDate_le": 4.600664196076196e-07
+            },
+            {
+              "date": "2020-08-31",
+              "close_em": 85.0,
+              "pe_ttm": 127.25196286,
+              "eps_implied": 0.6679661208331635,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8089717678148362e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8089717678148362e-07
+            },
+            {
+              "date": "2020-09-01",
+              "close_em": 93.5,
+              "pe_ttm": 139.97715914,
+              "eps_implied": 0.6679661208617953,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8094004088478628e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8094004088478628e-07
+            },
+            {
+              "date": "2020-09-02",
+              "close_em": 94.3,
+              "pe_ttm": 141.17482467,
+              "eps_implied": 0.6679661208748006,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8095951083315606e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8095951083315606e-07
+            },
+            {
+              "date": "2020-09-03",
+              "close_em": 92.59,
+              "pe_ttm": 138.6148146,
+              "eps_implied": 0.6679661208449217,
+              "strict_lt_pubDate": "2020-08-29",
+              "epsTTM_if_strict_next_day": 0.667966,
+              "rel_err_strict": 1.8091477969841233e-07,
+              "pubDate_le_used": "2020-08-29",
+              "epsTTM_if_pubDate_le": 0.667966,
+              "rel_err_pubDate_le": 1.8091477969841233e-07
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2022-10-29",
+          "statDate": "2022-09-30",
+          "prev_epsTTM": 1.877921,
+          "new_epsTTM": 3.405378,
+          "rows": [
+            {
+              "date": "2022-10-26",
+              "close_em": 257.87,
+              "pe_ttm": 137.31675306,
+              "eps_implied": 1.87792089642059,
+              "strict_lt_pubDate": "2022-08-30",
+              "epsTTM_if_strict_next_day": 1.877921,
+              "rel_err_strict": 5.515642561001914e-08,
+              "pubDate_le_used": "2022-08-30",
+              "epsTTM_if_pubDate_le": 1.877921,
+              "rel_err_pubDate_le": 5.515642561001914e-08
+            },
+            {
+              "date": "2022-10-27",
+              "close_em": 255.0,
+              "pe_ttm": 135.78846717,
+              "eps_implied": 1.8779208964834508,
+              "strict_lt_pubDate": "2022-08-30",
+              "epsTTM_if_strict_next_day": 1.877921,
+              "rel_err_strict": 5.512295198271838e-08,
+              "pubDate_le_used": "2022-08-30",
+              "epsTTM_if_pubDate_le": 1.877921,
+              "rel_err_pubDate_le": 5.512295198271838e-08
+            },
+            {
+              "date": "2022-10-28",
+              "close_em": 239.89,
+              "pe_ttm": 127.74233486,
+              "eps_implied": 1.877920896489867,
+              "strict_lt_pubDate": "2022-08-30",
+              "epsTTM_if_strict_next_day": 1.877921,
+              "rel_err_strict": 5.511953533158986e-08,
+              "pubDate_le_used": "2022-08-30",
+              "epsTTM_if_pubDate_le": 1.877921,
+              "rel_err_pubDate_le": 5.511953533158986e-08
+            },
+            {
+              "date": "2022-10-31",
+              "close_em": 246.67,
+              "pe_ttm": 72.43541568,
+              "eps_implied": 3.405378400666893,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": 3.405378,
+              "rel_err_strict": 1.1765709797760531e-07,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": 3.405378,
+              "rel_err_pubDate_le": 1.1765709797760531e-07
+            },
+            {
+              "date": "2022-11-01",
+              "close_em": 261.82,
+              "pe_ttm": 76.88426048,
+              "eps_implied": 3.40537840079905,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": 3.405378,
+              "rel_err_strict": 1.1769590641418348e-07,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": 3.405378,
+              "rel_err_pubDate_le": 1.1769590641418348e-07
+            },
+            {
+              "date": "2022-11-02",
+              "close_em": 267.56,
+              "pe_ttm": 78.5698294,
+              "eps_implied": 3.405378400885264,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": 3.405378,
+              "rel_err_strict": 1.1772122334018801e-07,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": 3.405378,
+              "rel_err_pubDate_le": 1.1772122334018801e-07
+            },
+            {
+              "date": "2022-11-03",
+              "close_em": 267.98,
+              "pe_ttm": 78.69316371,
+              "eps_implied": 3.405378400944201,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": 3.405378,
+              "rel_err_strict": 1.1773853046423864e-07,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": 3.405378,
+              "rel_err_pubDate_le": 1.1773853046423864e-07
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2019-02-27",
+        "ex_stat": "2018-12-31",
+        "formal_pubDate_of_same_statDate": "2019-03-28",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2019-02-22",
+            "close_em": 51.88,
+            "pe_ttm": 50.51077883,
+            "eps_implied": 1.0271075046102196,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 4.823151803981532e-07,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 4.823151803981532e-07
+          },
+          {
+            "date": "2019-02-25",
+            "close_em": 55.06,
+            "pe_ttm": 53.60685201,
+            "eps_implied": 1.0271075046475202,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 4.822788642492695e-07,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 4.822788642492695e-07
+          },
+          {
+            "date": "2019-02-26",
+            "close_em": 56.74,
+            "pe_ttm": 55.24251332,
+            "eps_implied": 1.0271075045287241,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 4.823945250016742e-07,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 4.823945250016742e-07
+          },
+          {
+            "date": "2019-02-27",
+            "close_em": 54.96,
+            "pe_ttm": 53.72821239,
+            "eps_implied": 1.0229262719753032,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 0.0040713615556462815,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 0.0040713615556462815
+          },
+          {
+            "date": "2019-02-28",
+            "close_em": 54.51,
+            "pe_ttm": 53.28829799,
+            "eps_implied": 1.0229262719223884,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 0.004071361607164509,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 0.004071361607164509
+          },
+          {
+            "date": "2019-03-01",
+            "close_em": 53.8,
+            "pe_ttm": 52.59421082,
+            "eps_implied": 1.0229262719451524,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 0.0040713615850012964,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 0.0040713615850012964
+          },
+          {
+            "date": "2019-03-04",
+            "close_em": 53.68,
+            "pe_ttm": 52.47690031,
+            "eps_implied": 1.0229262719957326,
+            "strict_lt_pubDate": "2018-10-30",
+            "epsTTM_if_strict_next_day": 1.027108,
+            "rel_err_strict": 0.004071361535756031,
+            "pubDate_le_used": "2018-10-30",
+            "epsTTM_if_pubDate_le": 1.027108,
+            "rel_err_pubDate_le": 0.004071361535756031
+          }
+        ]
+      }
+    },
+    {
+      "code": "600036",
+      "is_reference_000001": false,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.8276020174232004,
+      "match_rate_within_1pct_pubDate_le": 0.8308115543328748,
+      "match_rate_within_5pct_pubDate_le": 0.9812012838147639,
+      "median_rel_err_pubDate_le": 7.130564242188198e-08,
+      "n_trading_days_with_regular_pubDate_equal_today": 13,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.46153846153846156,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 1.0,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 1990,
+        "eps_implied_unchanged_within_0.01pct_share": 1.0,
+        "eps_implied_unchanged_within_0.1pct_share": 1.0,
+        "max_abs_daily_eps_change_on_calm_days": 1.6672890845725874e-09,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 0.8346733668341708
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 24,
+        "n_with_disclosure_in_prior_7_calendar_days": 24,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 0,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2180,
+        "diff_gt_0.001": 0,
+        "max_abs_diff": 0.0,
+        "mismatch_examples": []
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2021-08-14",
+          "statDate": "2021-06-30",
+          "prev_epsTTM": 4.027067,
+          "new_epsTTM": 4.310256,
+          "rows": [
+            {
+              "date": "2021-08-11",
+              "close_em": 50.9,
+              "pe_ttm": 12.63947285,
+              "eps_implied": 4.027066682610896,
+              "strict_lt_pubDate": "2021-04-24",
+              "epsTTM_if_strict_next_day": 4.027067,
+              "rel_err_strict": 7.881396148700489e-08,
+              "pubDate_le_used": "2021-04-24",
+              "epsTTM_if_pubDate_le": 4.027067,
+              "rel_err_pubDate_le": 7.881396148700489e-08
+            },
+            {
+              "date": "2021-08-12",
+              "close_em": 50.68,
+              "pe_ttm": 12.58484251,
+              "eps_implied": 4.027066684364889,
+              "strict_lt_pubDate": "2021-04-24",
+              "epsTTM_if_strict_next_day": 4.027067,
+              "rel_err_strict": 7.837841062410834e-08,
+              "pubDate_le_used": "2021-04-24",
+              "epsTTM_if_pubDate_le": 4.027067,
+              "rel_err_pubDate_le": 7.837841062410834e-08
+            },
+            {
+              "date": "2021-08-13",
+              "close_em": 51.18,
+              "pe_ttm": 12.70900236,
+              "eps_implied": 4.02706668472127,
+              "strict_lt_pubDate": "2021-04-24",
+              "epsTTM_if_strict_next_day": 4.027067,
+              "rel_err_strict": 7.828991406050395e-08,
+              "pubDate_le_used": "2021-04-24",
+              "epsTTM_if_pubDate_le": 4.027067,
+              "rel_err_pubDate_le": 7.828991406050395e-08
+            },
+            {
+              "date": "2021-08-16",
+              "close_em": 50.87,
+              "pe_ttm": 11.80208222,
+              "eps_implied": 4.310256364236716,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.450465966375753e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.450465966375753e-08
+            },
+            {
+              "date": "2021-08-17",
+              "close_em": 49.62,
+              "pe_ttm": 11.51207627,
+              "eps_implied": 4.310256363511741,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.433646185019836e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.433646185019836e-08
+            },
+            {
+              "date": "2021-08-18",
+              "close_em": 53.14,
+              "pe_ttm": 12.32873303,
+              "eps_implied": 4.310256363787934,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.4400540014108e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.4400540014108e-08
+            },
+            {
+              "date": "2021-08-19",
+              "close_em": 51.58,
+              "pe_ttm": 11.9668056,
+              "eps_implied": 4.310256364488782,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.456314016321958e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.456314016321958e-08
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2021-03-20",
+          "statDate": "2020-12-31",
+          "prev_epsTTM": 3.65708,
+          "new_epsTTM": 3.859738,
+          "rows": [
+            {
+              "date": "2021-03-17",
+              "close_em": 53.4,
+              "pe_ttm": 13.83513545,
+              "eps_implied": 3.859738142281795,
+              "strict_lt_pubDate": "2020-10-31",
+              "epsTTM_if_strict_next_day": 3.65708,
+              "rel_err_strict": 0.055415288230444726,
+              "pubDate_le_used": "2020-10-31",
+              "epsTTM_if_pubDate_le": 3.65708,
+              "rel_err_pubDate_le": 0.055415288230444726
+            },
+            {
+              "date": "2021-03-18",
+              "close_em": 54.24,
+              "pe_ttm": 14.0527668,
+              "eps_implied": 3.8597381406770372,
+              "strict_lt_pubDate": "2020-10-31",
+              "epsTTM_if_strict_next_day": 3.65708,
+              "rel_err_strict": 0.05541528779163626,
+              "pubDate_le_used": "2020-10-31",
+              "epsTTM_if_pubDate_le": 3.65708,
+              "rel_err_pubDate_le": 0.05541528779163626
+            },
+            {
+              "date": "2021-03-19",
+              "close_em": 51.76,
+              "pe_ttm": 13.41023616,
+              "eps_implied": 3.85973814200152,
+              "strict_lt_pubDate": "2020-10-31",
+              "epsTTM_if_strict_next_day": 3.65708,
+              "rel_err_strict": 0.05541528815380573,
+              "pubDate_le_used": "2020-10-31",
+              "epsTTM_if_pubDate_le": 3.65708,
+              "rel_err_pubDate_le": 0.05541528815380573
+            },
+            {
+              "date": "2021-03-22",
+              "close_em": 53.78,
+              "pe_ttm": 13.93358773,
+              "eps_implied": 3.8597381408241223,
+              "strict_lt_pubDate": "2021-03-20",
+              "epsTTM_if_strict_next_day": 3.859738,
+              "rel_err_strict": 3.648540966802032e-08,
+              "pubDate_le_used": "2021-03-20",
+              "epsTTM_if_pubDate_le": 3.859738,
+              "rel_err_pubDate_le": 3.648540966802032e-08
+            },
+            {
+              "date": "2021-03-23",
+              "close_em": 53.48,
+              "pe_ttm": 13.85586225,
+              "eps_implied": 3.8597381408002955,
+              "strict_lt_pubDate": "2021-03-20",
+              "epsTTM_if_strict_next_day": 3.859738,
+              "rel_err_strict": 3.6479236524046276e-08,
+              "pubDate_le_used": "2021-03-20",
+              "epsTTM_if_pubDate_le": 3.859738,
+              "rel_err_pubDate_le": 3.6479236524046276e-08
+            },
+            {
+              "date": "2021-03-24",
+              "close_em": 52.2,
+              "pe_ttm": 13.52423353,
+              "eps_implied": 3.8597381422176613,
+              "strict_lt_pubDate": "2021-03-20",
+              "epsTTM_if_strict_next_day": 3.859738,
+              "rel_err_strict": 3.6846454656546074e-08,
+              "pubDate_le_used": "2021-03-20",
+              "epsTTM_if_pubDate_le": 3.859738,
+              "rel_err_pubDate_le": 3.6846454656546074e-08
+            },
+            {
+              "date": "2021-03-25",
+              "close_em": 51.01,
+              "pe_ttm": 13.21592246,
+              "eps_implied": 3.8597381419563805,
+              "strict_lt_pubDate": "2021-03-20",
+              "epsTTM_if_strict_next_day": 3.859738,
+              "rel_err_strict": 3.677876074188303e-08,
+              "pubDate_le_used": "2021-03-20",
+              "epsTTM_if_pubDate_le": 3.859738,
+              "rel_err_pubDate_le": 3.677876074188303e-08
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2021-10-23",
+          "statDate": "2021-09-30",
+          "prev_epsTTM": 4.310256,
+          "new_epsTTM": 4.534286,
+          "rows": [
+            {
+              "date": "2021-10-20",
+              "close_em": 52.4,
+              "pe_ttm": 12.15704951,
+              "eps_implied": 4.310256362524265,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.410736272503175e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.410736272503175e-08
+            },
+            {
+              "date": "2021-10-21",
+              "close_em": 53.75,
+              "pe_ttm": 12.47025593,
+              "eps_implied": 4.310256365363946,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.4766182381899e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.4766182381899e-08
+            },
+            {
+              "date": "2021-10-22",
+              "close_em": 54.29,
+              "pe_ttm": 12.59553851,
+              "eps_implied": 4.310256362353815,
+              "strict_lt_pubDate": "2021-08-14",
+              "epsTTM_if_strict_next_day": 4.310256,
+              "rel_err_strict": 8.406781764178234e-08,
+              "pubDate_le_used": "2021-08-14",
+              "epsTTM_if_pubDate_le": 4.310256,
+              "rel_err_pubDate_le": 8.406781764178234e-08
+            },
+            {
+              "date": "2021-10-25",
+              "close_em": 54.59,
+              "pe_ttm": 12.03938097,
+              "eps_implied": 4.534286283989899,
+              "strict_lt_pubDate": "2021-10-23",
+              "epsTTM_if_strict_next_day": 4.534286,
+              "rel_err_strict": 6.263166883440066e-08,
+              "pubDate_le_used": "2021-10-23",
+              "epsTTM_if_pubDate_le": 4.534286,
+              "rel_err_pubDate_le": 6.263166883440066e-08
+            },
+            {
+              "date": "2021-10-26",
+              "close_em": 55.3,
+              "pe_ttm": 12.1959657,
+              "eps_implied": 4.534286284521118,
+              "strict_lt_pubDate": "2021-10-23",
+              "epsTTM_if_strict_next_day": 4.534286,
+              "rel_err_strict": 6.274882479338609e-08,
+              "pubDate_le_used": "2021-10-23",
+              "epsTTM_if_pubDate_le": 4.534286,
+              "rel_err_pubDate_le": 6.274882479338609e-08
+            },
+            {
+              "date": "2021-10-27",
+              "close_em": 54.52,
+              "pe_ttm": 12.02394304,
+              "eps_implied": 4.534286283511869,
+              "strict_lt_pubDate": "2021-10-23",
+              "epsTTM_if_strict_next_day": 4.534286,
+              "rel_err_strict": 6.25262431819428e-08,
+              "pubDate_le_used": "2021-10-23",
+              "epsTTM_if_pubDate_le": 4.534286,
+              "rel_err_pubDate_le": 6.25262431819428e-08
+            },
+            {
+              "date": "2021-10-28",
+              "close_em": 54.22,
+              "pe_ttm": 11.95778048,
+              "eps_implied": 4.534286282532593,
+              "strict_lt_pubDate": "2021-10-23",
+              "epsTTM_if_strict_next_day": 4.534286,
+              "rel_err_strict": 6.231027175542196e-08,
+              "pubDate_le_used": "2021-10-23",
+              "epsTTM_if_pubDate_le": 4.534286,
+              "rel_err_pubDate_le": 6.231027175542196e-08
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2018-07-25",
+        "ex_stat": "2018-06-30",
+        "formal_pubDate_of_same_statDate": "2018-08-25",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2018-07-20",
+            "close_em": 27.38,
+            "pe_ttm": 9.47903651,
+            "eps_implied": 2.8884792216081463,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 7.672139783604939e-08,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 7.672139783604939e-08
+          },
+          {
+            "date": "2018-07-23",
+            "close_em": 27.86,
+            "pe_ttm": 9.64521392,
+            "eps_implied": 2.8884792220347144,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 7.686907698281301e-08,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 7.686907698281301e-08
+          },
+          {
+            "date": "2018-07-24",
+            "close_em": 27.75,
+            "pe_ttm": 9.6071316,
+            "eps_implied": 2.8884792209987005,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 7.651040588245106e-08,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 7.651040588245106e-08
+          },
+          {
+            "date": "2018-07-25",
+            "close_em": 28.22,
+            "pe_ttm": 9.40822561,
+            "eps_implied": 2.9995028998884727,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 0.03843680355248314,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 0.03843680355248314
+          },
+          {
+            "date": "2018-07-26",
+            "close_em": 28.12,
+            "pe_ttm": 9.37488675,
+            "eps_implied": 2.9995029006617067,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 0.03843680382017902,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 0.03843680382017902
+          },
+          {
+            "date": "2018-07-27",
+            "close_em": 28.09,
+            "pe_ttm": 9.3648851,
+            "eps_implied": 2.99950289833241,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 0.038436803013769574,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 0.038436803013769574
+          },
+          {
+            "date": "2018-07-30",
+            "close_em": 28.61,
+            "pe_ttm": 9.53824716,
+            "eps_implied": 2.9995028981823952,
+            "strict_lt_pubDate": "2018-04-28",
+            "epsTTM_if_strict_next_day": 2.888479,
+            "rel_err_strict": 0.03843680296183405,
+            "pubDate_le_used": "2018-04-28",
+            "epsTTM_if_pubDate_le": 2.888479,
+            "rel_err_pubDate_le": 0.03843680296183405
+          }
+        ]
+      }
+    },
+    {
+      "code": "000860",
+      "is_reference_000001": false,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.959651535992664,
+      "match_rate_within_1pct_pubDate_le": 0.9665291150848234,
+      "match_rate_within_5pct_pubDate_le": 0.9665291150848234,
+      "median_rel_err_pubDate_le": 4.440751451636368e-07,
+      "n_trading_days_with_regular_pubDate_equal_today": 15,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.0,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 1.0,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 1219,
+        "eps_implied_unchanged_within_0.01pct_share": 1.0,
+        "eps_implied_unchanged_within_0.1pct_share": 1.0,
+        "max_abs_daily_eps_change_on_calm_days": 3.619747834804343e-10,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 0.9450369155045119
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 19,
+        "n_with_disclosure_in_prior_7_calendar_days": 19,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 889,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2180,
+        "diff_gt_0.001": 0,
+        "max_abs_diff": 0.0,
+        "mismatch_examples": []
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2022-04-28",
+          "statDate": "2022-03-31",
+          "prev_epsTTM": 0.137917,
+          "new_epsTTM": -0.22462,
+          "rows": [
+            {
+              "date": "2022-04-25",
+              "close_em": 20.07,
+              "pe_ttm": 145.52258464,
+              "eps_implied": 0.13791673677079078,
+              "strict_lt_pubDate": "2021-10-28",
+              "epsTTM_if_strict_next_day": 0.483082,
+              "rel_err_strict": 0.7145065707875873,
+              "pubDate_le_used": "2021-10-28",
+              "epsTTM_if_pubDate_le": 0.483082,
+              "rel_err_pubDate_le": 0.7145065707875873
+            },
+            {
+              "date": "2022-04-26",
+              "close_em": 19.48,
+              "pe_ttm": 141.24464119,
+              "eps_implied": 0.13791673677584568,
+              "strict_lt_pubDate": "2021-10-28",
+              "epsTTM_if_strict_next_day": 0.483082,
+              "rel_err_strict": 0.7145065707771233,
+              "pubDate_le_used": "2021-10-28",
+              "epsTTM_if_pubDate_le": 0.483082,
+              "rel_err_pubDate_le": 0.7145065707771233
+            },
+            {
+              "date": "2022-04-27",
+              "close_em": 19.99,
+              "pe_ttm": 144.94252451,
+              "eps_implied": 0.13791673677258762,
+              "strict_lt_pubDate": "2021-10-28",
+              "epsTTM_if_strict_next_day": 0.483082,
+              "rel_err_strict": 0.7145065707838677,
+              "pubDate_le_used": "2021-10-28",
+              "epsTTM_if_pubDate_le": 0.483082,
+              "rel_err_pubDate_le": 0.7145065707838677
+            },
+            {
+              "date": "2022-04-28",
+              "close_em": 20.11,
+              "pe_ttm": -89.52916781,
+              "eps_implied": -0.2246195345261972,
+              "strict_lt_pubDate": "2021-10-28",
+              "epsTTM_if_strict_next_day": 0.483082,
+              "rel_err_strict": 1.4649718567990468,
+              "pubDate_le_used": "2022-04-28",
+              "epsTTM_if_pubDate_le": -0.22462,
+              "rel_err_pubDate_le": 2.0722722944521264e-06
+            },
+            {
+              "date": "2022-04-29",
+              "close_em": 20.57,
+              "pe_ttm": -91.57707518,
+              "eps_implied": -0.2246195345239896,
+              "strict_lt_pubDate": "2022-04-28",
+              "epsTTM_if_strict_next_day": -0.22462,
+              "rel_err_strict": 2.0722821225850522e-06,
+              "pubDate_le_used": "2022-04-28",
+              "epsTTM_if_pubDate_le": -0.22462,
+              "rel_err_pubDate_le": 2.0722821225850522e-06
+            },
+            {
+              "date": "2022-05-05",
+              "close_em": 20.65,
+              "pe_ttm": -91.93323298,
+              "eps_implied": -0.22461953453211408,
+              "strict_lt_pubDate": "2022-04-28",
+              "epsTTM_if_strict_next_day": -0.22462,
+              "rel_err_strict": 2.0722459527278873e-06,
+              "pubDate_le_used": "2022-04-28",
+              "epsTTM_if_pubDate_le": -0.22462,
+              "rel_err_pubDate_le": 2.0722459527278873e-06
+            },
+            {
+              "date": "2022-05-06",
+              "close_em": 19.88,
+              "pe_ttm": -88.50521412,
+              "eps_implied": -0.22461953454002895,
+              "strict_lt_pubDate": "2022-04-28",
+              "epsTTM_if_strict_next_day": -0.22462,
+              "rel_err_strict": 2.07221071604723e-06,
+              "pubDate_le_used": "2022-04-28",
+              "epsTTM_if_pubDate_le": -0.22462,
+              "rel_err_pubDate_le": 2.07221071604723e-06
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2024-08-27",
+          "statDate": "2024-06-30",
+          "prev_epsTTM": -0.233083,
+          "new_epsTTM": 0.280342,
+          "rows": [
+            {
+              "date": "2024-08-22",
+              "close_em": 15.56,
+              "pe_ttm": -66.75731798,
+              "eps_implied": -0.23308306071645452,
+              "strict_lt_pubDate": "2024-04-27",
+              "epsTTM_if_strict_next_day": -0.233083,
+              "rel_err_strict": 2.6049284805415667e-07,
+              "pubDate_le_used": "2024-04-27",
+              "epsTTM_if_pubDate_le": -0.233083,
+              "rel_err_pubDate_le": 2.6049284805415667e-07
+            },
+            {
+              "date": "2024-08-23",
+              "close_em": 15.58,
+              "pe_ttm": -66.8431243,
+              "eps_implied": -0.23308306072102616,
+              "strict_lt_pubDate": "2024-04-27",
+              "epsTTM_if_strict_next_day": -0.233083,
+              "rel_err_strict": 2.605124618767659e-07,
+              "pubDate_le_used": "2024-04-27",
+              "epsTTM_if_pubDate_le": -0.233083,
+              "rel_err_pubDate_le": 2.605124618767659e-07
+            },
+            {
+              "date": "2024-08-26",
+              "close_em": 15.64,
+              "pe_ttm": -67.10054327,
+              "eps_implied": -0.23308306069993462,
+              "strict_lt_pubDate": "2024-04-27",
+              "epsTTM_if_strict_next_day": -0.233083,
+              "rel_err_strict": 2.604219724580736e-07,
+              "pubDate_le_used": "2024-04-27",
+              "epsTTM_if_pubDate_le": -0.233083,
+              "rel_err_pubDate_le": 2.604219724580736e-07
+            },
+            {
+              "date": "2024-08-27",
+              "close_em": 14.99,
+              "pe_ttm": 53.47046467,
+              "eps_implied": 0.2803416819455891,
+              "strict_lt_pubDate": "2024-04-27",
+              "epsTTM_if_strict_next_day": -0.233083,
+              "rel_err_strict": 2.2027547352041505,
+              "pubDate_le_used": "2024-08-27",
+              "epsTTM_if_pubDate_le": 0.280342,
+              "rel_err_pubDate_le": 1.1345228715777694e-06
+            },
+            {
+              "date": "2024-08-28",
+              "close_em": 14.61,
+              "pe_ttm": 52.11497591,
+              "eps_implied": 0.2803416819232681,
+              "strict_lt_pubDate": "2024-08-27",
+              "epsTTM_if_strict_next_day": 0.280342,
+              "rel_err_strict": 1.1346024923049887e-06,
+              "pubDate_le_used": "2024-08-27",
+              "epsTTM_if_pubDate_le": 0.280342,
+              "rel_err_pubDate_le": 1.1346024923049887e-06
+            },
+            {
+              "date": "2024-08-29",
+              "close_em": 15.03,
+              "pe_ttm": 53.6131477,
+              "eps_implied": 0.2803416819341126,
+              "strict_lt_pubDate": "2024-08-27",
+              "epsTTM_if_strict_next_day": 0.280342,
+              "rel_err_strict": 1.1345638092251395e-06,
+              "pubDate_le_used": "2024-08-27",
+              "epsTTM_if_pubDate_le": 0.280342,
+              "rel_err_pubDate_le": 1.1345638092251395e-06
+            },
+            {
+              "date": "2024-08-30",
+              "close_em": 15.26,
+              "pe_ttm": 54.43357511,
+              "eps_implied": 0.28034168193366715,
+              "strict_lt_pubDate": "2024-08-27",
+              "epsTTM_if_strict_next_day": 0.280342,
+              "rel_err_strict": 1.1345653980754632e-06,
+              "pubDate_le_used": "2024-08-27",
+              "epsTTM_if_pubDate_le": 0.280342,
+              "rel_err_pubDate_le": 1.1345653980754632e-06
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2023-03-25",
+          "statDate": "2022-12-31",
+          "prev_epsTTM": -0.32619,
+          "new_epsTTM": -0.907604,
+          "rows": [
+            {
+              "date": "2023-03-22",
+              "close_em": 31.0,
+              "pe_ttm": -95.03650189,
+              "eps_implied": -0.32619045717697975,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": -0.32619,
+              "rel_err_strict": 1.4015665096214865e-06,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": -0.32619,
+              "rel_err_pubDate_le": 1.4015665096214865e-06
+            },
+            {
+              "date": "2023-03-23",
+              "close_em": 30.87,
+              "pe_ttm": -94.63796172,
+              "eps_implied": -0.32619045717968154,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": -0.32619,
+              "rel_err_strict": 1.4015747924727129e-06,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": -0.32619,
+              "rel_err_pubDate_le": 1.4015747924727129e-06
+            },
+            {
+              "date": "2023-03-24",
+              "close_em": 30.86,
+              "pe_ttm": -94.60730479,
+              "eps_implied": -0.32619045715867284,
+              "strict_lt_pubDate": "2022-10-29",
+              "epsTTM_if_strict_next_day": -0.32619,
+              "rel_err_strict": 1.4015103861611036e-06,
+              "pubDate_le_used": "2022-10-29",
+              "epsTTM_if_pubDate_le": -0.32619,
+              "rel_err_pubDate_le": 1.4015103861611036e-06
+            },
+            {
+              "date": "2023-03-27",
+              "close_em": 31.27,
+              "pe_ttm": -34.45335477,
+              "eps_implied": -0.9076039244581233,
+              "strict_lt_pubDate": "2023-03-25",
+              "epsTTM_if_strict_next_day": -0.907604,
+              "rel_err_strict": 8.323219889173826e-08,
+              "pubDate_le_used": "2023-03-25",
+              "epsTTM_if_pubDate_le": -0.907604,
+              "rel_err_pubDate_le": 8.323219889173826e-08
+            },
+            {
+              "date": "2023-03-28",
+              "close_em": 33.27,
+              "pe_ttm": -36.65695917,
+              "eps_implied": -0.9076039244201172,
+              "strict_lt_pubDate": "2023-03-25",
+              "epsTTM_if_strict_next_day": -0.907604,
+              "rel_err_strict": 8.327407415207173e-08,
+              "pubDate_le_used": "2023-03-25",
+              "epsTTM_if_pubDate_le": -0.907604,
+              "rel_err_pubDate_le": 8.327407415207173e-08
+            },
+            {
+              "date": "2023-03-29",
+              "close_em": 33.85,
+              "pe_ttm": -37.29600444,
+              "eps_implied": -0.9076039245559464,
+              "strict_lt_pubDate": "2023-03-25",
+              "epsTTM_if_strict_next_day": -0.907604,
+              "rel_err_strict": 8.312441721276004e-08,
+              "pubDate_le_used": "2023-03-25",
+              "epsTTM_if_pubDate_le": -0.907604,
+              "rel_err_pubDate_le": 8.312441721276004e-08
+            },
+            {
+              "date": "2023-03-30",
+              "close_em": 34.58,
+              "pe_ttm": -38.10032005,
+              "eps_implied": -0.9076039244452488,
+              "strict_lt_pubDate": "2023-03-25",
+              "epsTTM_if_strict_next_day": -0.907604,
+              "rel_err_strict": 8.324638402012076e-08,
+              "pubDate_le_used": "2023-03-25",
+              "epsTTM_if_pubDate_le": -0.907604,
+              "rel_err_pubDate_le": 8.324638402012076e-08
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2022-04-15",
+        "ex_stat": "2021-12-31",
+        "formal_pubDate_of_same_statDate": "2022-04-28",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2022-04-12",
+            "close_em": 23.13,
+            "pe_ttm": 47.88009372,
+            "eps_implied": 0.48308176118582585,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 4.943553561471448e-07,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 4.943553561471448e-07
+          },
+          {
+            "date": "2022-04-13",
+            "close_em": 22.95,
+            "pe_ttm": 47.50748599,
+            "eps_implied": 0.4830817611529858,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 4.94423336456909e-07,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 4.94423336456909e-07
+          },
+          {
+            "date": "2022-04-14",
+            "close_em": 23.71,
+            "pe_ttm": 49.08071864,
+            "eps_implied": 0.4830817611679534,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 4.943923528180237e-07,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 4.943923528180237e-07
+          },
+          {
+            "date": "2022-04-15",
+            "close_em": 22.9,
+            "pe_ttm": 166.04221167,
+            "eps_implied": 0.13791673677240895,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 0.7145065707842375,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 0.7145065707842375
+          },
+          {
+            "date": "2022-04-18",
+            "close_em": 23.8,
+            "pe_ttm": 172.56788811,
+            "eps_implied": 0.13791673677335123,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 0.714506570782287,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 0.714506570782287
+          },
+          {
+            "date": "2022-04-19",
+            "close_em": 23.83,
+            "pe_ttm": 172.78541066,
+            "eps_implied": 0.13791673677178504,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 0.714506570785529,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 0.714506570785529
+          },
+          {
+            "date": "2022-04-20",
+            "close_em": 24.3,
+            "pe_ttm": 176.19326391,
+            "eps_implied": 0.13791673677384458,
+            "strict_lt_pubDate": "2021-10-28",
+            "epsTTM_if_strict_next_day": 0.483082,
+            "rel_err_strict": 0.7145065707812658,
+            "pubDate_le_used": "2021-10-28",
+            "epsTTM_if_pubDate_le": 0.483082,
+            "rel_err_pubDate_le": 0.7145065707812658
+          }
+        ]
+      }
+    },
+    {
+      "code": "000001",
+      "is_reference_000001": true,
+      "n_em_rows": 2181,
+      "date_min": "2018-01-02",
+      "date_max": "2026-12-28",
+      "match_rate_within_1pct_strict_pubDate_lt": 0.9316827143512151,
+      "match_rate_within_1pct_pubDate_le": 0.9417698303530491,
+      "match_rate_within_5pct_pubDate_le": 0.989912883998166,
+      "median_rel_err_pubDate_le": 1.8176553076384e-07,
+      "n_trading_days_with_regular_pubDate_equal_today": 26,
+      "on_pubDate_day_old_report_match_1pct_strict_lt": 0.15384615384615385,
+      "on_pubDate_day_new_report_match_1pct_pubDate_le": 1.0,
+      "calm_window": {
+        "n_calm_non_exdiv_days": 1999,
+        "eps_implied_unchanged_within_0.01pct_share": 0.9989994997498749,
+        "eps_implied_unchanged_within_0.1pct_share": 0.9989994997498749,
+        "max_abs_daily_eps_change_on_calm_days": 0.09110774105407748,
+        "match_latest_pubDate_le_epsTTM_1pct_share_on_calm": 0.9424712356178089
+      },
+      "implied_profit_jumps_gt_1pct": {
+        "n_jump_days": 26,
+        "n_with_disclosure_in_prior_7_calendar_days": 26,
+        "share_near_disclosure_7d": 1.0
+      },
+      "n_negative_pe_days": 0,
+      "negative_pe_calm_days_both_implied_and_bs_negative_share": null,
+      "close_vs_panel": {
+        "matched_rows": 2180,
+        "diff_gt_0.001": 0,
+        "max_abs_diff": 0.0,
+        "mismatch_examples": []
+      },
+      "boundary_tables_top_eps_steps": [
+        {
+          "announcement_pubDate": "2020-08-28",
+          "statDate": "2020-06-30",
+          "prev_epsTTM": 1.509694,
+          "new_epsTTM": 1.364017,
+          "rows": [
+            {
+              "date": "2020-08-25",
+              "close_em": 14.6,
+              "pe_ttm": 9.67083339,
+              "eps_implied": 1.5096940885257044,
+              "strict_lt_pubDate": "2020-04-21",
+              "epsTTM_if_strict_next_day": 1.509694,
+              "rel_err_strict": 5.863817722174573e-08,
+              "pubDate_le_used": "2020-04-21",
+              "epsTTM_if_pubDate_le": 1.509694,
+              "rel_err_pubDate_le": 5.863817722174573e-08
+            },
+            {
+              "date": "2020-08-26",
+              "close_em": 14.37,
+              "pe_ttm": 9.51848464,
+              "eps_implied": 1.509694089289406,
+              "strict_lt_pubDate": "2020-04-21",
+              "epsTTM_if_strict_next_day": 1.509694,
+              "rel_err_strict": 5.914404234835204e-08,
+              "pubDate_le_used": "2020-04-21",
+              "epsTTM_if_pubDate_le": 1.509694,
+              "rel_err_pubDate_le": 5.914404234835204e-08
+            },
+            {
+              "date": "2020-08-27",
+              "close_em": 14.46,
+              "pe_ttm": 9.57809937,
+              "eps_implied": 1.5096940887135524,
+              "strict_lt_pubDate": "2020-04-21",
+              "epsTTM_if_strict_next_day": 1.509694,
+              "rel_err_strict": 5.876260505904901e-08,
+              "pubDate_le_used": "2020-04-21",
+              "epsTTM_if_pubDate_le": 1.509694,
+              "rel_err_pubDate_le": 5.876260505904901e-08
+            },
+            {
+              "date": "2020-08-28",
+              "close_em": 15.13,
+              "pe_ttm": 11.09223809,
+              "eps_implied": 1.3640168807447588,
+              "strict_lt_pubDate": "2020-04-21",
+              "epsTTM_if_strict_next_day": 1.509694,
+              "rel_err_strict": 0.09649446792213606,
+              "pubDate_le_used": "2020-08-28",
+              "epsTTM_if_pubDate_le": 1.364017,
+              "rel_err_pubDate_le": 8.742943910353117e-08
+            },
+            {
+              "date": "2020-08-31",
+              "close_em": 15.08,
+              "pe_ttm": 11.05558166,
+              "eps_implied": 1.3640168797776309,
+              "strict_lt_pubDate": "2020-08-28",
+              "epsTTM_if_strict_next_day": 1.364017,
+              "rel_err_strict": 8.813846834091857e-08,
+              "pubDate_le_used": "2020-08-28",
+              "epsTTM_if_pubDate_le": 1.364017,
+              "rel_err_pubDate_le": 8.813846834091857e-08
+            },
+            {
+              "date": "2020-09-01",
+              "close_em": 15.14,
+              "pe_ttm": 11.09956938,
+              "eps_implied": 1.364016880445861,
+              "strict_lt_pubDate": "2020-08-28",
+              "epsTTM_if_strict_next_day": 1.364017,
+              "rel_err_strict": 8.764856965351937e-08,
+              "pubDate_le_used": "2020-08-28",
+              "epsTTM_if_pubDate_le": 1.364017,
+              "rel_err_pubDate_le": 8.764856965351937e-08
+            },
+            {
+              "date": "2020-09-02",
+              "close_em": 15.32,
+              "pe_ttm": 11.23153256,
+              "eps_implied": 1.3640168799902406,
+              "strict_lt_pubDate": "2020-08-28",
+              "epsTTM_if_strict_next_day": 1.364017,
+              "rel_err_strict": 8.798259806392264e-08,
+              "pubDate_le_used": "2020-08-28",
+              "epsTTM_if_pubDate_le": 1.364017,
+              "rel_err_pubDate_le": 8.798259806392264e-08
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2021-10-21",
+          "statDate": "2021-09-30",
+          "prev_epsTTM": 1.691907,
+          "new_epsTTM": 1.837841,
+          "rows": [
+            {
+              "date": "2021-10-18",
+              "close_em": 19.29,
+              "pe_ttm": 11.40133896,
+              "eps_implied": 1.691906544281883,
+              "strict_lt_pubDate": "2021-08-20",
+              "epsTTM_if_strict_next_day": 1.691907,
+              "rel_err_strict": 2.6935175338869645e-07,
+              "pubDate_le_used": "2021-08-20",
+              "epsTTM_if_pubDate_le": 1.691907,
+              "rel_err_pubDate_le": 2.6935175338869645e-07
+            },
+            {
+              "date": "2021-10-19",
+              "close_em": 19.57,
+              "pe_ttm": 11.56683273,
+              "eps_implied": 1.6919065449302129,
+              "strict_lt_pubDate": "2021-08-20",
+              "epsTTM_if_strict_next_day": 1.691907,
+              "rel_err_strict": 2.689685586656632e-07,
+              "pubDate_le_used": "2021-08-20",
+              "epsTTM_if_pubDate_le": 1.691907,
+              "rel_err_pubDate_le": 2.689685586656632e-07
+            },
+            {
+              "date": "2021-10-20",
+              "close_em": 19.24,
+              "pe_ttm": 11.3717865,
+              "eps_implied": 1.6919065443235324,
+              "strict_lt_pubDate": "2021-08-20",
+              "epsTTM_if_strict_next_day": 1.691907,
+              "rel_err_strict": 2.693271365801869e-07,
+              "pubDate_le_used": "2021-08-20",
+              "epsTTM_if_pubDate_le": 1.691907,
+              "rel_err_pubDate_le": 2.693271365801869e-07
+            },
+            {
+              "date": "2021-10-21",
+              "close_em": 20.0,
+              "pe_ttm": 10.88233181,
+              "eps_implied": 1.8378414065284783,
+              "strict_lt_pubDate": "2021-08-20",
+              "epsTTM_if_strict_next_day": 1.691907,
+              "rel_err_strict": 0.08625439018130324,
+              "pubDate_le_used": "2021-10-21",
+              "epsTTM_if_pubDate_le": 1.837841,
+              "rel_err_pubDate_le": 2.2119893843590685e-07
+            },
+            {
+              "date": "2021-10-22",
+              "close_em": 20.04,
+              "pe_ttm": 10.90409647,
+              "eps_implied": 1.8378414071386144,
+              "strict_lt_pubDate": "2021-10-21",
+              "epsTTM_if_strict_next_day": 1.837841,
+              "rel_err_strict": 2.215309237185371e-07,
+              "pubDate_le_used": "2021-10-21",
+              "epsTTM_if_pubDate_le": 1.837841,
+              "rel_err_pubDate_le": 2.215309237185371e-07
+            },
+            {
+              "date": "2021-10-25",
+              "close_em": 20.12,
+              "pe_ttm": 10.9476258,
+              "eps_implied": 1.8378414066728512,
+              "strict_lt_pubDate": "2021-10-21",
+              "epsTTM_if_strict_next_day": 1.837841,
+              "rel_err_strict": 2.2127749417496865e-07,
+              "pubDate_le_used": "2021-10-21",
+              "epsTTM_if_pubDate_le": 1.837841,
+              "rel_err_pubDate_le": 2.2127749417496865e-07
+            },
+            {
+              "date": "2021-10-26",
+              "close_em": 20.05,
+              "pe_ttm": 10.90953764,
+              "eps_implied": 1.837841406448459,
+              "strict_lt_pubDate": "2021-10-21",
+              "epsTTM_if_strict_next_day": 1.837841,
+              "rel_err_strict": 2.211553985842549e-07,
+              "pubDate_le_used": "2021-10-21",
+              "epsTTM_if_pubDate_le": 1.837841,
+              "rel_err_pubDate_le": 2.211553985842549e-07
+            }
+          ]
+        },
+        {
+          "announcement_pubDate": "2019-10-22",
+          "statDate": "2019-09-30",
+          "prev_epsTTM": 1.563678,
+          "new_epsTTM": 1.441983,
+          "rows": [
+            {
+              "date": "2019-10-17",
+              "close_em": 16.7,
+              "pe_ttm": 12.07042474,
+              "eps_implied": 1.3835470051570031,
+              "strict_lt_pubDate": "2019-08-08",
+              "epsTTM_if_strict_next_day": 1.563678,
+              "rel_err_strict": 0.1151969873867873,
+              "pubDate_le_used": "2019-08-08",
+              "epsTTM_if_pubDate_le": 1.563678,
+              "rel_err_pubDate_le": 0.1151969873867873
+            },
+            {
+              "date": "2019-10-18",
+              "close_em": 16.51,
+              "pe_ttm": 11.93309656,
+              "eps_implied": 1.3835470045002303,
+              "strict_lt_pubDate": "2019-08-08",
+              "epsTTM_if_strict_next_day": 1.563678,
+              "rel_err_strict": 0.11519698780680526,
+              "pubDate_le_used": "2019-08-08",
+              "epsTTM_if_pubDate_le": 1.563678,
+              "rel_err_pubDate_le": 0.11519698780680526
+            },
+            {
+              "date": "2019-10-21",
+              "close_em": 16.89,
+              "pe_ttm": 12.20775293,
+              "eps_implied": 1.3835470046656655,
+              "strict_lt_pubDate": "2019-08-08",
+              "epsTTM_if_strict_next_day": 1.563678,
+              "rel_err_strict": 0.11519698770100649,
+              "pubDate_le_used": "2019-08-08",
+              "epsTTM_if_pubDate_le": 1.563678,
+              "rel_err_pubDate_le": 0.11519698770100649
+            },
+            {
+              "date": "2019-10-22",
+              "close_em": 16.42,
+              "pe_ttm": 11.38709848,
+              "eps_implied": 1.4419827868213888,
+              "strict_lt_pubDate": "2019-08-08",
+              "epsTTM_if_strict_next_day": 1.563678,
+              "rel_err_strict": 0.07782626165912106,
+              "pubDate_le_used": "2019-10-22",
+              "epsTTM_if_pubDate_le": 1.441983,
+              "rel_err_pubDate_le": 1.4783711819630654e-07
+            },
+            {
+              "date": "2019-10-23",
+              "close_em": 16.45,
+              "pe_ttm": 11.40790317,
+              "eps_implied": 1.4419827863949162,
+              "strict_lt_pubDate": "2019-10-22",
+              "epsTTM_if_strict_next_day": 1.441983,
+              "rel_err_strict": 1.4813287247009792e-07,
+              "pubDate_le_used": "2019-10-22",
+              "epsTTM_if_pubDate_le": 1.441983,
+              "rel_err_pubDate_le": 1.4813287247009792e-07
+            },
+            {
+              "date": "2019-10-24",
+              "close_em": 16.87,
+              "pe_ttm": 11.69916878,
+              "eps_implied": 1.4419827867463246,
+              "strict_lt_pubDate": "2019-10-22",
+              "epsTTM_if_strict_next_day": 1.441983,
+              "rel_err_strict": 1.478891744113218e-07,
+              "pubDate_le_used": "2019-10-22",
+              "epsTTM_if_pubDate_le": 1.441983,
+              "rel_err_pubDate_le": 1.478891744113218e-07
+            },
+            {
+              "date": "2019-10-25",
+              "close_em": 16.88,
+              "pe_ttm": 11.70610368,
+              "eps_implied": 1.4419827861972259,
+              "strict_lt_pubDate": "2019-10-22",
+              "epsTTM_if_strict_next_day": 1.441983,
+              "rel_err_strict": 1.482699686137887e-07,
+              "pubDate_le_used": "2019-10-22",
+              "epsTTM_if_pubDate_le": 1.441983,
+              "rel_err_pubDate_le": 1.482699686137887e-07
+            }
+          ]
+        }
+      ],
+      "express_report_example": {
+        "ex_pub": "2020-01-14",
+        "ex_stat": "2019-12-31",
+        "formal_pubDate_of_same_statDate": "2020-02-14",
+        "note": "业绩快报公告日后东财隐含 EPS 即切换到新水平，早于正式年报 pubDate；说明东财 PE 分母跟踪业绩快报等提前披露。",
+        "rows": [
+          {
+            "date": "2020-01-09",
+            "close_em": 16.79,
+            "pe_ttm": 11.64368962,
+            "eps_implied": 1.4419827862089645,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 1.4826182801151808e-07,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 1.4826182801151808e-07
+          },
+          {
+            "date": "2020-01-10",
+            "close_em": 16.69,
+            "pe_ttm": 11.57434066,
+            "eps_implied": 1.4419827867758646,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 1.4786868878419527e-07,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 1.4786868878419527e-07
+          },
+          {
+            "date": "2020-01-13",
+            "close_em": 16.99,
+            "pe_ttm": 11.78238753,
+            "eps_implied": 1.4419827863190304,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 1.4818549843180107e-07,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 1.4818549843180107e-07
+          },
+          {
+            "date": "2020-01-14",
+            "close_em": 16.76,
+            "pe_ttm": 11.53549172,
+            "eps_implied": 1.4529072888103987,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 0.00757587905710306,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 0.00757587905710306
+          },
+          {
+            "date": "2020-01-15",
+            "close_em": 16.52,
+            "pe_ttm": 11.37030568,
+            "eps_implied": 1.4529072889445835,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 0.0075758791501588625,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 0.0075758791501588625
+          },
+          {
+            "date": "2020-01-16",
+            "close_em": 16.33,
+            "pe_ttm": 11.2395334,
+            "eps_implied": 1.4529072888381647,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 0.007575879076358496,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 0.007575879076358496
+          },
+          {
+            "date": "2020-01-17",
+            "close_em": 16.39,
+            "pe_ttm": 11.28082991,
+            "eps_implied": 1.452907288804251,
+            "strict_lt_pubDate": "2019-10-22",
+            "epsTTM_if_strict_next_day": 1.441983,
+            "rel_err_strict": 0.00757587905283966,
+            "pubDate_le_used": "2019-10-22",
+            "epsTTM_if_pubDate_le": 1.441983,
+            "rel_err_pubDate_le": 0.00757587905283966
+          }
+        ]
+      }
+    }
+  ],
+  "aggregate_main5_non_000001": {
+    "total_calm_days": 9294,
+    "weighted_calm_implied_eps_unchanged_within_0.01pct_share": 0.9983860555196902,
+    "total_profit_jump_gt_1pct_days": 144,
+    "total_profit_jump_days_with_disclosure_within_7d": 144,
+    "weighted_profit_jump_near_disclosure_share": 1.0,
+    "all_5_stocks_close_diff_gt_0.001_total_rows": 1,
+    "all_5_stocks_close_matched_total_rows": 10896
+  },
+  "data_quality_share_count_distortion": {
+    "byd_case": {
+      "window_jump_up_2025_06_10": [
+        {
+          "date": "2025-06-06",
+          "close_em": 359.96,
+          "pe_ttm": 24.39627609,
+          "total_mcap": 1093942145165.8,
+          "shares_em": 3039065855.0000005,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        },
+        {
+          "date": "2025-06-09",
+          "close_em": 348.14,
+          "pe_ttm": 23.59517602,
+          "total_mcap": 1058020386759.7,
+          "shares_em": 3039065855.0,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        },
+        {
+          "date": "2025-06-10",
+          "close_em": 353.13,
+          "pe_ttm": 43.27181251,
+          "total_mcap": 1940331353376.15,
+          "shares_em": 5494665855.0,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        },
+        {
+          "date": "2025-06-11",
+          "close_em": 361.99,
+          "pe_ttm": 44.35749841,
+          "total_mcap": 1989014092851.45,
+          "shares_em": 5494665855.0,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        },
+        {
+          "date": "2025-06-12",
+          "close_em": 353.24,
+          "pe_ttm": 43.28529168,
+          "total_mcap": 1940935766620.2,
+          "shares_em": 5494665855.0,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        }
+      ],
+      "window_revert_2025_07_29": [
+        {
+          "date": "2025-07-28",
+          "close_em": 337.0,
+          "pe_ttm": 41.29527601,
+          "total_mcap": 1851702393135.0,
+          "shares_em": 5494665855.0,
+          "adj_factor": 0.3281767284609451,
+          "ex_div": false
+        },
+        {
+          "date": "2025-07-29",
+          "close_em": 111.42,
+          "pe_ttm": 22.65445951,
+          "total_mcap": 1015838152692.3,
+          "shares_em": 9117197565.0,
+          "adj_factor": 0.9962785862785565,
+          "ex_div": true
+        },
+        {
+          "date": "2025-07-30",
+          "close_em": 108.7,
+          "pe_ttm": 22.10141581,
+          "total_mcap": 991039375315.5,
+          "shares_em": 9117197565.0,
+          "adj_factor": 0.9962785862785565,
+          "ex_div": false
+        }
+      ],
+      "summary": "比亚迪总股本字段在 2025-06-10 从 30.39 亿股突变为 54.95 亿股（当天非除权除息、股价仅 +1.43%、利润 TTM 未变），PE(TTM) 从 23.60 倍虚高至 43.27 倍并维持 35 个交易日；2025-07-29 除权日股本字段跳到 91.17 亿股，PE(TTM) 从 41.30 倍骤降至 22.65 倍（当天真实复权涨幅 +0.37%）。属于东财估值接口 totalShare 字段提前错记/不同步修正的失真段。"
+    },
+    "market_continuity": {
+      "n_non_exdiv_day_pairs": 5154645,
+      "non_exdiv_pe_jump_gt10pct_vs_adjprice_count": 40254,
+      "non_exdiv_pe_jump_gt10pct_vs_adjprice_share": 0.007809267175528092,
+      "n_exdiv_day_pairs": 12747,
+      "exdiv_pe_jump_gt10pct_vs_adjprice_count": 104,
+      "exdiv_pe_jump_gt10pct_vs_adjprice_share": 0.008158782458617715,
+      "all_in_market_rows_near_share_shift_20_share": 0.008737854803087409,
+      "definition_near_share_shift_20": "log((总市值/收盘价)/复权因子) 相对前/后 20 个交易日滚动中位数偏离超过 ±15% 的股票日，前后各扩 20 个交易日内视为股本剧变/股本错记过渡窗口"
+    },
+    "signal_share_transition_window_coverage": {
+      "H2_H45": {
+        "n_executed_post2018": 2935,
+        "n_missing_pe_delisted": 172,
+        "n_near_share_shift_20_all": 16,
+        "share_near_share_shift_20_all": 0.00579080709373869,
+        "n_near_share_shift_20_among_pe_available": 16
+      },
+      "H2_H60": {
+        "n_executed_post2018": 2817,
+        "n_missing_pe_delisted": 166,
+        "n_near_share_shift_20_all": 16,
+        "share_near_share_shift_20_all": 0.006035458317615994,
+        "n_near_share_shift_20_among_pe_available": 16
+      },
+      "H3-MR-L_H45": {
+        "n_executed_post2018": 46,
+        "n_missing_pe_delisted": 2,
+        "n_near_share_shift_20_all": 0,
+        "share_near_share_shift_20_all": 0.0,
+        "n_near_share_shift_20_among_pe_available": 0
+      },
+      "H3-MR-L_H60": {
+        "n_executed_post2018": 46,
+        "n_missing_pe_delisted": 2,
+        "n_near_share_shift_20_all": 0,
+        "share_near_share_shift_20_all": 0.0,
+        "n_near_share_shift_20_among_pe_available": 0
+      }
+    }
+  },
+  "verdict_on_pe_usability": {
+    "no_future_financial_report_leakage_evidence": true,
+    "caveats": [
+      "东财 PE(TTM) 是点时快照（PIT 分母干净、随公告和业绩快报切换），但因包含业绩快报提前切换与个别股票总股本字段临时错记，不能指望它与 baostock 单季 epsTTM 在所有日子 100% 相等。",
+      "公司行动（大比例送转/增发）前后存在东财总股本字段错记平台段（比亚迪实例 PE 虚高约 80% 持续 35 个交易日），会扭曲 PE 截面排序；主分析严格按事先规则不剔除救结果，另做事后数据质量描述性敏感性披露。",
+      "退市股完全缺失导致幸存者偏差；2018-01-02 前无数据；亏损股 PE<0 需事先规定处理。"
+    ]
+  }
+}

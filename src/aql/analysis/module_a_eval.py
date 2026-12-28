@@ -111,6 +111,7 @@ def load_panel_compact(path: str | Path) -> pd.DataFrame:
         "limit_up_close",
         "pct_chg",
         "prev_close",
+        "delist_period",
     ]
     cols = [c for c in want if c in names]
     df = pd.read_parquet(path, columns=cols)
@@ -155,12 +156,14 @@ def prepare_daily(
     out["date"] = pd.to_datetime(out["date"]).astype("datetime64[ns]")
     for col, default in (
         ("is_st", False),
+        ("delist_period", False),
         ("tradestatus", 1),
         ("is_main_board", True),
         ("flags_ok", True),
     ):
         if col not in out.columns:
             out[col] = default
+    out["delist_period"] = out["delist_period"].fillna(False).astype(bool)
     if "ipo_date" not in out.columns:
         out["ipo_date"] = pd.NaT
     if "flags_ok" not in panel.columns:
@@ -216,6 +219,7 @@ def prepare_daily(
         "daily_count",
         "is_main_board",
         "is_st",
+        "delist_period",
         "flags_ok",
         "tradestatus",
         "close",
@@ -229,6 +233,7 @@ def prepare_daily(
     wp["eligible_base"] = (
         wp["is_main_board"].fillna(True).astype(bool)
         & ~wp["is_st"].fillna(False).astype(bool)
+        & ~wp["delist_period"].fillna(False).astype(bool)
         & wp["flags_ok"].astype(bool)
         & (pd.to_numeric(wp["tradestatus"], errors="coerce").fillna(0) == 1)
         & (wp["listed_days"] >= p.min_listed_days)
@@ -253,6 +258,7 @@ def prepare_daily(
         "eligible": int(wp["eligible_base"].sum()),
         "codes_with_eligible_weeks": int(wp.loc[wp["eligible_base"], "code"].nunique()),
         "excluded_st": int(wp["is_st"].fillna(False).astype(bool).sum()),
+        "excluded_delist_period": int(wp["delist_period"].fillna(False).astype(bool).sum()),
         "excluded_flags_missing": int((~wp["flags_ok"].fillna(False).astype(bool)).sum()),
         "excluded_listed_lt_365": int((wp["listed_days"] < p.min_listed_days).sum()),
         "excluded_float_shares_missing": int((wp["float_shares"].isna() | (wp["float_shares"] <= 0)).sum()),
@@ -264,7 +270,7 @@ def prepare_daily(
     wp["week_idx"] = wp["date"].map(week_to_idx).astype("int32")
     iso_w = wp["date"].dt.isocalendar()
     wp["week_id"] = [f"{y}-W{w:02d}" for y, w in zip(iso_w.year.to_numpy(), iso_w.week.to_numpy())]
-    wp = wp.drop(columns=[c for c in ("is_main_board", "is_st", "flags_ok", "tradestatus", "close", "daily_count") if c in wp.columns])
+    wp = wp.drop(columns=[c for c in ("is_main_board", "is_st", "delist_period", "flags_ok", "tradestatus", "close", "daily_count") if c in wp.columns])
     wp = wp.sort_values(["date", "code"]).reset_index(drop=True)
     wp["wp_id"] = np.arange(len(wp), dtype="int64")
     wp.attrs["funnel"] = funnel
@@ -281,11 +287,14 @@ def build_code_arrays(daily: pd.DataFrame) -> dict[str, dict[str, np.ndarray]]:
         "open",
         "close",
         "adj_open",
+        "adj_high",
         "adj_low",
         "adj_close",
         "is_st",
+        "delist_period",
         "flags_ok",
         "tradestatus",
+        "ex_div",
         "limit_up_open",
         "one_word_board",
         "limit_down_close",
@@ -296,7 +305,7 @@ def build_code_arrays(daily: pd.DataFrame) -> dict[str, dict[str, np.ndarray]]:
         d: dict[str, np.ndarray] = {}
         for c in present:
             arr = g[c].to_numpy()
-            if c in ("is_st", "flags_ok", "limit_up_open", "one_word_board", "limit_down_close"):
+            if c in ("is_st", "delist_period", "flags_ok", "ex_div", "limit_up_open", "one_word_board", "limit_down_close"):
                 arr = arr.astype(bool)
             elif c == "cal_idx":
                 arr = arr.astype(np.int32)
@@ -361,10 +370,13 @@ def stock_forward_net(
     has_e = e < n
     e_safe = np.where(has_e, e, 0)
     entry_cal = c + 1
+    dp_arr = arr.get("delist_period")
+    dp_ok = ~dp_arr[e_safe] if dp_arr is not None else True
     entry_ok = (
         has_e
         & (c[e_safe] == entry_cal)
         & ~arr["is_st"][e_safe]
+        & dp_ok
         & ~arr["limit_up_open"][e_safe]
         & ~arr["one_word_board"][e_safe]
         & arr["flags_ok"][e_safe]
@@ -441,6 +453,9 @@ def simulate_trade(
         return {"status": "ST_UNKNOWN"}
     if bool(arr["is_st"][epos]):
         return {"status": "ST_ENTRY"}
+    dp_arr = arr.get("delist_period")
+    if dp_arr is not None and bool(dp_arr[epos]):
+        return {"status": "DELIST_PERIOD_ENTRY"}
     if bool(arr["limit_up_open"][epos]):
         return {"status": "ONE_WORD_BOARD" if bool(arr["one_word_board"][epos]) else "LIMIT_UP_OPEN"}
     raw_open = float(arr["open"][epos])
@@ -495,6 +510,7 @@ def simulate_trade(
     mae_slice = arr["adj_low"][epos : x + 1]
     mae = float(np.nanmin(mae_slice) / adj_open - 1.0) if len(mae_slice) else float("nan")
     st_during = bool(np.any(arr["is_st"][epos : x + 1])) if len(mae_slice) else False
+    delist_during = bool(np.any(dp_arr[epos : x + 1])) if dp_arr is not None and len(mae_slice) else False
     if delisted:
         exit_reason = "DELISTED_EXIT"
     elif exit_cal > target_cal:
@@ -527,6 +543,7 @@ def simulate_trade(
         "limit_down_defer_days": limit_down_days,
         "mae": mae,
         "st_during_hold": st_during,
+        "delist_period_during_hold": delist_during,
         "delisted": delisted,
     }
 
@@ -611,6 +628,8 @@ class Context:
         missing = {c: int(d[c].isna().sum()) for c in key_cols}
         dup = int(d.duplicated(subset=["code", "date"]).sum()) if n_rows else 0
         st_rows = int(d["is_st"].astype(bool).sum()) if "is_st" in d.columns else 0
+        dp_rows = int(d["delist_period"].fillna(False).astype(bool).sum()) if "delist_period" in d.columns else 0
+        dp_codes = int(d.loc[d["delist_period"].fillna(False).astype(bool), "code"].nunique()) if ("delist_period" in d.columns and dp_rows) else 0
         last_by_code = d.groupby("code", observed=True)["date"].max()
         stale = int((last_by_code < pd.Timestamp(dmax) - pd.Timedelta(days=30)).sum())
         return {
@@ -623,6 +642,8 @@ class Context:
             "flags_missing_rows": int((~flags_ok).sum()),
             "is_st_rows": st_rows,
             "is_st_row_ratio": float(st_rows / n_rows) if n_rows else None,
+            "delist_period_rows": dp_rows,
+            "delist_period_codes": dp_codes,
             "ex_div_rows": int(d["ex_div"].astype(bool).sum()) if "ex_div" in d.columns else None,
             "limit_flag_counts": {
                 "limit_up_open": int(d["limit_up_open"].astype(bool).sum()) if "limit_up_open" in d.columns else None,
@@ -1098,6 +1119,7 @@ def execute_signals(
                     "exit_deferred_days": 0,
                     "limit_down_defer_days": 0,
                     "st_during_hold": False,
+                    "delist_period_during_hold": False,
                     "delisted": False,
                     "pnl": float("nan"),
                     "holding_days": h,
@@ -1423,6 +1445,7 @@ def summarize_events(
         "mae": mae_stats,
         "exit_reason_counts": {str(k): int(v) for k, v in exit_counts.items()},
         "st_during_hold_rate": float(df["st_during_hold"].mean()) if "st_during_hold" in df.columns else None,
+        "delist_period_during_hold_rate": float(df["delist_period_during_hold"].mean()) if "delist_period_during_hold" in df.columns else None,
         "delisted_rate": float(df["delisted"].mean()) if "delisted" in df.columns else None,
         "exit_deferred_rate": float((df["exit_deferred_days"] > 0).mean()) if "exit_deferred_days" in df.columns else None,
         "limit_down_defer_rate": float((df["limit_down_defer_days"] > 0).mean()) if "limit_down_defer_days" in df.columns else None,
@@ -1434,8 +1457,10 @@ def summarize_events(
         ld_m = df["limit_down_defer_days"].fillna(0) > 0 if "limit_down_defer_days" in df.columns else pd.Series(False, index=df.index)
         def_m = df["exit_deferred_days"].fillna(0) > 0 if "exit_deferred_days" in df.columns else pd.Series(False, index=df.index)
         del_m = df["delisted"].fillna(False).astype(bool) if "delisted" in df.columns else pd.Series(False, index=df.index)
+        dp_m = df["delist_period_during_hold"].fillna(False).astype(bool) if "delist_period_during_hold" in df.columns else pd.Series(False, index=df.index)
         risk["st_or_limit_down_or_delisted_rate"] = float((st_m | ld_m | del_m).mean())
         risk["st_or_deferred_or_delisted_rate"] = float((st_m | def_m | del_m).mean())
+        risk["st_or_limit_down_delisted_delistperiod_rate"] = float((st_m | ld_m | del_m | dp_m).mean())
     return {
         "variant": variant,
         "h": h,
@@ -1853,6 +1878,7 @@ def simulate_portfolio(
                 "exit_deferred_days": res["exit_deferred_days"],
                 "limit_down_defer_days": res["limit_down_defer_days"],
                 "st_during_hold": res["st_during_hold"],
+                "delist_period_during_hold": res.get("delist_period_during_hold", False),
                 "delisted": res["delisted"],
             }
             max_concurrent = max(max_concurrent, len(positions))
@@ -1879,6 +1905,7 @@ def simulate_portfolio(
                         "limit_down_defer_days": pos["limit_down_defer_days"],
                         "mae": pos["mae"],
                         "st_during_hold": pos["st_during_hold"],
+                        "delist_period_during_hold": pos.get("delist_period_during_hold", False),
                         "delisted": pos["delisted"],
                     }
                 )
@@ -2018,6 +2045,7 @@ def simulate_portfolio(
             "max_loss": float(min(t["pnl"] / t["entry_amount"] for t in trades)) if trades else None,
             "exit_reason_counts": dict(Counter(t["exit_reason"] for t in trades)),
             "st_during_hold_rate": float(np.mean([t["st_during_hold"] for t in trades])) if trades else None,
+            "delist_period_during_hold_rate": float(np.mean([t.get("delist_period_during_hold", False) for t in trades])) if trades else None,
             "delisted_rate": float(np.mean([t["delisted"] for t in trades])) if trades else None,
             "exit_deferred_rate": float(np.mean([t["exit_deferred_days"] > 0 for t in trades])) if trades else None,
             "limit_down_defer_rate": float(np.mean([t["limit_down_defer_days"] > 0 for t in trades])) if trades else None,
@@ -2169,6 +2197,39 @@ def data_quality_report(ctx: Context, panel: pd.DataFrame | None = None, manifes
         "end_2026": dmax >= pd.Timestamp("2026-12-01"),
         "delisted_included": delisted_with_data > 0,
     }
+    dp_rows = int(s.get("delist_period_rows", 0) or 0)
+    dp_codes = int(s.get("delist_period_codes", 0) or 0)
+    dp_row_ratio = float(dp_rows / n_rows) if n_rows else 0.0
+    caveats = (
+        [
+            f"special-treatment overlay applied: delist_period rows={dp_rows} ({dp_codes} codes) from special_treatment_v1; excluded from eligibility and entry",
+            "SZ name-derived ST flag vs baostock isST: 0 mismatches on 5.2M matched rows; SH ST/*ST still relies on baostock isST (SH historical name-change table not available at row level); SH delisting-period start verified by CNINFO announcements + 15/30 trading-day count",
+            "230 delisted codes use baostock turn-derived float shares (verified vs Sina shares on active codes, median ratio 1.0)",
+        ]
+        if dp_rows > 0
+        else [
+            "historical name series (ST/*ST/退 cross-check per SPEC v1.1 §3.2.4) is not available; baostock isST is the only ST flag",
+            "delisting-period (退市整理期) stocks whose name no longer carries ST are not flagged by baostock isST and can pass eligibility",
+            "230 delisted codes use baostock turn-derived float shares (verified vs Sina shares on active codes, median ratio 1.0)",
+        ]
+    )
+    notes = (
+        [
+            "amount proxied by volume*(high+low+close)/3; only used for ADV20 ranking (H3-L)",
+            "preclose/pct_chg derived from raw close; ex-div days excluded from limit flags",
+            "is_st from baostock daily isST; missing flags rows fail-closed (excluded from eligible pool)",
+            "delist_period from special_treatment_v1 overlay; excluded from eligibility and rejected at entry as DELIST_PERIOD_ENTRY",
+            "adj prices from Sina qfq factor; corporate-action cash ledger not built -> CA_coverage=0, NAV_account not published",
+        ]
+        if dp_rows > 0
+        else [
+            "amount proxied by volume*(high+low+close)/3; only used for ADV20 ranking (H3-L)",
+            "preclose/pct_chg derived from raw close; ex-div days excluded from limit flags",
+            "is_st from baostock daily isST; missing flags rows fail-closed (excluded from eligible pool)",
+            "adj prices from Sina qfq factor; corporate-action cash ledger not built -> CA_coverage=0, NAV_account not published",
+            "historical name cross-check (ST/*ST/退) not available -> delisting-period stocks may remain eligible; see risk_special_review",
+        ]
+    )
     return {
         "n_rows": n_rows,
         "n_codes": n_codes,
@@ -2181,6 +2242,9 @@ def data_quality_report(ctx: Context, panel: pd.DataFrame | None = None, manifes
         "flags_missing_rows": s["flags_missing_rows"],
         "is_st_rows": s["is_st_rows"],
         "is_st_row_ratio": s["is_st_row_ratio"],
+        "delist_period_row_ratio": dp_row_ratio,
+        "delist_period_rows": dp_rows,
+        "delist_period_codes": dp_codes,
         "ex_div_rows": s["ex_div_rows"],
         "limit_flag_counts": s["limit_flag_counts"],
         "missing_counts": s["missing_counts"],
@@ -2192,18 +2256,8 @@ def data_quality_report(ctx: Context, panel: pd.DataFrame | None = None, manifes
         "codes_requested": codes_requested,
         "g0_checks": g0_checks,
         "g0_pass": bool(all(g0_checks.values())),
-        "g0_caveats": [
-            "historical name series (ST/*ST/退 cross-check per SPEC v1.1 §3.2.4) is not available; baostock isST is the only ST flag",
-            "delisting-period (退市整理期) stocks whose name no longer carries ST are not flagged by baostock isST and can pass eligibility",
-            "230 delisted codes use baostock turn-derived float shares (verified vs Sina shares on active codes, median ratio 1.0)",
-        ],
-        "notes": [
-            "amount proxied by volume*(high+low+close)/3; only used for ADV20 ranking (H3-L)",
-            "preclose/pct_chg derived from raw close; ex-div days excluded from limit flags",
-            "is_st from baostock daily isST; missing flags rows fail-closed (excluded from eligible pool)",
-            "adj prices from Sina qfq factor; corporate-action cash ledger not built -> CA_coverage=0, NAV_account not published",
-            "historical name cross-check (ST/*ST/退) not available -> delisting-period stocks may remain eligible; see risk_special_review",
-        ],
+        "g0_caveats": caveats,
+        "notes": notes,
     }
 
 
@@ -2385,6 +2439,8 @@ def evaluate_variant_gates(
                 "st_limit_down_delisted_union_rate": risk_sum,
                 "st_deferred_delisted_union_rate": (s60.get("risk") or {}).get("st_or_deferred_or_delisted_rate"),
                 "st_during_hold_rate": (s60.get("risk") or {}).get("st_during_hold_rate"),
+                "delist_period_during_hold_rate": (s60.get("risk") or {}).get("delist_period_during_hold_rate"),
+                "st_limit_down_delisted_delistperiod_union_rate": (s60.get("risk") or {}).get("st_or_limit_down_delisted_delistperiod_rate"),
                 "limit_down_defer_rate": (s60.get("risk") or {}).get("limit_down_defer_rate"),
                 "delisted_rate": (s60.get("risk") or {}).get("delisted_rate"),
             },
@@ -2551,6 +2607,8 @@ def _write_markdown(path: Path, report: dict[str, Any]) -> None:
     lines.append("")
     lines.append(f"- 股票数：{dq['n_codes']}；行数：{dq['n_rows']:,}；区间：{dq['date_start']} ~ {dq['date_end']}；交易日 {dq['n_cal_days']}；周 {dq['n_weeks']}")
     lines.append(f"- isST flags 覆盖率：{_fmt(dq['flags_ok_ratio'])}；ST 行占比：{_fmt(dq['is_st_row_ratio'])}；退市/停牌末 bar 提前股票：{dq['stale_codes_last_bar_before_end_30d']}；含退市股：{dq['delisted_codes_with_data']}")
+    if dq.get("delist_period_rows"):
+        lines.append(f"- 数据修复 overlay（special_treatment_v1）：退市整理期剔除 {dq['delist_period_rows']} 行 / {dq['delist_period_codes']} 只（start_date~last_bar 区间，15/30 交易日校验通过）")
     lines.append(f"- 重复 code-date：{dq['duplicate_code_date']}；G0：{'PASS' if dq['g0_pass'] else 'FAIL'}；检查项：{json.dumps(dq['g0_checks'], ensure_ascii=False)}")
     if dq.get("g0_caveats"):
         lines.append(f"- G0 caveats：{json.dumps(dq['g0_caveats'], ensure_ascii=False)}")
@@ -2799,11 +2857,26 @@ def run_all(
     p: EvalParams = EvalParams(),
     do_grid: bool = True,
     verbose: bool = True,
+    delist_period_path: str | None = None,
 ) -> dict[str, Any]:
     t0 = time.time()
     out_dir_p = Path(out_dir)
     out_dir_p.mkdir(parents=True, exist_ok=True)
     panel = load_panel_compact(panel_path)
+    overlay_meta = None
+    if delist_period_path:
+        from ..data.special_treatment import apply_delist_overlay, load_intervals
+
+        iv = load_intervals(delist_period_path)
+        panel, overlay_stats = apply_delist_overlay(panel, iv)
+        overlay_meta = {
+            "name": "special_treatment_v1",
+            "path": str(delist_period_path),
+            "sha256": _sha256_file(Path(delist_period_path)),
+            **overlay_stats,
+        }
+        if verbose:
+            print(f"delist_period overlay applied: {overlay_stats}", flush=True)
     ctx = Context(panel, p, verbose=verbose, assume_sorted=True)
     del panel
     dq = data_quality_report(ctx, manifest_path=Path(panel_path).parent / "manifest.json")
@@ -2920,9 +2993,24 @@ def run_all(
         ld_m = edf["limit_down_defer_days"].fillna(0) > 0
         def_m = edf["exit_deferred_days"].fillna(0) > 0
         del_m = edf["delisted"].fillna(False).astype(bool)
+        dp_m = edf["delist_period_during_hold"].fillna(False).astype(bool) if "delist_period_during_hold" in edf.columns else pd.Series(False, index=edf.index)
         union = st_m | ld_m | del_m
+        union_all = union | dp_m
         del_rows = edf[del_m][["code", "signal_date", "entry_date", "exit_date", "net", "exit_reason"]].copy()
         del_rows["out_date"] = [str(ctx.out_dates.get(str(c))) if ctx.out_dates.get(str(c)) is not None else None for c in del_rows["code"]]
+        if overlay_meta is not None:
+            dp_note = (
+                "special_treatment overlay applied ex ante: delist_period rows excluded from eligibility/entry and the 退市整理期 window of "
+                f"{overlay_meta.get('n_intervals')} delisted codes ({overlay_meta.get('rows_flagged')} stock-days) is removed. "
+                "Remaining ST/deferred/delisted risk belongs to stocks that entered before the delisting-period window; no post-hoc rule change."
+            )
+        else:
+            dp_note = (
+                "SPEC v1.4 G7 requires special explanation when ST+limit-down+delisted >5%. "
+                "baostock isST does not flag delisting-period (退市整理期) stocks whose name dropped ST, and historical daily names are unavailable; "
+                "these stocks were not excluded ex ante (no post-hoc rule change to rescue results). "
+                "Manual review recommended before any execution."
+            )
         risk_special[var] = {
             "h": p.h_main,
             "n_events": int(len(edf)),
@@ -2930,18 +3018,13 @@ def run_all(
             "limit_down_defer": int(ld_m.sum()),
             "exit_deferred": int(def_m.sum()),
             "delisted_exit": int(del_m.sum()),
+            "delist_period_during_hold": int(dp_m.sum()),
             "union_st_limit_down_delisted": int(union.sum()),
             "union_rate": float(union.mean()),
             "union_st_deferred_delisted_rate": float((st_m | def_m | del_m).mean()),
+            "union_st_limit_down_delisted_delistperiod_rate": float(union_all.mean()),
             "delisted_events": _jsonable(del_rows.to_dict("records")),
-            "note": (
-                "SPEC v1.4 G7 requires special explanation when ST+limit-down+delisted >5%. "
-                "baostock isST does not flag delisting-period (退市整理期) stocks whose name dropped ST, and historical daily names are unavailable; "
-                "these stocks were not excluded ex ante (no post-hoc rule change to rescue results). "
-                "Manual review recommended before any execution."
-                if union.mean() > 0.05
-                else "below 5% threshold"
-            ),
+            "note": dp_note if union.mean() > 0.05 or overlay_meta is not None else "below 5% threshold",
         }
     fee_assumptions = {
         "commission_rate": ctx.fee.commission_rate,
@@ -3009,6 +3092,8 @@ def run_all(
         "nav_account_published": False,
         "forward_plan_2027": "Freeze rules/params; 2027-01-01 onward forward record, >=24 months and >=5 independent trigger weeks or >=15 trades; no tuning; Implementation Validation vs Statistical Validation kept separate.",
     }
+    if overlay_meta is not None:
+        frozen_config["data_fix"] = overlay_meta
     frozen_config["params_hash"] = hashlib.sha256(json.dumps(frozen_config, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()
     (out_dir_p / "module_a_frozen_config.json").write_text(json.dumps(_jsonable(frozen_config), ensure_ascii=False, indent=2), encoding="utf-8")
     forward_plan = {
@@ -3045,7 +3130,11 @@ def run_all(
             "params_hash": frozen_config["params_hash"],
             "frozen_config_path": str(out_dir_p / "module_a_frozen_config.json"),
             "fee_assumptions": fee_assumptions,
-            "reproduce": f".venv/Scripts/python.exe -m aql.analysis.module_a_eval --panel {panel_path} --out {out_json} --out-dir {out_dir}",
+            "reproduce": (
+                f".venv/Scripts/python.exe -m aql.analysis.module_a_eval --panel {panel_path} --out {out_json} --out-dir {out_dir}"
+                + (f" --delist-period {delist_period_path}" if delist_period_path else "")
+            ),
+            "data_fix": overlay_meta,
             "cash_rate_source": "Shibor 1W (EM, full history) as 7-day MMF proxy (O-9 pending); annual mean=" + f"{ctx.cash_rate_annual:.4f}",
             "ca_coverage": 0.0,
             "nav_account_published": False,
@@ -3115,6 +3204,7 @@ def main() -> None:
     parser.add_argument("--h-confirm", type=int, default=45)
     parser.add_argument("--budget", type=float, default=10_000.0)
     parser.add_argument("--initial-cash", type=float, default=200_000.0)
+    parser.add_argument("--delist-period", default=None, help="optional special_treatment_intervals.parquet overlay (data fix v1)")
     args = parser.parse_args()
     p = EvalParams(
         n_boot=args.n_boot,
@@ -3124,7 +3214,7 @@ def main() -> None:
         budget=args.budget,
         initial_cash=args.initial_cash,
     )
-    run_all(panel_path=args.panel, out_json=args.out, out_dir=args.out_dir, p=p, do_grid=not args.no_grid)
+    run_all(panel_path=args.panel, out_json=args.out, out_dir=args.out_dir, p=p, do_grid=not args.no_grid, delist_period_path=args.delist_period)
 
 
 if __name__ == "__main__":

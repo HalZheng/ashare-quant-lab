@@ -1,0 +1,2070 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T15:17:05",
+    "study_version": "r2_multi_signal_v1",
+    "code_version": "aql.r2_multi_signal_combo.v1.0.0",
+    "spec": "SPEC-v1.6.md §5.3 / §5.4 / §6.1（买入沿用冻结信号；另立新信号/组合 = 探索 → 预注册）",
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.r2_multi_signal_combo --out-dir reports/r2_multi_signal_v1",
+    "runtime_seconds": 24.6,
+    "h": 60,
+    "P": 10000.0,
+    "initial_cash": 200000.0,
+    "max_positions": 20,
+    "params_hash": "c0ebc0e2f0595abf04e4acc2f4008b797e69e2cf4cfcc38d19470c78165e718e",
+    "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "ca_codes_cached": 254,
+    "ca_codes_failed": 0
+  },
+  "summary": {
+    "base": {
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "u": 0.0646060341901067,
+      "n_trades": 85,
+      "n_clusters_signal": 35,
+      "trades_per_year": 5.0
+    },
+    "n_combos": 7,
+    "n_combos_pass_8_lines": 1,
+    "pass_8_lines_keys": [
+      "C2_MRL_M"
+    ],
+    "n_combos_better_than_base": 0,
+    "better_keys": [],
+    "fidelity": {
+      "n_trades": 85,
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "n_clusters_signal": 35,
+      "recon_max_abs_diff": 2.9103830456733704e-11
+    }
+  },
+  "combos": [
+    {
+      "key": "BASE_H3MR_L",
+      "label": "基线：只做 H3-MR-L",
+      "members": [
+        "H3-MR-L"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 2.9103830456733704e-11,
+      "cagr_old": 0.04756749616367695,
+      "mdd_old": -0.08277018679673054,
+      "final_nav_old": 441469.1334195171,
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "final_nav": 1351829.609197618,
+      "cagr_excess_vs_main10": 0.01866507859570174,
+      "u": 0.0646060341901067,
+      "u_peak": 0.7400089999999999,
+      "calmar": 3.036142570393305,
+      "n_trades": 85,
+      "n_clusters": 35,
+      "n_clusters_signal": 35,
+      "n_signals": 85,
+      "trades_per_year": 5.0,
+      "clusters_per_year_signal": 2.0588235294117645,
+      "mean_net": 0.13974213184698808,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "mean_holding_days": 61.858823529411765,
+      "payoff": 2.6437492323711496,
+      "profit_factor": 5.105170931475323,
+      "dividends_net_total": 1143.0,
+      "exit_reasons": {
+        "EXIT_FIXED": 81,
+        "EXIT_DEFERRED": 4
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11866507859570175,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.12255912531104037,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6352941176470588,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.03908415887740402,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 5.0,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 35,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.6437492323711496,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.105170931475323,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "n_clusters"
+        ]
+      },
+      "skip_reasons": {},
+      "max_concurrent": 16
+    },
+    {
+      "key": "C1_MRL_A",
+      "label": "基线 + 最宽触发 H3-A",
+      "members": [
+        "H3-MR-L",
+        "H3-A"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 5.820766091346741e-11,
+      "cagr_old": 0.06111153111589851,
+      "mdd_old": -0.11041038638142919,
+      "final_nav_old": 549479.0730349526,
+      "cagr_nav": 0.12684887157631808,
+      "mdd_nav": -0.05941294830074284,
+      "final_nav": 1530575.5378347444,
+      "cagr_excess_vs_main10": 0.026848871576318073,
+      "u": 0.13771810378273522,
+      "u_peak": 0.894027,
+      "calmar": 2.1350374826413403,
+      "n_trades": 191,
+      "n_clusters": 81,
+      "n_clusters_signal": 83,
+      "n_signals": 221,
+      "trades_per_year": 11.235294117647058,
+      "clusters_per_year_signal": 4.882352941176471,
+      "mean_net": 0.11569419077905624,
+      "mean_E_hurdle": 0.09884718670692132,
+      "win_hurdle": 0.6073298429319371,
+      "mean_holding_days": 60.64921465968586,
+      "payoff": 2.3966379069724004,
+      "profit_factor": 4.539086945023485,
+      "dividends_net_total": 2997.58725,
+      "exit_reasons": {
+        "EXIT_FIXED": 186,
+        "EXIT_DEFERRED": 5
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12684887157631808,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.09884718670692132,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6073298429319371,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.05941294830074284,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 11.235294117647058,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 83,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.3966379069724004,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 4.539086945023485,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 6,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 22,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 4,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C2_MRL_M",
+      "label": "基线 + 中触发 H3-M",
+      "members": [
+        "H3-MR-L",
+        "H3-M"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 1.1641532182693481e-10,
+      "cagr_old": 0.05726238028202091,
+      "mdd_old": -0.10257871356677595,
+      "final_nav_old": 516490.2544850436,
+      "cagr_nav": 0.12298015869708911,
+      "mdd_nav": -0.06751934792482162,
+      "final_nav": 1443471.3634627138,
+      "cagr_excess_vs_main10": 0.02298015869708911,
+      "u": 0.11947940555286128,
+      "u_peak": 0.932032,
+      "calmar": 1.8214061965470918,
+      "n_trades": 163,
+      "n_clusters": 63,
+      "n_clusters_signal": 66,
+      "n_signals": 185,
+      "trades_per_year": 9.588235294117647,
+      "clusters_per_year_signal": 3.8823529411764706,
+      "mean_net": 0.11922669706941903,
+      "mean_E_hurdle": 0.10228906925755811,
+      "win_hurdle": 0.6134969325153374,
+      "mean_holding_days": 60.97546012269939,
+      "payoff": 2.2112315508410068,
+      "profit_factor": 4.4634118341049955,
+      "dividends_net_total": 2680.56,
+      "exit_reasons": {
+        "EXIT_FIXED": 158,
+        "EXIT_DEFERRED": 5
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12298015869708911,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.10228906925755811,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6134969325153374,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.06751934792482162,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 9.588235294117647,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 66,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.2112315508410068,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 4.4634118341049955,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 12,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 9
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C3_MRL_A_M",
+      "label": "三强并联：MR-L + A + M",
+      "members": [
+        "H3-MR-L",
+        "H3-A",
+        "H3-M"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 5.820766091346741e-11,
+      "cagr_old": 0.06155420672089429,
+      "mdd_old": -0.10923357905194386,
+      "final_nav_old": 553397.6383792687,
+      "cagr_nav": 0.12626466099838218,
+      "mdd_nav": -0.06751934792482162,
+      "final_nav": 1517112.2241449328,
+      "cagr_excess_vs_main10": 0.026264660998382178,
+      "u": 0.15525239294374393,
+      "u_peak": 0.942705,
+      "calmar": 1.8700515463948146,
+      "n_trades": 216,
+      "n_clusters": 93,
+      "n_clusters_signal": 101,
+      "n_signals": 267,
+      "trades_per_year": 12.705882352941176,
+      "clusters_per_year_signal": 5.9411764705882355,
+      "mean_net": 0.10500778792756725,
+      "mean_E_hurdle": 0.08818037023209399,
+      "win_hurdle": 0.6064814814814815,
+      "mean_holding_days": 60.5787037037037,
+      "payoff": 2.1220493181451827,
+      "profit_factor": 4.072040583467783,
+      "dividends_net_total": 3337.7872500000003,
+      "exit_reasons": {
+        "EXIT_FIXED": 210,
+        "EXIT_DEFERRED": 6
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12626466099838218,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.08818037023209399,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6064814814814815,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.06751934792482162,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 12.705882352941176,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 101,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.1220493181451827,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 4.072040583467783,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 6,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 32,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 15,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C4_L_only",
+      "label": "只并联带流动性过滤的 L 系列：L + M-L + MR-L",
+      "members": [
+        "H3-L",
+        "H3-M-L",
+        "H3-MR-L"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 0.0,
+      "cagr_old": 0.057686913475060164,
+      "mdd_old": -0.14312414901516046,
+      "final_nav_old": 520035.0229357898,
+      "cagr_nav": 0.1220995727404941,
+      "mdd_nav": -0.06435746710857437,
+      "final_nav": 1424307.7584316416,
+      "cagr_excess_vs_main10": 0.022099572740494094,
+      "u": 0.15274642992240545,
+      "u_peak": 0.978005,
+      "calmar": 1.8972091076006117,
+      "n_trades": 213,
+      "n_clusters": 93,
+      "n_clusters_signal": 102,
+      "n_signals": 251,
+      "trades_per_year": 12.529411764705882,
+      "clusters_per_year_signal": 6.0,
+      "mean_net": 0.095200051444684,
+      "mean_E_hurdle": 0.07831690068829382,
+      "win_hurdle": 0.5915492957746479,
+      "mean_holding_days": 60.779342723004696,
+      "payoff": 1.9600681078214357,
+      "profit_factor": 3.461938476152146,
+      "dividends_net_total": 2244.87,
+      "exit_reasons": {
+        "EXIT_FIXED": 207,
+        "EXIT_DEFERRED": 6
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.1220995727404941,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.07831690068829382,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5915492957746479,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.06435746710857437,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 12.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 102,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 1.9600681078214357,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.461938476152146,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 5,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 21,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 13,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C5_noR6",
+      "label": "全部 6 个非 R 变体",
+      "members": [
+        "H3-A",
+        "H3-L",
+        "H3-M",
+        "H3-M-L",
+        "H3-MR",
+        "H3-MR-L"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 1.1641532182693481e-10,
+      "cagr_old": 0.061021294663283765,
+      "mdd_old": -0.1628602582581946,
+      "final_nav_old": 548683.5111162974,
+      "cagr_nav": 0.12516372701056877,
+      "mdd_nav": -0.08053419325702671,
+      "final_nav": 1492043.2979636076,
+      "cagr_excess_vs_main10": 0.025163727010568765,
+      "u": 0.1757584083414161,
+      "u_peak": 1.020885,
+      "calmar": 1.554168756755356,
+      "n_trades": 247,
+      "n_clusters": 87,
+      "n_clusters_signal": 102,
+      "n_signals": 324,
+      "trades_per_year": 14.529411764705882,
+      "clusters_per_year_signal": 6.0,
+      "mean_net": 0.0911926022122238,
+      "mean_E_hurdle": 0.07438535974708663,
+      "win_hurdle": 0.5789473684210527,
+      "mean_holding_days": 60.506072874493924,
+      "payoff": 2.001405225563317,
+      "profit_factor": 3.3719327169816755,
+      "dividends_net_total": 3475.2690000000002,
+      "exit_reasons": {
+        "EXIT_FIXED": 241,
+        "EXIT_DEFERRED": 6
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12516372701056877,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.07438535974708663,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5789473684210527,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.08053419325702671,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 14.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 102,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.001405225563317,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.3719327169816755,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 5,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 40,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 32,
+        "OPEN_POSITION": 4
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C6_all7",
+      "label": "全部 7 个 H3 变体（含 R）",
+      "members": [
+        "H3-A",
+        "H3-L",
+        "H3-R",
+        "H3-M",
+        "H3-MR",
+        "H3-M-L",
+        "H3-MR-L"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 5.820766091346741e-11,
+      "cagr_old": 0.060167360364653755,
+      "mdd_old": -0.15717372850609157,
+      "final_nav_old": 541208.3637452645,
+      "cagr_nav": 0.12362875388191363,
+      "mdd_nav": -0.10609784526392585,
+      "final_nav": 1457741.2420191122,
+      "cagr_excess_vs_main10": 0.023628753881913628,
+      "u": 0.18350989839961201,
+      "u_peak": 1.020885,
+      "calmar": 1.165233408599189,
+      "n_trades": 259,
+      "n_clusters": 95,
+      "n_clusters_signal": 109,
+      "n_signals": 341,
+      "trades_per_year": 15.235294117647058,
+      "clusters_per_year_signal": 6.411764705882353,
+      "mean_net": 0.0850647419242628,
+      "mean_E_hurdle": 0.06826401262353353,
+      "win_hurdle": 0.5752895752895753,
+      "mean_holding_days": 60.48262548262548,
+      "payoff": 1.897312984566417,
+      "profit_factor": 3.117014188930542,
+      "dividends_net_total": 3679.7490000000007,
+      "exit_reasons": {
+        "EXIT_FIXED": 253,
+        "EXIT_DEFERRED": 6
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12362875388191363,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.06826401262353353,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5752895752895753,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.10609784526392585,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 15.235294117647058,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 109,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 1.897312984566417,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.117014188930542,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 4,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "mdd_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 46,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 31,
+        "OPEN_POSITION": 4
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "C7_noL3",
+      "label": "无流动性过滤三强（A+M+MR）",
+      "members": [
+        "H3-A",
+        "H3-M",
+        "H3-MR"
+      ],
+      "ca_coverage": 1.0,
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 5.820766091346741e-11,
+      "cagr_old": 0.05564672152820371,
+      "mdd_old": -0.11913354626916717,
+      "final_nav_old": 503206.72627559723,
+      "cagr_nav": 0.12112319927678628,
+      "mdd_nav": -0.057050995996176135,
+      "final_nav": 1403339.6692267575,
+      "cagr_excess_vs_main10": 0.02112319927678627,
+      "u": 0.13910664003394765,
+      "u_peak": 0.925995,
+      "calmar": 2.12306896946908,
+      "n_trades": 196,
+      "n_clusters": 92,
+      "n_clusters_signal": 101,
+      "n_signals": 229,
+      "trades_per_year": 11.529411764705882,
+      "clusters_per_year_signal": 5.9411764705882355,
+      "mean_net": 0.0946331326398571,
+      "mean_E_hurdle": 0.07787718025890474,
+      "win_hurdle": 0.5867346938775511,
+      "mean_holding_days": 60.32142857142857,
+      "payoff": 1.9902450545873003,
+      "profit_factor": 3.503952560893134,
+      "dividends_net_total": 2982.2872500000003,
+      "exit_reasons": {
+        "EXIT_FIXED": 191,
+        "EXIT_DEFERRED": 5
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12112319927678628,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.07787718025890474,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5867346938775511,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.057050995996176135,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 11.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 101,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 1.9902450545873003,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.503952560893134,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 5,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "SUPPRESSED_IN_POSITION": 21,
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 8,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    }
+  ],
+  "single_variants": [
+    {
+      "key": "H3-A",
+      "label": "H3-A",
+      "members": [
+        "H3-A"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 2.9103830456733704e-11,
+      "cagr_old": 0.05552778893815846,
+      "mdd_old": -0.10730531947785915,
+      "final_nav_old": 502241.71056839824,
+      "cagr_nav": 0.12204616434662574,
+      "mdd_nav": -0.04629834340821126,
+      "final_nav": 1423153.2046057929,
+      "cagr_excess_vs_main10": 0.022046164346625735,
+      "u": 0.1181493101357905,
+      "u_peak": 0.80455,
+      "calmar": 2.636080588684307,
+      "n_trades": 166,
+      "n_clusters": 79,
+      "n_clusters_signal": 80,
+      "n_signals": 171,
+      "trades_per_year": 9.764705882352942,
+      "clusters_per_year_signal": 4.705882352941177,
+      "mean_net": 0.10979514749759338,
+      "mean_E_hurdle": 0.09302473250428685,
+      "win_hurdle": 0.5963855421686747,
+      "mean_holding_days": 60.373493975903614,
+      "payoff": 2.314906887747195,
+      "profit_factor": 4.089668835020045,
+      "dividends_net_total": 2642.08725,
+      "exit_reasons": {
+        "EXIT_FIXED": 162,
+        "EXIT_DEFERRED": 4
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12204616434662574,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.09302473250428685,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5963855421686747,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.04629834340821126,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 9.764705882352942,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 80,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.314906887747195,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 4.089668835020045,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 5,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 1,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "H3-L",
+      "label": "H3-L",
+      "members": [
+        "H3-L"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 5.820766091346741e-11,
+      "cagr_old": 0.05760082710414771,
+      "mdd_old": -0.12574446669670558,
+      "final_nav_old": 519314.3728960176,
+      "cagr_nav": 0.12315472905621938,
+      "mdd_nav": -0.05899190793576181,
+      "final_nav": 1447299.134936971,
+      "cagr_excess_vs_main10": 0.023154729056219375,
+      "u": 0.13473037463627544,
+      "u_peak": 0.9063869999999999,
+      "calmar": 2.0876546184999905,
+      "n_trades": 187,
+      "n_clusters": 80,
+      "n_clusters_signal": 82,
+      "n_signals": 193,
+      "trades_per_year": 11.0,
+      "clusters_per_year_signal": 4.823529411764706,
+      "mean_net": 0.10618997385937863,
+      "mean_E_hurdle": 0.08927820915349627,
+      "win_hurdle": 0.6042780748663101,
+      "mean_holding_days": 60.88235294117647,
+      "payoff": 2.1997697369121867,
+      "profit_factor": 3.939886095962126,
+      "dividends_net_total": 2047.17825,
+      "exit_reasons": {
+        "EXIT_FIXED": 182,
+        "EXIT_DEFERRED": 5
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.12315472905621938,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.08927820915349627,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6042780748663101,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.05899190793576181,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 11.0,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 82,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.1997697369121867,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.939886095962126,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 6,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 2,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "H3-R",
+      "label": "H3-R",
+      "members": [
+        "H3-R"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 2.9103830456733704e-11,
+      "cagr_old": 0.053257035620121185,
+      "mdd_old": -0.12267299034073542,
+      "final_nav_old": 484147.67263580597,
+      "cagr_nav": 0.11923243507665138,
+      "mdd_nav": -0.0845495948341709,
+      "final_nav": 1363558.1222425704,
+      "cagr_excess_vs_main10": 0.019232435076651372,
+      "u": 0.12630911724054317,
+      "u_peak": 0.89088,
+      "calmar": 1.4102070543389917,
+      "n_trades": 179,
+      "n_clusters": 84,
+      "n_clusters_signal": 85,
+      "n_signals": 184,
+      "trades_per_year": 10.529411764705882,
+      "clusters_per_year_signal": 5.0,
+      "mean_net": 0.09432964838098051,
+      "mean_E_hurdle": 0.07756676818234613,
+      "win_hurdle": 0.5810055865921788,
+      "mean_holding_days": 60.3463687150838,
+      "payoff": 2.0312830713955528,
+      "profit_factor": 3.3157708959545054,
+      "dividends_net_total": 2718.5872500000005,
+      "exit_reasons": {
+        "EXIT_FIXED": 175,
+        "EXIT_DEFERRED": 4
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11923243507665138,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.07756676818234613,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.5810055865921788,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.0845495948341709,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 10.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 85,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.0312830713955528,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.3157708959545054,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 5,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "trades_per_year"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "win_hurdle",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 1,
+        "OPEN_POSITION": 3
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "H3-M",
+      "label": "H3-M",
+      "members": [
+        "H3-M"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 1.1641532182693481e-10,
+      "cagr_old": 0.04896534627754323,
+      "mdd_old": -0.10811895320782117,
+      "final_nav_old": 451613.6181219141,
+      "cagr_nav": 0.11631504871415,
+      "mdd_nav": -0.056107189218940645,
+      "final_nav": 1304253.0554254346,
+      "cagr_excess_vs_main10": 0.016315048714149988,
+      "u": 0.09743246447623667,
+      "u_peak": 0.8902680000000001,
+      "calmar": 2.0730863608274355,
+      "n_trades": 135,
+      "n_clusters": 63,
+      "n_clusters_signal": 65,
+      "n_signals": 142,
+      "trades_per_year": 7.9411764705882355,
+      "clusters_per_year_signal": 3.823529411764706,
+      "mean_net": 0.1029747685026742,
+      "mean_E_hurdle": 0.0861146861981475,
+      "win_hurdle": 0.6,
+      "mean_holding_days": 60.696296296296296,
+      "payoff": 1.9538426393735662,
+      "profit_factor": 3.658258558827103,
+      "dividends_net_total": 2136.06,
+      "exit_reasons": {
+        "EXIT_FIXED": 132,
+        "EXIT_DEFERRED": 3
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11631504871415,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.0861146861981475,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.056107189218940645,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 7.9411764705882355,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 65,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 1.9538426393735662,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.658258558827103,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 6
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "H3-MR",
+      "label": "H3-MR",
+      "members": [
+        "H3-MR"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 2.9103830456733704e-11,
+      "cagr_old": 0.04404847377633003,
+      "mdd_old": -0.07682124846102889,
+      "final_nav_old": 416872.27710134175,
+      "cagr_nav": 0.11508858087938334,
+      "mdd_nav": -0.029053864016374553,
+      "final_nav": 1280053.5006753465,
+      "cagr_excess_vs_main10": 0.015088580879383334,
+      "u": 0.05678164524733269,
+      "u_peak": 0.571719,
+      "calmar": 3.9612142747870034,
+      "n_trades": 77,
+      "n_clusters": 35,
+      "n_clusters_signal": 35,
+      "n_signals": 77,
+      "trades_per_year": 4.529411764705882,
+      "clusters_per_year_signal": 2.0588235294117645,
+      "mean_net": 0.13259585425221726,
+      "mean_E_hurdle": 0.11559368975005278,
+      "win_hurdle": 0.6233766233766234,
+      "mean_holding_days": 61.20779220779221,
+      "payoff": 2.2948356980462323,
+      "profit_factor": 4.501408484629148,
+      "dividends_net_total": 1134.3600000000001,
+      "exit_reasons": {
+        "EXIT_FIXED": 75,
+        "EXIT_DEFERRED": 2
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11508858087938334,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.11559368975005278,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6233766233766234,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.029053864016374553,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 4.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 35,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.2948356980462323,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 4.501408484629148,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "n_clusters"
+        ]
+      },
+      "skip_reasons": {},
+      "max_concurrent": 13
+    },
+    {
+      "key": "H3-M-L",
+      "label": "H3-M-L",
+      "members": [
+        "H3-M-L"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 0.0,
+      "cagr_old": 0.05150906573768688,
+      "mdd_old": -0.12735973427432978,
+      "final_nav_old": 470639.2188491132,
+      "cagr_nav": 0.11882082528467008,
+      "mdd_nav": -0.0622324215827057,
+      "final_nav": 1355039.746262947,
+      "cagr_excess_vs_main10": 0.01882082528467008,
+      "u": 0.10869173666343356,
+      "u_peak": 0.9568369999999999,
+      "calmar": 1.909307435944132,
+      "n_trades": 148,
+      "n_clusters": 63,
+      "n_clusters_signal": 66,
+      "n_signals": 157,
+      "trades_per_year": 8.705882352941176,
+      "clusters_per_year_signal": 3.8823529411764706,
+      "mean_net": 0.1031898174113218,
+      "mean_E_hurdle": 0.08622472732123174,
+      "win_hurdle": 0.6013513513513513,
+      "mean_holding_days": 61.07432432432432,
+      "payoff": 2.016625513910043,
+      "profit_factor": 3.5104221908804454,
+      "dividends_net_total": 1849.77,
+      "exit_reasons": {
+        "EXIT_FIXED": 143,
+        "EXIT_DEFERRED": 5
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11882082528467008,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.08622472732123174,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6013513513513513,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.0622324215827057,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 8.705882352941176,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 66,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.016625513910043,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 3.5104221908804454,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "trades_per_year"
+        ]
+      },
+      "skip_reasons": {
+        "LIMIT_UP_OPEN": 1,
+        "MAX_POSITIONS": 8
+      },
+      "max_concurrent": 20
+    },
+    {
+      "key": "H3-MR-L",
+      "label": "H3-MR-L",
+      "members": [
+        "H3-MR-L"
+      ],
+      "n_days": 4123,
+      "date_start": "2010-01-04",
+      "date_end": "2026-12-25",
+      "initial_cash": 200000.0,
+      "recon_max_abs_diff": 2.9103830456733704e-11,
+      "cagr_old": 0.04756749616367695,
+      "mdd_old": -0.08277018679673054,
+      "final_nav_old": 441469.1334195171,
+      "cagr_nav": 0.11866507859570175,
+      "mdd_nav": -0.03908415887740402,
+      "final_nav": 1351829.609197618,
+      "cagr_excess_vs_main10": 0.01866507859570174,
+      "u": 0.0646060341901067,
+      "u_peak": 0.7400089999999999,
+      "calmar": 3.036142570393305,
+      "n_trades": 85,
+      "n_clusters": 35,
+      "n_clusters_signal": 35,
+      "n_signals": 85,
+      "trades_per_year": 5.0,
+      "clusters_per_year_signal": 2.0588235294117645,
+      "mean_net": 0.13974213184698808,
+      "mean_E_hurdle": 0.12255912531104037,
+      "win_hurdle": 0.6352941176470588,
+      "mean_holding_days": 61.858823529411765,
+      "payoff": 2.6437492323711496,
+      "profit_factor": 5.105170931475323,
+      "dividends_net_total": 1143.0,
+      "exit_reasons": {
+        "EXIT_FIXED": 81,
+        "EXIT_DEFERRED": 4
+      },
+      "verdict": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.11866507859570175,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.12255912531104037,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6352941176470588,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.03908415887740402,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 5.0,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 35,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.6437492323711496,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 5.105170931475323,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "n_clusters"
+        ]
+      },
+      "skip_reasons": {},
+      "max_concurrent": 16
+    }
+  ],
+  "conclusions": [
+    "基线（只做 H3-MR-L）：年化 11.87%、回撤 -3.91%、一年 5.0 笔、利用率 u=6.5%、独立周 35。",
+    "预先声明的 7 个并联组合里：通过 8 项底线 1 个（C2_MRL_M）；同时『年化 + 平均 E_hurdle 都高于基线』的 0 个（无）。",
+    "年化最高的组合是 `C1_MRL_A`（基线 + 最宽触发 H3-A）：年化 12.68%、回撤 -5.94%、一年 11.2 笔（成交 191 笔 / 信号 221 笔）、平均 E_hurdle 9.88%、赢过门槛 60.73%、利用率 u=13.8%。",
+    "详见结果表；『通过 8 项底线』只是底线，不等于建议切换——切换需要：先看跳过原因是否正常、回撤是否留有余量，然后另写新预注册由用户拍板。"
+  ],
+  "limitations": [
+    "这是探索性研究，不是预注册验证；所有组合预先声明、全部报告，但仍属同一段 2010–2026 历史（in-sample），任何候选若要用必须先写新预注册。",
+    "组并 = 把同一族（超跌反弹小盘）多个广度触发变体的信号并进一个账户；各变体本身高度相关（同一批超跌行情里同时/先后触发），独立机会数不是简单相加，报告只看去重后的独立周数。",
+    "资金上限 20 仓 × 1 万、现金不足即顺延（先到先得按流通市值从小到大），组合变大后很多信号会被 MAX_POSITIONS / CASH_INSUFFICIENT 拦掉，跳过原因全量披露；被拦下的样本不进成交统计。",
+    "单变体参照行与 v16_baseline_recalc 报告对拍应为 0 差异；组合行沿用同一套 CA 账本（254 只全覆盖）与冻结费率。",
+    "回撤与年化按 v1.6 口径（闲置按主仓 10%/242 复利）；组合后若利用率变高，『闲置利息』这块会变少，年化是否真的改善要看它就是看这笔账。"
+  ]
+}

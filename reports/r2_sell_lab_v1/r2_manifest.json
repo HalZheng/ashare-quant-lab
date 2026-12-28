@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-12-28T14:29:13",
+  "study_version": "r2_sell_lab_v1",
+  "code_version": "aql.r2_sell_lab.v1.0.0",
+  "runtime_seconds": 45.3,
+  "files": {
+    "r2_sell_lab_report.json": "f6cf544795b4460b00723dd8147daa008b66726fc839d08cb9806a9cf272bf5e",
+    "r2_sell_lab_report.md": "fb2c8f97f07453931c50bc536b02e7879b9cc4cb9befba3e3aba1b588962e95c",
+    "r2_fullboard_check.json": "5836fc9fa4daa3f7b27d1b477800be458de2bb83b4cfbb9e5196bb7393f10cc6",
+    "r2_shadow_records.parquet": "ad281b93295a298ca57fd546f46235bfbf48f39299bfc6df51b7eb2dfe9dd130",
+    "r2_grid_450.parquet": "071bf620c98da66ab90bf480d9b8a1067934b8081a1cf8d7af9432c35c4e6f33"
+  },
+  "inputs": {
+    "panel": {
+      "path": "data/stocks/panel.parquet",
+      "sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db"
+    },
+    "events": {
+      "path": "reports/module_a_datacare_v1/module_a_events.parquet",
+      "sha256": "dd3c2d0f602c813086b282dd16b05a904bbc7620fc4c1a84a330d7e25cc4388b"
+    }
+  }
+}

@@ -1,0 +1,761 @@
+{
+  "meta": {
+    "generated_at": "2026-12-27T15:18:52",
+    "spec": "SPEC-v1.4.md §4.3 (exploratory extension, new SW universe)",
+    "study_version": "module_c_sw_v1",
+    "code_version": "aql.module_c_sw.v1.0.0",
+    "start": "2021-12-13",
+    "end": "2026-12-25",
+    "hs": [
+      45,
+      60
+    ],
+    "n_industries": 31,
+    "n_boot": 300,
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.module_c_sw --panel data/stocks/panel.parquet --sw-dir data/sw_industry --delist-period data/stocks/special_treatment/special_treatment_intervals.parquet --out-dir reports/module_c_sw_v1",
+    "data_sources": {
+      "sw_dir": "data\\sw_industry",
+      "sw_manifest": "data\\sw_industry\\sw_industry_manifest.json",
+      "panel_path": "data/stocks/panel.parquet",
+      "delist_period_path": "data/stocks/special_treatment/special_treatment_intervals.parquet",
+      "broad": "data\\index\\H00300.parquet",
+      "panel_sha256": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "delist_period_sha256": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "sw_manifest_sha256": "abec5b42bdc4637a8e0fa1cf16174e5e0e1682815b483582bbeffc6ab793cc4e"
+    },
+    "method": "pooled panel industry-week; two-way FE industry+year; cluster-robust SE by week; block bootstrap block=ceil(H/5) weeks; BH-FDR across 6 hypotheses",
+    "membership": {
+      "panel_codes": 3423,
+      "clean_symbols": 2416,
+      "clean_rows": 2732,
+      "fallback_current_component_symbols": 900,
+      "mapped_symbols_total": 3316,
+      "unmapped_panel_symbols": 107,
+      "l1_codes": 31
+    },
+    "breadth_stats": {
+      "weeks": 257,
+      "industries": 31,
+      "industry_weeks": 7967,
+      "weeks_with_os_valid": 257,
+      "weeks_with_rev_valid": 53,
+      "rows_os_valid": 7453,
+      "rows_rev_valid": 224,
+      "median_n_valid": 85.0,
+      "median_n_oversold": 1.0,
+      "pct_rows_rev_unstable": 0.9718840215890548,
+      "stock_weeks_used": 795940,
+      "overlay_rows": 2295,
+      "seconds": 15.9
+    },
+    "panel_stats": {
+      "n_obs_base": 7424,
+      "n_weeks_base": 242,
+      "n_industries_base": 31
+    }
+  },
+  "by_h": {
+    "45": {
+      "IDX-0": {
+        "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+        "n_obs": 7548,
+        "n_clusters": 246,
+        "r2": 0.0567408479288678,
+        "coefs": {
+          "D": {
+            "coef": 0.05402405938044926,
+            "se": 0.007591830611868303,
+            "t": 7.116078076872986,
+            "p": 1.1104450692300816e-12,
+            "ci_cluster": [
+              0.03914407138118739,
+              0.06890404737971113
+            ],
+            "ci_block_boot": [
+              0.027931829076436213,
+              0.08323538089156995
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D": 0.05402405938044926,
+        "se_D": 0.007591830611868303,
+        "t_D": 7.116078076872986,
+        "p_D": 1.1104450692300816e-12,
+        "ci_cluster_D": [
+          0.03914407138118739,
+          0.06890404737971113
+        ],
+        "ci_block_boot_D": [
+          0.027931829076436213,
+          0.08323538089156995
+        ],
+        "n_boot_D": 300,
+        "bh_q": 6.6626704153804894e-12
+      },
+      "IDX-V": {
+        "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+        "coef_D_high": -0.04867329684525509,
+        "se_D_high": 0.012835895573507847,
+        "t_D_high": -3.791967343962541,
+        "p_D_high": 0.00014945857096870796,
+        "coef_D_low": -0.020327744669590735,
+        "se_D_low": 0.011225269926822826,
+        "t_D_low": -1.8108913907733755,
+        "p_D_low": 0.07015766551725511,
+        "wald_joint": 17.772371258991118,
+        "p_joint": 0.00013828612779483724,
+        "ci_block_boot_D_high": [
+          -0.0859686374075543,
+          0.0060975227140412985
+        ],
+        "ci_block_boot_D_low": [
+          -0.0542268033778499,
+          -0.00020374459205943328
+        ],
+        "n_boot": 300,
+        "r2": 0.058583825181736215,
+        "n_obs": 7548,
+        "n_clusters": 246,
+        "bh_q": 0.0002765722555896745
+      },
+      "IDX-3": {
+        "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+        "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+        "n_obs": 7548,
+        "n_clusters": 246,
+        "r2": 0.05072561153748234,
+        "coefs": {
+          "D_resid": {
+            "coef": 0.041278618811150726,
+            "se": 0.010636048124340134,
+            "t": 3.881010910122379,
+            "p": 0.00010402317380830972,
+            "ci_cluster": [
+              0.020431964487444065,
+              0.062125273134857384
+            ],
+            "ci_block_boot": [
+              -0.000282374187215208,
+              0.07050086890132101
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_resid": 0.041278618811150726,
+        "se_D_resid": 0.010636048124340134,
+        "t_D_resid": 3.881010910122379,
+        "p_D_resid": 0.00010402317380830972,
+        "ci_cluster_D_resid": [
+          0.020431964487444065,
+          0.062125273134857384
+        ],
+        "ci_block_boot_D_resid": [
+          -0.000282374187215208,
+          0.07050086890132101
+        ],
+        "n_boot_D_resid": 300,
+        "bh_q": 0.0002765722555896745
+      },
+      "IDX-1": {
+        "formula": "ret_rel ~ D + OSRatio + D*OSRatio + regime + industry FE + year FE",
+        "status": "tested",
+        "n_obs": 7082,
+        "n_clusters": 246,
+        "r2": 0.05242652199247577,
+        "coefs": {
+          "D": {
+            "coef": 0.03858630897127566,
+            "se": 0.010242392192553407,
+            "t": 3.7673141435971678,
+            "p": 0.00016501330435958472,
+            "ci_cluster": [
+              0.01851122027387098,
+              0.05866139766868034
+            ],
+            "ci_block_boot": [
+              0.007998742557791405,
+              0.06310802633568487
+            ],
+            "n_boot": 300
+          },
+          "os_ratio": {
+            "coef": 0.0901919074230879,
+            "se": 0.041312260109915525,
+            "t": 2.1831753378566807,
+            "p": 0.029022900204048963,
+            "ci_cluster": [
+              0.00921987760765347,
+              0.17116393723852233
+            ],
+            "ci_block_boot": [
+              -0.0865833140813023,
+              0.22077293083971533
+            ],
+            "n_boot": 300
+          },
+          "D_x_OS": {
+            "coef": -0.0008558808713194366,
+            "se": 0.05099204156350752,
+            "t": -0.016784597068024595,
+            "p": 0.9866084579266405,
+            "ci_cluster": [
+              -0.10080028233579418,
+              0.0990885205931553
+            ],
+            "ci_block_boot": [
+              -0.1208486759023031,
+              0.1641975157590273
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_x_OS": -0.0008558808713194366,
+        "se_D_x_OS": 0.05099204156350752,
+        "t_D_x_OS": -0.016784597068024595,
+        "p_D_x_OS": 0.9866084579266405,
+        "ci_cluster_D_x_OS": [
+          -0.10080028233579418,
+          0.0990885205931553
+        ],
+        "ci_block_boot_D_x_OS": [
+          -0.1208486759023031,
+          0.1641975157590273
+        ],
+        "n_boot_D_x_OS": 300,
+        "coef_OSRatio": 0.0901919074230879,
+        "se_OSRatio": 0.041312260109915525,
+        "p_OSRatio": 0.029022900204048963,
+        "bh_q": 0.9866084579266405
+      },
+      "IDX-2": {
+        "formula": "ret_rel ~ D + RevRatio + D*RevRatio + regime + industry FE + year FE",
+        "status": "tested",
+        "n_obs": 210,
+        "n_clusters": 48,
+        "r2": 0.32274681860440113,
+        "coefs": {
+          "D": {
+            "coef": 0.05036954844757496,
+            "se": 0.017100935177603527,
+            "t": 2.945426546820792,
+            "p": 0.0032250971353715574,
+            "ci_cluster": [
+              0.01685171549947205,
+              0.08388738139567788
+            ],
+            "ci_block_boot": [
+              -0.002308501388438509,
+              0.09388209646928393
+            ],
+            "n_boot": 300
+          },
+          "rev_ratio": {
+            "coef": -0.020466438004680232,
+            "se": 0.014946787829108223,
+            "t": -1.3692867148901873,
+            "p": 0.17090966909714078,
+            "ci_cluster": [
+              -0.04976214214973235,
+              0.008829266140371883
+            ],
+            "ci_block_boot": [
+              -0.04837027731261206,
+              0.012025199724271761
+            ],
+            "n_boot": 300
+          },
+          "D_x_Rev": {
+            "coef": -0.005307996099052692,
+            "se": 0.023992655955149038,
+            "t": -0.22123420220651097,
+            "p": 0.8249100794744617,
+            "ci_cluster": [
+              -0.05233360177114481,
+              0.041717609573039424
+            ],
+            "ci_block_boot": [
+              -0.0545547241550613,
+              0.03999894142242889
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_x_Rev": -0.005307996099052692,
+        "se_D_x_Rev": 0.023992655955149038,
+        "t_D_x_Rev": -0.22123420220651097,
+        "p_D_x_Rev": 0.8249100794744617,
+        "ci_cluster_D_x_Rev": [
+          -0.05233360177114481,
+          0.041717609573039424
+        ],
+        "ci_block_boot_D_x_Rev": [
+          -0.0545547241550613,
+          0.03999894142242889
+        ],
+        "n_boot_D_x_Rev": 300,
+        "coef_RevRatio": -0.020466438004680232,
+        "se_RevRatio": 0.014946787829108223,
+        "p_RevRatio": 0.17090966909714078,
+        "bh_q": 0.9866084579266405
+      },
+      "IDX-2R": {
+        "formula": "ret_rel ~ D + OSRatio + RevRatio + D*OSRatio + D*RevRatio + Vol120 + regime + FE",
+        "status": "tested",
+        "prior": "IDX-2R not better than IDX-0 a priori",
+        "n_obs": 210,
+        "n_clusters": 48,
+        "r2": 0.35649896339090204,
+        "coefs_detail": {
+          "D": {
+            "coef": 0.07760787723394022,
+            "se": 0.03709138589576559,
+            "t": 2.092342342020713,
+            "p": 0.03640790257268156
+          },
+          "os_ratio": {
+            "coef": 0.2255912139757717,
+            "se": 0.05954374822368203,
+            "t": 3.7886633056474004,
+            "p": 0.00015146001778587603
+          },
+          "rev_ratio": {
+            "coef": -0.034183973144259236,
+            "se": 0.01666698857537003,
+            "t": -2.0509987745941864,
+            "p": 0.04026706608106201
+          },
+          "D_x_OS": {
+            "coef": -0.15830088323691177,
+            "se": 0.08546544460103098,
+            "t": -1.8522209060736832,
+            "p": 0.0639941079104771
+          },
+          "D_x_Rev": {
+            "coef": 5.493524213418671e-05,
+            "se": 0.026264509082046132,
+            "t": 0.002091615036952634,
+            "p": 0.9983311338717133
+          },
+          "vol120": {
+            "coef": 0.4046215539370259,
+            "se": 0.20148983604726495,
+            "t": 2.0081487080177625,
+            "p": 0.04462749163511681
+          },
+          "regime_bin": {
+            "coef": 0.004853384300080588,
+            "se": 0.011236982788212975,
+            "t": 0.4319116965429138,
+            "p": 0.6658055933813107
+          }
+        },
+        "coef_D_x_OS": -0.15830088323691177,
+        "se_D_x_OS": 0.08546544460103098,
+        "t_D_x_OS": -1.8522209060736832,
+        "p_D_x_OS": 0.0639941079104771,
+        "coef_D_x_Rev": 5.493524213418671e-05,
+        "se_D_x_Rev": 0.026264509082046132,
+        "t_D_x_Rev": 0.002091615036952634,
+        "p_D_x_Rev": 0.9983311338717133,
+        "wald_joint_interactions": 3.4307265686981174,
+        "p_joint": 0.17989835458394346,
+        "ci_block_boot_D_x_OS": [
+          -0.46900066287031356,
+          0.2382261438027933
+        ],
+        "ci_block_boot_D_x_Rev": [
+          -0.06097158191995695,
+          0.05247099135345206
+        ],
+        "n_boot": 300,
+        "bh_q": 0.2698475318759152
+      },
+      "effective_independent_tests": {
+        "n": 7548,
+        "eigenvalues": [
+          1.3072176336322345,
+          1.047753911414271,
+          0.9657909034547643,
+          0.6792375514987304
+        ],
+        "n_effective": 2
+      },
+      "n_obs_complete": 7548,
+      "n_weeks": 246,
+      "n_industries": 31,
+      "samples": {
+        "base_complete": 7548,
+        "os_valid": 7082,
+        "rev_valid": 210,
+        "both_valid": 210,
+        "n_weeks_base": 246,
+        "n_industries_base": 31
+      }
+    },
+    "60": {
+      "IDX-0": {
+        "formula": "ret_rel ~ D(RSI14W<30) + regime + industry FE + year FE",
+        "n_obs": 7424,
+        "n_clusters": 242,
+        "r2": 0.08029217621525897,
+        "coefs": {
+          "D": {
+            "coef": 0.07624177125937454,
+            "se": 0.009380660594725886,
+            "t": 8.127548213634352,
+            "p": 4.440892098500626e-16,
+            "ci_cluster": [
+              0.0578556764937118,
+              0.09462786602503727
+            ],
+            "ci_block_boot": [
+              0.04340761754020332,
+              0.10729123381752509
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D": 0.07624177125937454,
+        "se_D": 0.009380660594725886,
+        "t_D": 8.127548213634352,
+        "p_D": 4.440892098500626e-16,
+        "ci_cluster_D": [
+          0.0578556764937118,
+          0.09462786602503727
+        ],
+        "ci_block_boot_D": [
+          0.04340761754020332,
+          0.10729123381752509
+        ],
+        "n_boot_D": 300,
+        "bh_q": 2.6645352591003757e-15
+      },
+      "IDX-V": {
+        "formula": "ret_rel ~ D + D*vol_high + D*vol_low + vol120 + regime + FE",
+        "coef_D_high": -0.05161510764587871,
+        "se_D_high": 0.015042882118027838,
+        "t_D_high": -3.4311980404354583,
+        "p_D_high": 0.0006009217256326416,
+        "coef_D_low": -0.01808926844251372,
+        "se_D_low": 0.011494317916448891,
+        "t_D_low": -1.573757449028546,
+        "p_D_low": 0.11554353471978285,
+        "wald_joint": 14.667871230638402,
+        "p_joint": 0.0006529985721312842,
+        "ci_block_boot_D_high": [
+          -0.0904022208577393,
+          0.017574940482796966
+        ],
+        "ci_block_boot_D_low": [
+          -0.04938757474309731,
+          0.006774495475189984
+        ],
+        "n_boot": 300,
+        "r2": 0.08309852011740582,
+        "n_obs": 7424,
+        "n_clusters": 242,
+        "bh_q": 0.0013059971442625684
+      },
+      "IDX-3": {
+        "formula": "ret_rel ~ D_resid(RSI14W_resid<30) + regime + industry FE + year FE",
+        "prior": "residual momentum positive -> residual reversal negative (two-sided test)",
+        "n_obs": 7424,
+        "n_clusters": 242,
+        "r2": 0.06978185445378815,
+        "coefs": {
+          "D_resid": {
+            "coef": 0.054855743239590575,
+            "se": 0.01185753555568911,
+            "t": 4.626234767077837,
+            "p": 3.7237319472360753e-06,
+            "ci_cluster": [
+              0.03161497355043992,
+              0.07809651292874123
+            ],
+            "ci_block_boot": [
+              0.0006228789473497842,
+              0.0913068326502348
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_resid": 0.054855743239590575,
+        "se_D_resid": 0.01185753555568911,
+        "t_D_resid": 4.626234767077837,
+        "p_D_resid": 3.7237319472360753e-06,
+        "ci_cluster_D_resid": [
+          0.03161497355043992,
+          0.07809651292874123
+        ],
+        "ci_block_boot_D_resid": [
+          0.0006228789473497842,
+          0.0913068326502348
+        ],
+        "n_boot_D_resid": 300,
+        "bh_q": 1.1171195841708226e-05
+      },
+      "IDX-1": {
+        "formula": "ret_rel ~ D + OSRatio + D*OSRatio + regime + industry FE + year FE",
+        "status": "tested",
+        "n_obs": 6966,
+        "n_clusters": 242,
+        "r2": 0.07998855362332102,
+        "coefs": {
+          "D": {
+            "coef": 0.04580557867015411,
+            "se": 0.013298710492905987,
+            "t": 3.444362421047399,
+            "p": 0.000572407864387614,
+            "ci_cluster": [
+              0.019740106104058377,
+              0.07187105123624984
+            ],
+            "ci_block_boot": [
+              0.006557288281081553,
+              0.07933584070007008
+            ],
+            "n_boot": 300
+          },
+          "os_ratio": {
+            "coef": 0.19455853802016546,
+            "se": 0.04206112326019722,
+            "t": 4.625614413970674,
+            "p": 3.7348956081206808e-06,
+            "ci_cluster": [
+              0.11211873643017892,
+              0.27699833961015197
+            ],
+            "ci_block_boot": [
+              0.007604104361939763,
+              0.35798421118921897
+            ],
+            "n_boot": 300
+          },
+          "D_x_OS": {
+            "coef": -0.016531786912184876,
+            "se": 0.06010295350797833,
+            "t": -0.27505781242498134,
+            "p": 0.7832718226558582,
+            "ci_cluster": [
+              -0.1343335757878224,
+              0.10127000196345264
+            ],
+            "ci_block_boot": [
+              -0.1685642007207229,
+              0.18990279078242622
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_x_OS": -0.016531786912184876,
+        "se_D_x_OS": 0.06010295350797833,
+        "t_D_x_OS": -0.27505781242498134,
+        "p_D_x_OS": 0.7832718226558582,
+        "ci_cluster_D_x_OS": [
+          -0.1343335757878224,
+          0.10127000196345264
+        ],
+        "ci_block_boot_D_x_OS": [
+          -0.1685642007207229,
+          0.18990279078242622
+        ],
+        "n_boot_D_x_OS": 300,
+        "coef_OSRatio": 0.19455853802016546,
+        "se_OSRatio": 0.04206112326019722,
+        "p_OSRatio": 3.7348956081206808e-06,
+        "bh_q": 0.7832718226558582
+      },
+      "IDX-2": {
+        "formula": "ret_rel ~ D + RevRatio + D*RevRatio + regime + industry FE + year FE",
+        "status": "tested",
+        "n_obs": 210,
+        "n_clusters": 48,
+        "r2": 0.33698083285975977,
+        "coefs": {
+          "D": {
+            "coef": 0.06013563074392825,
+            "se": 0.01792452495864568,
+            "t": 3.354935814626571,
+            "p": 0.0007938340105808628,
+            "ci_cluster": [
+              0.025003561824982715,
+              0.09526769966287378
+            ],
+            "ci_block_boot": [
+              -0.0018696024353622345,
+              0.09838153357023016
+            ],
+            "n_boot": 300
+          },
+          "rev_ratio": {
+            "coef": -0.005682604863970903,
+            "se": 0.017247660159229218,
+            "t": -0.32947105935005,
+            "p": 0.7417996652540064,
+            "ci_cluster": [
+              -0.03948801877606017,
+              0.028122809048118362
+            ],
+            "ci_block_boot": [
+              -0.043872161396084644,
+              0.024144287343716396
+            ],
+            "n_boot": 300
+          },
+          "D_x_Rev": {
+            "coef": -0.011664481318966774,
+            "se": 0.029099576212768,
+            "t": -0.4008471200294923,
+            "p": 0.6885326845278679,
+            "ci_cluster": [
+              -0.06869965069599204,
+              0.0453706880580585
+            ],
+            "ci_block_boot": [
+              -0.08505508812639362,
+              0.04863307147940199
+            ],
+            "n_boot": 300
+          }
+        },
+        "pvals": {},
+        "coef_D_x_Rev": -0.011664481318966774,
+        "se_D_x_Rev": 0.029099576212768,
+        "t_D_x_Rev": -0.4008471200294923,
+        "p_D_x_Rev": 0.6885326845278679,
+        "ci_cluster_D_x_Rev": [
+          -0.06869965069599204,
+          0.0453706880580585
+        ],
+        "ci_block_boot_D_x_Rev": [
+          -0.08505508812639362,
+          0.04863307147940199
+        ],
+        "n_boot_D_x_Rev": 300,
+        "coef_RevRatio": -0.005682604863970903,
+        "se_RevRatio": 0.017247660159229218,
+        "p_RevRatio": 0.7417996652540064,
+        "bh_q": 0.7832718226558582
+      },
+      "IDX-2R": {
+        "formula": "ret_rel ~ D + OSRatio + RevRatio + D*OSRatio + D*RevRatio + Vol120 + regime + FE",
+        "status": "tested",
+        "prior": "IDX-2R not better than IDX-0 a priori",
+        "n_obs": 210,
+        "n_clusters": 48,
+        "r2": 0.37428949711324067,
+        "coefs_detail": {
+          "D": {
+            "coef": 0.07230185970772096,
+            "se": 0.036035958201022227,
+            "t": 2.0063809405148545,
+            "p": 0.04481562022844576
+          },
+          "os_ratio": {
+            "coef": 0.24914650991651469,
+            "se": 0.07494202802847114,
+            "t": 3.3245231877346813,
+            "p": 0.0008856986791501154
+          },
+          "rev_ratio": {
+            "coef": -0.019192551736817245,
+            "se": 0.021406800420690077,
+            "t": -0.8965633051012744,
+            "p": 0.3699519860741982
+          },
+          "D_x_OS": {
+            "coef": -0.11930121311721786,
+            "se": 0.10190803117924278,
+            "t": -1.1706752817879758,
+            "p": 0.2417293245053469
+          },
+          "D_x_Rev": {
+            "coef": -0.004319965866023481,
+            "se": 0.028274163211051345,
+            "t": -0.15278846039676827,
+            "p": 0.8785650981540905
+          },
+          "vol120": {
+            "coef": 0.41906703738125306,
+            "se": 0.1918643577771394,
+            "t": 2.1841838798846713,
+            "p": 0.02894873897305672
+          },
+          "regime_bin": {
+            "coef": 0.013357170134908669,
+            "se": 0.013570630872976842,
+            "t": 0.9842703894854854,
+            "p": 0.32498258444482575
+          }
+        },
+        "coef_D_x_OS": -0.11930121311721786,
+        "se_D_x_OS": 0.10190803117924278,
+        "t_D_x_OS": -1.1706752817879758,
+        "p_D_x_OS": 0.2417293245053469,
+        "coef_D_x_Rev": -0.004319965866023481,
+        "se_D_x_Rev": 0.028274163211051345,
+        "t_D_x_Rev": -0.15278846039676827,
+        "p_D_x_Rev": 0.8785650981540905,
+        "wald_joint_interactions": 1.4839658768616923,
+        "p_joint": 0.4761687653990039,
+        "ci_block_boot_D_x_OS": [
+          -0.5233717507795969,
+          0.15643692007310592
+        ],
+        "ci_block_boot_D_x_Rev": [
+          -0.08285256320540128,
+          0.03948062433861468
+        ],
+        "n_boot": 300,
+        "bh_q": 0.7142531480985058
+      },
+      "effective_independent_tests": {
+        "n": 7424,
+        "eigenvalues": [
+          1.3095035096592167,
+          1.0509932481173034,
+          0.9609218657470966,
+          0.6785813764763843
+        ],
+        "n_effective": 2
+      },
+      "n_obs_complete": 7424,
+      "n_weeks": 242,
+      "n_industries": 31,
+      "samples": {
+        "base_complete": 7424,
+        "os_valid": 6966,
+        "rev_valid": 210,
+        "both_valid": 210,
+        "n_weeks_base": 242,
+        "n_industries_base": 31
+      }
+    }
+  },
+  "conclusions": [
+    "H=45：IDX-0 D=5.40% (p=0.000, q=0.000)；IDX-1 D×OSRatio=-0.09% (p=0.987)，OSRatio 主效应=9.02% (p=0.029)；IDX-2 D×RevRatio=-0.53% (p=0.825)；IDX-2R joint p=0.180；IDX-3 D_resid=4.13% (p=0.000)；IDX-V D×high=-4.87% (joint p=0.000)。",
+    "H=60：IDX-0 D=7.62% (p=0.000, q=0.000)；IDX-1 D×OSRatio=-1.65% (p=0.783)，OSRatio 主效应=19.46% (p=0.000)；IDX-2 D×RevRatio=-1.17% (p=0.689)；IDX-2R joint p=0.476；IDX-3 D_resid=5.49% (p=0.000)；IDX-V D×high=-5.16% (joint p=0.001)。",
+    "内部共振判据（预注册）：IDX-1 的 D×OSRatio 交互项在 H=45/60 均为接近 0 且不显著（p=0.987 / 0.783）→ 按“交互项是否在 D 之上提供增量”的判据，OSRatio 未显示对 D 的共振放大；但 IDX-1 中 OSRatio 水平主效应为正且显著（H=45 +9.0% p=0.029；H=60 +19.5% p<0.001），这是本探索样本中的额外线索（非原假设交互形式），需新预注册后复验，不能直接当作确认。",
+    "功效提示：IDX-1 样本充足（H=60 n=6966，242 周）；IDX-2/IDX-2R 因主板子集 N_oversold>=20 仅 53 周 / 210 观测有效，严重欠功效，只能视为 inconclusive，不能据此宣称 RevRatio 无效。归属映射：申万 clean 分类覆盖 2416 只，当前成分 fallback 900 只，未映射面板股 107 只。",
+    "解释边界：本报告是**申万 2021 新分类、2021-12-13 起、主板子集广度、价格指数收益**的新探索口径，不能替代/改写冻结中证 Module C 的历史结论（后者 IDX-1/2/2R 仍 Untestable）；所有 p 值为探索性、跨 6 假设 BH-FDR，样本仅约 5 年 31 行业，且行业收益为价格指数（RETURN_TYPE_PROXY）。"
+  ],
+  "limitations": [
+    "NEW exploratory universe (SW L1 2021 taxonomy, 2021-12-13 onwards); NOT the frozen CSI Module C universe; frozen Module C IDX-1/2/2R remain Untestable.",
+    "Breadth OSRatio/RevRatio computed on main-board member subset only (~1,800 SW members are 300/688/BJ and not in the main-board stock panel); industry index return includes all members -> breadth/return universe mismatch, a proxy.",
+    "SW L1 index daily is a price index (no free total-return series) -> RETURN_TYPE_PROXY; relative return uses 000300 total return H00300 as broad benchmark.",
+    "SW taxonomy mapping is clean only for 2021-07-30+; only current components are available for fallback (symbols with no post-2021 classification row); current component snapshot used for fallback only, PIT membership built from classification start_date rows.",
+    "Some 2021-2022 weekly breadth rows fail N_valid>=30 / N_oversold>=20 thresholds -> OSRatio/RevRatio NaN (fail-closed); IDX-1/2/2R samples are restricted to valid rows, reducing power.",
+    "Main-board subset makes RevRatio valid in only 224 industry-weeks (53 weeks); IDX-2/IDX-2R H=60 regression uses 210 observations -> severely underpowered (inconclusive, not a refutation).",
+    "SW clean taxonomy covers 2416 panel symbols; 900 current-component symbols have no post-2021 classification row and use a current-component fallback; 107 panel symbols are unmapped and excluded from breadth.",
+    "Industry return/Rsi uses all available history for warm-up (older 28 industries from 2014/1999; 3 new industries start 2021-12-13) while evaluation rows start 2021-12-13; no earlier-period claims.",
+    "p-values are exploratory with BH-FDR over 6 hypotheses; sample ~5 years x 31 industries; not a confirmation and does not alter frozen Module C conclusions."
+  ]
+}

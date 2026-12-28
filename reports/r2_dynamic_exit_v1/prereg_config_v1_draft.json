@@ -1,0 +1,80 @@
+{
+  "status": "DRAFT_PENDING_USER_APPROVAL — 未封存、未生效；用户批准后才生成 frozen_manifest 与时间锁",
+  "prereg_id": "h3mrl-dynexit-v1",
+  "version": "v1-draft",
+  "created_at": "2026-12-28T14:29:15",
+  "rule_source": "SPEC-v1.6.md §5 / §6；SPEC-v1.4 冻结 H3-MR-L 买入信号；本文件只新增卖出规则",
+  "evidence_level": {
+    "label": "WEAK（弱证据候选，未达严格通过；按用户 2026-12-28 拍板不得直接进组合）",
+    "screen_setting": {
+      "h_min": 10,
+      "h_max": 60,
+      "cadence": "daily"
+    },
+    "screen_delta_E": 0.0023351771458013097,
+    "screen_ci95": [
+      -0.017646403464521867,
+      0.021354741575172708
+    ],
+    "screen_p_gt0": 0.6056,
+    "grid_positive_cells": "18/18",
+    "n_trials_disclosed": 475
+  },
+  "buy_side": {
+    "signal": "冻结 H3-MR-L × H60（SPEC-v1.4 冻结信号，不改正股/参数；top_n=3；流动性过滤底部 20% ADV20；广度触发；PIT ST 覆盖；信号日次日开盘买入）",
+    "position_sizing": "P 网格 {1万, 2万, 3万, 5万}；max_positions = floor(20万 / P)；单笔整手；冻结费率假设（佣金0.025%最低5元、印花税、过户费、滑点单边0.05%）",
+    "cash": "未持仓现金按主仓 10%/年复利（每日 10%/242）；持仓按 NAV_account 盯市（CA 覆盖 ≥95% 才发布账户结论）",
+    "hurdle": "每笔门槛 = 0.10 × holding_days / 360；E_hurdle = net_return − hurdle"
+  },
+  "sell_rule": {
+    "h_min": 20,
+    "h_max": 75,
+    "cadence": "daily",
+    "trigger": {
+      "name": "触及前高（A2_touch_prev_high）",
+      "definition": "在持有第 h 个交易日收盘（h ≥ H_min−1=19 且 h ≤ H_max−1=74）评估：若当日复权收盘价 adj_close ≥ 0.99 × 买入前 60 个交易日最高复权价（含信号日；max(adj_high) 过去 60 根）→ 次日开盘卖出。",
+      "execution": "收盘评估、次日开盘卖出；次日停牌/跌停开盘（open ≤ prev_close×(1−limit_pct)+0.005）顺延到下一个可卖日开盘（记 EXIT_DEFERRED）；到第 H_max=75 个持有日收盘仍无触发则无条件卖出（与冻结 simulate_trade 同规则）。",
+      "before_hmin": "持有第 20 个交易日开盘之前不主动卖；不设硬止损（−8%/−10% 硬止损在 R2 实验室被证伪为负，不入规则）。",
+      "no_llm": true
+    },
+    "holding_days_definition": "holding_days = exit_cal − entry_cal + 1（与冻结引擎一致）"
+  },
+  "evaluation_design": {
+    "out_of_sample_window": {
+      "start": "2027-01-01",
+      "end": "2029-12-31",
+      "months": 36,
+      "earliest_unlock_date": "2030-04-01"
+    },
+    "retrospective_benchmark": "可在 2010–2026 冻结样本上出一份完整账户回测作『回顾性基准记录』，但属 in-sample（从中挑出的候选），不得单独作为达标依据。",
+    "gates": {
+      "spec_v16_5_3_all": [
+        "综合年化（闲置按主仓10%）≥10%（满意≥15%）",
+        "每笔平均 E_hurdle >0（满意 ≥3pp）",
+        "赢过门槛比例 ≥55%（满意 ≥60%）",
+        "最大回撤 MDD ≤15%（满意 ≤10%）",
+        "一年信号/笔数 ≤10（满意 ≤6）",
+        "独立机会数 ≥30（满意 ≥50）",
+        "盈亏比 ≥1.3（满意 ≥1.5）",
+        "利润因子 ≥1.3（满意 ≥1.5）"
+      ],
+      "improvement_vs_frozen_baseline": [
+        "平均 E_hurdle 相对冻结固定 60 天基线（同口径）提高 ≥ +1.0pp（样本内估计 +3.13pp，取 1/3 作样本外门槛）",
+        "最大回撤不劣于基线（允许相同或更好）"
+      ],
+      "power": "样本外窗口内至少 5 个独立买入周或 ≥15 笔成交，否则判 Inconclusive → 延期 1 年再评一次，最多一次。",
+      "failure_condition": "若样本外平均 E_hurdle 低于固定 60 天基线，或 8 项底线任一未过 → 判该规则失败，永久归档，不得改参数重试。"
+    },
+    "execution_rules": "不自动抓数、不建定时任务；到期由用户手动一次性运行（与 OS_rel 预注册同样的纪律）；封存后不得偷看；与 OS_rel 封存件互不干扰。"
+  },
+  "pre_registration_for_history": {
+    "n_trials": 475,
+    "expected_false_positive_at_5pct": 24,
+    "reason_for_weak_label": "主池 85 笔 / 35 独立周，95% 聚类置信区间下界 -0.69pp（未排除 0）；只在 450 格网格里方向一致（18/18 正）与扩池/全板得到方向性支持。"
+  },
+  "provenance": {
+    "lab_report": "reports\\r2_sell_lab_v1\\r2_sell_lab_report.json",
+    "lab_report_sha256": "f6cf544795b4460b00723dd8147daa008b66726fc839d08cb9806a9cf272bf5e",
+    "spec_v16": "SPEC-v1.6.md"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "generated_at": "2026-12-28T14:29:15",
+  "code_version": "aql.r2_dynamic_exit_decision.v1.0.0",
+  "files": {
+    "r2_dynamic_exit_decision.md": "2392ea56bdec8374af1e484de2f9055222df910fe289f73739d4dea5bad98f92",
+    "r2_dynamic_exit_decision.json": "5b7f50c732fdf4ad6760dbd1fcdf1f48103c280af879b78f470d9a416077489d",
+    "prereg_config_v1_draft.json": "9549e1e44cee2536f59b7d70308fcc0378ae3a2611bfc1e32b18f9f7760b56f9",
+    "SPEC-prereg-h3mrl-dynexit-v1-draft.md": "ae8a6747c28399f2273e901ffce0c51c44f50a82559ca94350be458f7c8e25df"
+  },
+  "note": "预注册草稿为 DRAFT（未封存、未生效）；封存件在用户批准后才生成。"
+}

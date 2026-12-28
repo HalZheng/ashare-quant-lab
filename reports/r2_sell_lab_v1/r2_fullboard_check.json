@@ -1,0 +1,181 @@
+{
+  "meta": {
+    "n_codes": 3423,
+    "sample_step": 20,
+    "fwd": 20,
+    "n_rows_total": 494416,
+    "n_dates_total": 202,
+    "mean_net20_all": 0.006463145193635426,
+    "seconds": 18.9
+  },
+  "factors": {
+    "A1_near_prev_high_1atr": {
+      "n_trigger_rows": 31849,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0018236183106321825,
+      "ci95": [
+        -0.006074211149515364,
+        0.002231076972273734
+      ],
+      "p_gt0": 0.1905,
+      "support": true,
+      "strong_support": false
+    },
+    "A2_touch_prev_high": {
+      "n_trigger_rows": 19271,
+      "n_dates": 201,
+      "mean_excess_20d": -0.004804015302778068,
+      "ci95": [
+        -0.011671774034466486,
+        0.0016011035206583333
+      ],
+      "p_gt0": 0.0707,
+      "support": true,
+      "strong_support": false
+    },
+    "A5_round_level": {
+      "n_trigger_rows": 22249,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0014474804213583125,
+      "ci95": [
+        -0.004120818010400823,
+        0.001095183727116803
+      ],
+      "p_gt0": 0.1445,
+      "support": true,
+      "strong_support": false
+    },
+    "A6_failed_breakout": {
+      "n_trigger_rows": 7201,
+      "n_dates": 198,
+      "mean_excess_20d": -0.0038116123130230327,
+      "ci95": [
+        -0.01120813092112688,
+        0.0030957200772504826
+      ],
+      "p_gt0": 0.148,
+      "support": true,
+      "strong_support": false
+    },
+    "B1_long_upper_shadow": {
+      "n_trigger_rows": 17669,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0007977915875634248,
+      "ci95": [
+        -0.005394262794022698,
+        0.0033660768234093277
+      ],
+      "p_gt0": 0.3623,
+      "support": true,
+      "strong_support": false
+    },
+    "B2_volume_stall": {
+      "n_trigger_rows": 15642,
+      "n_dates": 202,
+      "mean_excess_20d": -0.009590152217554172,
+      "ci95": [
+        -0.013100490700804702,
+        -0.00617546509038258
+      ],
+      "p_gt0": 0.0,
+      "support": true,
+      "strong_support": true
+    },
+    "B3_below_ma5_first": {
+      "n_trigger_rows": 57186,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0014782142158179226,
+      "ci95": [
+        -0.003939604327646487,
+        0.0009551885947113079
+      ],
+      "p_gt0": 0.116,
+      "support": true,
+      "strong_support": false
+    },
+    "B4_below_ma10_first": {
+      "n_trigger_rows": 37242,
+      "n_dates": 201,
+      "mean_excess_20d": -0.000842990370442881,
+      "ci95": [
+        -0.003936718711284556,
+        0.002086037160657472
+      ],
+      "p_gt0": 0.2917,
+      "support": true,
+      "strong_support": false
+    },
+    "B5_ma5_cross_ma10": {
+      "n_trigger_rows": 25878,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0017506472611856557,
+      "ci95": [
+        -0.004256095292350986,
+        0.0008156191620522258
+      ],
+      "p_gt0": 0.0869,
+      "support": true,
+      "strong_support": false
+    },
+    "B6_rsi_overbought": {
+      "n_trigger_rows": 7617,
+      "n_dates": 199,
+      "mean_excess_20d": -0.008278485888470367,
+      "ci95": [
+        -0.015128990855189319,
+        -0.001076547101635369
+      ],
+      "p_gt0": 0.0114,
+      "support": true,
+      "strong_support": true
+    },
+    "B7_macd_hist_turn": {
+      "n_trigger_rows": 74002,
+      "n_dates": 202,
+      "mean_excess_20d": -0.0005697547320819061,
+      "ci95": [
+        -0.003103648417675926,
+        0.0018283661673445066
+      ],
+      "p_gt0": 0.3182,
+      "support": true,
+      "strong_support": false
+    },
+    "B8_kdj_dead_high": {
+      "n_trigger_rows": 15457,
+      "n_dates": 200,
+      "mean_excess_20d": -0.003234553483777294,
+      "ci95": [
+        -0.00789196621588787,
+        0.0011134638506030865
+      ],
+      "p_gt0": 0.0716,
+      "support": true,
+      "strong_support": false
+    },
+    "B9_turnover_spike": {
+      "n_trigger_rows": 32562,
+      "n_dates": 202,
+      "mean_excess_20d": -0.010873518268831596,
+      "ci95": [
+        -0.014160445728399222,
+        -0.007614607353488017
+      ],
+      "p_gt0": 0.0,
+      "support": true,
+      "strong_support": true
+    },
+    "C3_rs_break_ma10": {
+      "n_trigger_rows": 40030,
+      "n_dates": 202,
+      "mean_excess_20d": 0.00039590688704034137,
+      "ci95": [
+        -0.002166657721607563,
+        0.0030025391457986776
+      ],
+      "p_gt0": 0.6209,
+      "support": false,
+      "strong_support": false
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-12-27T23:08:50",
+  "study_version": "module_a_econ_pgrid_v1",
+  "code_version": "aql.module_a_econ_pgrid.v1.0.0",
+  "runtime_seconds": 62.5,
+  "files": {
+    "module_a_econ_pgrid_report.json": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8",
+    "module_a_econ_pgrid_report.md": "7230bc63b7589005d0f1abd4ee8b31b2ee98fed18ae481c368bfa564efc1d65d",
+    "module_a_pgrid_trades.parquet": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6",
+    "module_a_pgrid_nav_account.parquet": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45"
+  }
+}

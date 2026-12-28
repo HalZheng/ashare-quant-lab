@@ -1,0 +1,714 @@
+{
+  "meta": {
+    "generated_at": "2026-12-28T16:32:46",
+    "spec": "SPEC-v1.5.md §3.2 / §7.1 R0-3",
+    "code_version": "aql.data.health_check.v1.0.0",
+    "root": "D:\\Code\\WorkSpace\\ashare-quant-lab",
+    "reproduce": ".venv/Scripts/python.exe -m aql.data.health_check",
+    "runtime_seconds": 2.02
+  },
+  "checks": [
+    {
+      "group": "主板面板",
+      "id": "exists",
+      "label": "文件存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "data/stocks/panel.parquet"
+    },
+    {
+      "group": "主板面板",
+      "id": "sha256",
+      "label": "SHA-256 锚点",
+      "ok": true,
+      "expected": "5241474a42c29b03…",
+      "actual": "5241474a42c29b03…",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "rows",
+      "label": "行数",
+      "ok": true,
+      "expected": 10556018,
+      "actual": 10556018,
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "columns",
+      "label": "必需列齐全",
+      "ok": true,
+      "expected": "all required",
+      "actual": "32 cols",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "codes",
+      "label": "股票只数",
+      "ok": true,
+      "expected": 3423,
+      "actual": 3423,
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "date_range",
+      "label": "日期范围 2010-01-04–2026-12-25",
+      "ok": true,
+      "expected": "2010-01-04..2026-12-25",
+      "actual": "2010-01-04..2026-12-25",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "date_dtype",
+      "label": "date 为 datetime 类型（分析代码须转 datetime64[ns]）",
+      "ok": true,
+      "expected": "datetime64",
+      "actual": "datetime64[us]",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "flags_ok",
+      "label": "flags_ok 比例 ≥ 0.999",
+      "ok": true,
+      "expected": ">=0.999",
+      "actual": 1.0,
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "board_flag",
+      "label": "板块标记一致",
+      "ok": true,
+      "expected": "all main",
+      "actual": "main=10556018/10556018",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "manifest_sha",
+      "label": "manifest.panel_sha256 一致",
+      "ok": true,
+      "expected": "5241474a42c29b03…",
+      "actual": "5241474a42c29b03…",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "manifest_rows",
+      "label": "manifest 行数/只数一致",
+      "ok": true,
+      "expected": "10556018/3423",
+      "actual": "10556018/3423",
+      "detail": ""
+    },
+    {
+      "group": "主板面板",
+      "id": "manifest_with_flags",
+      "label": "manifest.with_flags 与板块一致",
+      "ok": true,
+      "expected": "true",
+      "actual": "True",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "exists",
+      "label": "文件存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": "data/stocks_nonmain/panel.parquet"
+    },
+    {
+      "group": "非主板面板",
+      "id": "sha256",
+      "label": "SHA-256 锚点",
+      "ok": true,
+      "expected": "9474246d3cac39cc…",
+      "actual": "9474246d3cac39cc…",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "rows",
+      "label": "行数",
+      "ok": true,
+      "expected": 3825939,
+      "actual": 3825939,
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "columns",
+      "label": "必需列齐全",
+      "ok": true,
+      "expected": "all required",
+      "actual": "32 cols",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "codes",
+      "label": "股票只数",
+      "ok": true,
+      "expected": 2079,
+      "actual": 2079,
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "date_range",
+      "label": "日期范围 2010-01-04–2026-12-25",
+      "ok": true,
+      "expected": "2010-01-04..2026-12-25",
+      "actual": "2010-01-04..2026-12-25",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "date_dtype",
+      "label": "date 为 datetime 类型（分析代码须转 datetime64[ns]）",
+      "ok": true,
+      "expected": "datetime64",
+      "actual": "datetime64[us]",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "flags_ok",
+      "label": "非主板未启用 flags 标记（预期，仅参考）",
+      "ok": true,
+      "expected": "informational",
+      "actual": 0.0,
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "board_flag",
+      "label": "板块标记一致",
+      "ok": true,
+      "expected": "all non-main",
+      "actual": "main=0/3825939",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "manifest_sha",
+      "label": "manifest.panel_sha256 一致",
+      "ok": true,
+      "expected": "9474246d3cac39cc…",
+      "actual": "9474246d3cac39cc…",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "manifest_rows",
+      "label": "manifest 行数/只数一致",
+      "ok": true,
+      "expected": "3825939/2079",
+      "actual": "3825939/2079",
+      "detail": ""
+    },
+    {
+      "group": "非主板面板",
+      "id": "manifest_with_flags",
+      "label": "manifest.with_flags 与板块一致",
+      "ok": true,
+      "expected": "false",
+      "actual": "False",
+      "detail": ""
+    },
+    {
+      "group": "退市整理期 overlay",
+      "id": "exists",
+      "label": "文件存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "退市整理期 overlay",
+      "id": "rows",
+      "label": "区间数 = 114",
+      "ok": true,
+      "expected": 114,
+      "actual": 114,
+      "detail": ""
+    },
+    {
+      "group": "退市整理期 overlay",
+      "id": "columns",
+      "label": "必需列齐全",
+      "ok": true,
+      "expected": [
+        "code",
+        "end_date",
+        "start_date"
+      ],
+      "actual": [
+        "code",
+        "end_date",
+        "evidence_date",
+        "evidence_title",
+        "exchange",
+        "n_trading_days",
+        "name_at_delist",
+        "rule_days_valid",
+        "source",
+        "start_date"
+      ],
+      "detail": ""
+    },
+    {
+      "group": "退市整理期 overlay",
+      "id": "manifest_counts",
+      "label": "manifest 区间数/校验通过",
+      "ok": true,
+      "expected": "intervals=114, valid=True",
+      "actual": "intervals=114, valid=True",
+      "detail": ""
+    },
+    {
+      "group": "公司行动缓存",
+      "id": "manifest_exists",
+      "label": "manifest 存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "公司行动缓存",
+      "id": "coverage",
+      "label": "覆盖 254/254、失败 0",
+      "ok": true,
+      "expected": "254/254, failed=0",
+      "actual": "254/254, failed=0",
+      "detail": ""
+    },
+    {
+      "group": "公司行动缓存",
+      "id": "raw_files",
+      "label": "raw 缓存文件 = 254",
+      "ok": true,
+      "expected": 254,
+      "actual": 254,
+      "detail": ""
+    },
+    {
+      "group": "公司行动缓存",
+      "id": "actions_exists",
+      "label": "corporate_actions.parquet 存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "公司行动缓存",
+      "id": "actions_rows",
+      "label": "action 行数与 manifest 一致",
+      "ok": true,
+      "expected": 2136,
+      "actual": 2136,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "fetch_manifest_exists",
+      "label": "fetch_manifest 存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "fetch_codes",
+      "label": "抓取完成 250/250",
+      "ok": true,
+      "expected": "250/250 ok",
+      "actual": "250/250, ok=250",
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "raw_files",
+      "label": "raw 缓存文件（csv）= 250",
+      "ok": true,
+      "expected": 250,
+      "actual": 250,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "exact_exists",
+      "label": "amount_exact.parquet 存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "exact_sha",
+      "label": "精确成交额 SHA 锚点",
+      "ok": true,
+      "expected": "439d05db2a22c47f…",
+      "actual": "439d05db2a22c47f…",
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "exact_rows",
+      "label": "精确成交额行数",
+      "ok": true,
+      "expected": 870095,
+      "actual": 870095,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "fidelity_report_exists",
+      "label": "成交额保真报告存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "fidelity_flags",
+      "label": "保真结论：topN 100% 一致、剔除名单一致率 ≥ 99.9%",
+      "ok": true,
+      "expected": "topN=1.0, dropped>=0.999",
+      "actual": "topN=1.0, dropped=0.999324",
+      "detail": ""
+    },
+    {
+      "group": "精确成交额缓存",
+      "id": "fidelity_panel_sha",
+      "label": "保真报告引用的面板 SHA 一致",
+      "ok": true,
+      "expected": "5241474a42c29b03…",
+      "actual": "5241474a42c29b03…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:data/stocks/panel.parquet",
+      "label": "SHA-256 data/stocks/panel.parquet",
+      "ok": true,
+      "expected": "5241474a42c29b03…",
+      "actual": "5241474a42c29b03…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:data/stocks_nonmain/panel.parquet",
+      "label": "SHA-256 data/stocks_nonmain/panel.parquet",
+      "ok": true,
+      "expected": "9474246d3cac39cc…",
+      "actual": "9474246d3cac39cc…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:data/stocks/special_treatment/special_treatment_intervals.parquet",
+      "label": "SHA-256 data/stocks/special_treatment/special_treatment_intervals.parquet",
+      "ok": true,
+      "expected": "edcaae2f59c0b48e…",
+      "actual": "edcaae2f59c0b48e…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:reports/osratio_prereg/frozen_manifest.json",
+      "label": "SHA-256 reports/osratio_prereg/frozen_manifest.json",
+      "ok": true,
+      "expected": "1f9f5367dd179f88…",
+      "actual": "1f9f5367dd179f88…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:reports/module_a_full_datacare_v1.json",
+      "label": "SHA-256 reports/module_a_full_datacare_v1.json",
+      "ok": true,
+      "expected": "53e09984b13622ce…",
+      "actual": "53e09984b13622ce…",
+      "detail": ""
+    },
+    {
+      "group": "冻结锚点",
+      "id": "sha:SPEC-prereg-osratio-rel-v1.md",
+      "label": "SHA-256 SPEC-prereg-osratio-rel-v1.md",
+      "ok": true,
+      "expected": "1b08d5f45e82065a…",
+      "actual": "1b08d5f45e82065a…",
+      "detail": ""
+    },
+    {
+      "group": "冻结清单",
+      "id": "manifest_all",
+      "label": "清单内文件哈希 22 项全部一致",
+      "ok": true,
+      "expected": "22/22",
+      "actual": "22/22",
+      "detail": ""
+    },
+    {
+      "group": "冻结清单",
+      "id": "seal_readme",
+      "label": "SEAL_README.md 存在",
+      "ok": true,
+      "expected": true,
+      "actual": true,
+      "detail": ""
+    }
+  ],
+  "groups": [
+    {
+      "group": "主板面板",
+      "n_checks": 12,
+      "n_failed": 0
+    },
+    {
+      "group": "非主板面板",
+      "n_checks": 12,
+      "n_failed": 0
+    },
+    {
+      "group": "退市整理期 overlay",
+      "n_checks": 4,
+      "n_failed": 0
+    },
+    {
+      "group": "公司行动缓存",
+      "n_checks": 5,
+      "n_failed": 0
+    },
+    {
+      "group": "精确成交额缓存",
+      "n_checks": 9,
+      "n_failed": 0
+    },
+    {
+      "group": "冻结锚点",
+      "n_checks": 6,
+      "n_failed": 0
+    },
+    {
+      "group": "冻结清单",
+      "n_checks": 2,
+      "n_failed": 0
+    }
+  ],
+  "manifest_checks": [
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "src/aql/analysis/osratio_prereg_eval.py",
+      "expected": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "actual": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "src/aql/analysis/panel_hac.py",
+      "expected": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "actual": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/prereg_config_v1.json",
+      "expected": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "actual": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/clean_pit_membership_pre2027.parquet",
+      "expected": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "actual": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/code2l1_frozen.json",
+      "expected": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "actual": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/clean_pit_membership_pre2027.parquet",
+      "expected": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "actual": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/code2l1_frozen.json",
+      "expected": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "actual": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/osratio_prereg_eval.py",
+      "expected": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "actual": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/panel_hac.py",
+      "expected": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "actual": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/prereg_config_v1.json",
+      "expected": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "actual": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/SPEC-prereg-osratio-rel-v1.md",
+      "expected": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "actual": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_econ_pgrid_report.json",
+      "expected": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8",
+      "actual": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_econ_pgrid_report.md",
+      "expected": "7230bc63b7589005d0f1abd4ee8b31b2ee98fed18ae481c368bfa564efc1d65d",
+      "actual": "7230bc63b7589005d0f1abd4ee8b31b2ee98fed18ae481c368bfa564efc1d65d",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_pgrid_trades.parquet",
+      "expected": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6",
+      "actual": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_pgrid_nav_account.parquet",
+      "expected": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45",
+      "actual": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_trades.parquet",
+      "expected": "b18a9dd3f49f058ab72b70523fc8adc42374bee524f381aefb45234d57fd005f",
+      "actual": "b18a9dd3f49f058ab72b70523fc8adc42374bee524f381aefb45234d57fd005f",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_report.json",
+      "expected": "a445cf26855419079069233b918f7094f77325b4e840e75b09d3929a8ea2379c",
+      "actual": "a445cf26855419079069233b918f7094f77325b4e840e75b09d3929a8ea2379c",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_report.md",
+      "expected": "7d9d6d3b2440a0aeb646c35397276791e227cb47e28f96eb391fb9f1c70c7c20",
+      "actual": "7d9d6d3b2440a0aeb646c35397276791e227cb47e28f96eb391fb9f1c70c7c20",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "special_treatment_intervals.parquet",
+      "expected": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "actual": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "name_change_sz.parquet",
+      "expected": "80f5b05e6701550f96594481558af0062f158490cdb620fbcbc51255fbf7a2e8",
+      "actual": "80f5b05e6701550f96594481558af0062f158490cdb620fbcbc51255fbf7a2e8",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "announcements_sh_delist.parquet",
+      "expected": "bf51a4c4bd1262bb0385fa6a1f45ee503427b9ada7c260c0eb3ef943701d0dd9",
+      "actual": "bf51a4c4bd1262bb0385fa6a1f45ee503427b9ada7c260c0eb3ef943701d0dd9",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks_baostock_amount/amount_exact_manifest.json",
+      "entry": "amount_exact.parquet",
+      "expected": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1",
+      "actual": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1",
+      "ok": true
+    }
+  ],
+  "sha_anchors": [
+    {
+      "path": "data/stocks/panel.parquet",
+      "expected": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "actual": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "ok": true
+    },
+    {
+      "path": "data/stocks_nonmain/panel.parquet",
+      "expected": "9474246d3cac39cce874b2cb5549d0902600e2ad0664c2349fff31e5bb74c0ef",
+      "actual": "9474246d3cac39cce874b2cb5549d0902600e2ad0664c2349fff31e5bb74c0ef",
+      "ok": true
+    },
+    {
+      "path": "data/stocks/special_treatment/special_treatment_intervals.parquet",
+      "expected": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "actual": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "ok": true
+    },
+    {
+      "path": "reports/osratio_prereg/frozen_manifest.json",
+      "expected": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "actual": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "ok": true
+    },
+    {
+      "path": "reports/module_a_full_datacare_v1.json",
+      "expected": "53e09984b13622ceca777407aafa7b9b71ec25b171c2c2ad7c1d0ebff37c360d",
+      "actual": "53e09984b13622ceca777407aafa7b9b71ec25b171c2c2ad7c1d0ebff37c360d",
+      "ok": true
+    },
+    {
+      "path": "SPEC-prereg-osratio-rel-v1.md",
+      "expected": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "actual": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "ok": true
+    }
+  ],
+  "summary": {
+    "n_checks": 50,
+    "n_failed": 0,
+    "all_pass": true,
+    "failed_ids": []
+  }
+}
