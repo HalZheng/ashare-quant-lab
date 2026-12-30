@@ -1,0 +1,124 @@
+{
+  "amendment_id": "em_oversold_dissect_v1_amendment_2",
+  "created_at": "2026-12-30",
+  "stage": "BEFORE any target-strategy backtest. Only local data acquisition, PIT constituent reconstruction/audits and non-target indicator/feature checks executed; NO target recipe or Family A/B return test has been run.",
+  "base_protocol_files_unchanged_sha256": {
+    "protocol_spec.json": "da6f43f94746e8b739e084391f20baeb6a411a4411843389cc70fdd7eea602a9",
+    "protocol_spec.md": "eb3690e0f368e21466a737526ab114b4db2a6daca1a3168f5d57ff7b25273cfd",
+    "protocol_amendment_1.json": "e884b20a7b91fd43537a44344447228dd4de3ececb6970162d23a3af56dbc44f"
+  },
+  "relationship_to_prior_protocol": "本修正案正式替代 protocol_spec.json 中 universe_pool_E0.csi800_membership 的数据源与采样描述，并替代 protocol_amendment_1 第2条（基于 baostock 的采样精化规则，因 baostock 本机不可用而作废）。原协议其余所有规则（E0 其余过滤项、全部因子定义、11 配方、3 节奏、冷却、Family A/B、持有期 H、P 档位、账本口径、CA 审计、双尺子判定、独立周从严规则、统计推断与多重校正族、预注册线索晋级门槛）一字不改继续有效。",
+  "amendments": [
+    {
+      "topic": "中证800 历史 PIT 成分主数据源正式变更为通达信 F9 全量成分调入调出记录（日度精确、含定期与全部临时调整），并以官方锚点双射守恒 + 官方干净名单全量对拍交叉验证",
+      "new_primary_source": {
+        "api_tool": "mcp__tdx-connector__tdx_security_deep_info (entity_type=指数代码, selected_tool=f9_index_component_inout_changes)",
+        "index_codes": [
+          "000300 (沪深300)",
+          "000905 (中证500)"
+        ],
+        "windows": "两只指数各 17 个无缝自然年窗口（2010-01-01 至 2026-12-29），共 34 个年度窗口；分页大小 page_size=100，按服务端返回『总条数』精确规划全部页",
+        "pagination_completeness": {
+          "all_done": true,
+          "n_planned_page_tasks": 66,
+          "n_missing_tasks": 0,
+          "direction_conflicts": 0,
+          "total_unique_rows": 4996,
+          "hs300_rows": 1460,
+          "zz500_rows": 3536,
+          "note": "每一页都校验返回行数 == min(100, 总条数-(page-1)*100) 且所有行日期落在查询窗口内、方向代码为 I/O；任一年度窗口所有页 total 一致才合并。hs300 2011（26+23+1=50 对=100 行）与 2026（19+1+30=50 对=100 行）总条数=100 经逐日只数加总验证为自然值而非服务端截断。",
+          "local_tdx_rows_parquet": "data/em_ref_v1/tdx_jcjl/tdx_jcjl_all_rows.parquet",
+          "local_tdx_rows_sha256": "8c5bfca67c2f53bedec29f3de64061a519ebdd680cc5fd6b2cbd35325abca395",
+          "local_tdx_rows_sha256_at_amendment_time": "8c5bfca67c2f53bedec29f3de64061a519ebdd680cc5fd6b2cbd35325abca395"
+        }
+      },
+      "anchor_and_backward_forward_method": {
+        "anchor": "data/em_ref_v1/csi_cons_final/current_official_anchor.parquet（中证官网 000300cons.xls / 000905cons.xls 本地缓存解析，cons_date='2026-12-29'，hs300=300 只、zz500=500 只、交集=0）",
+        "eff_tday_convention": "TDX 返回的调整日期即指数按新样本计算的首个交易日 eff_tday。信号在收盘后计算，故信号日 t 的成分归属为『t 收盘时篮子』：t >= eff_tday 使用新篮子（指数在 eff_tday 开盘按新样本计算），t < eff_tday 使用旧篮子。",
+        "unwind_scope": "不反推 t0='2010-01-04' 当日开盘前过渡态，只反推严格大于 t0 且不超过 anchor_date 的全部边界（hs300 44 个边界，zz500 51 个边界，均已将 2015-05-20 部分腿并入 2015-05-21），倒推得到的 S_after(t0) 即 2010-01-04 收盘成分（300/500 只）。",
+        "hard_guards_at_every_boundary": [
+          "双射四条件 bijection_ok：倒推前 |cur|=目标只数（300/500）、调入集 A 全部在 cur 中、调出集 R 与 cur 无交集、|A|=|R|",
+          "上市/退市日历 PIT 护栏 pit_option_consistent：调入股票 ipo_date <= eff_tday 且 out_date >= eff_tday；调出股票 ipo_date <= eff_tday；调出股票 out_date 不早于 eff_tday 之前 45 个自然日（max_delist_days=45）",
+          "官方公告只数 exp 护栏：对有唯一官方 exp 只数的边界，要求 |A|=|R|=exp 精确相等（hs300 与 zz500 合计核对多个边界，0 不符）"
+        ],
+        "max_delist_days_assumption_disclosure": {
+          "value": 45,
+          "why_changed_from_15": "本地 stock_basic.csv 的 out_date 是『最后交易日』（宝硕口径），吸收合并换股股在最后交易日到正式退市/指数调出日常有停牌与节假日间隔。实测 600270 外运发展最后交易日 2018-12-28、正式退市调出日 2019-01-18（间隔 21 个自然日，由 601598 中国外运上市替代），初版 15 日假设误拒该真实边界。全部 2,497 条有 out_date 的 TDX 调出记录中，调出日 - out_date 的最大值仅 21 天。",
+          "invariance_proof": "max_delist_days 取 {30, 45, 90, 120} 时，两条链选出的全部边界及每日成分集合逐字节完全相同（bit-identical=True）。且本护栏在双射核验通过的真实记录上属于冗余安全网，不存在事后按回测收益调参。"
+        },
+        "forward_replay": "从 t0 前收盘篮子（2009-12-31 收盘）出发，在 t=t0 应用 t0 边界、在 t>t0 依次应用 (s - R) | A（先减去调出集 R、再并入调入集 A），逐日断言 len(S300)==300、len(S500)==500、S300∩S500=∅，并检查每一步前向双射 R⊆s 且 A∩s=∅ 与终点 roundtrip_exact=True。",
+        "simulation_result": {
+          "published": true,
+          "n_days": 4124,
+          "size_violations_n": 0,
+          "disjoint_violations_n": 0,
+          "forward_bijection_violations_n": 0,
+          "roundtrip_exact": true,
+          "size_violations_sample": [],
+          "disjoint_violations_sample": [],
+          "forward_bio_violations_sample": []
+        },
+        "daily_membership_output": "data/em_ref_v1/csi_cons_final/csi300_500_daily_membership.parquet",
+        "daily_membership_sha256": "4970fab01681ee723aac4022ae332fc8d372490c817d12374d57ebb173c8bcb7",
+        "n_rows_daily_membership": 3299200,
+        "n_trading_days_covered": 4124
+      },
+      "two_documented_merger_normalizations": [
+        {
+          "case": "2010-01-04 沪深300 18 调入 vs 16 调出",
+          "official_evidence": "本地官方公告 id=1205（2009-12-14 定期调整，16 调出 16 调入，2010年1月第一个交易日生效）与 id=1335（邯郸钢铁 600001、承德钒钛 600357 吸收合并退市补充公告：调入 600246、600312，『本次调整将与2009年12月14日公布的定期调整方案于2010年1月4日一并实施和生效；如果上述两只股票于2010年1月4日前退市，则自退市之日起将其从相应指数中剔除』）",
+          "reconciliation": "TDX 2010-01-04 的 16 个调出与 1205 的 16 个调出集合完全相等，18 个调入 = 1205 的 16 个调入 ∪ {600246,600312}。600001/600357 的 out_date=2009-12-29（在 t0 前已退市剔除），故 2009-12-31 收盘篮子为 298 只，2010-01-04 补入 18 只后收盘恢复 300 只。策略最早信号在 t0=2010-01-04 收盘评估、次日开盘买入，使用 t0 收盘 300 只篮子完全无前视/偏差。",
+          "assertions": "已程序断言：t0 全部调入在 S_after(t0) 中、t0 全部调出在 S_after(t0) 外；补回 600001/600357 后 2009-12-30 退市前篮子恰为 300 只。"
+        },
+        {
+          "case": "2015-05-20 / 2015-05-21 沪深300 中国北车(601299)与东方明珠(600832)退市换股",
+          "official_evidence": "本地官方公告 id=6802（2015-05-14：自退市之日起调出 601299 调入 300003、调出 600832 调入 000738）与 id=4064（2015-05-18：601299 与 600832 均于 2015-05-20 退市，『上述调整将于2015年5月20日所有相关交易所收市之后生效』）",
+          "reconciliation": "TDX 将 601299 的 O 记在 2015-05-20（I=0），将 600832 的 O 与两只替补 I（000738, 300003）记在 2015-05-21，导致若按 TDX 逐日直接执行会出现 2015-05-20 收盘仅 299 只的不可能状态。按官方 4064 原文『2015年5月20日收市之后生效』，两个事件均于首个次交易日 2015-05-21 生效，故合并为一个原子边界 eff_tday='2015-05-21'，A={000738,300003}，R={601299,600832}（代码集合已写死断言）。",
+          "impact_note": "601299 于 2015-05-20 已退市不在可买状态，差异仅涉及非交易日退市整理状态的归属日 1 天，已在报告中如实披露。"
+        }
+      ],
+      "code_rename_namespace_and_duplicate_history_disclosure": {
+        "tdx_canonical_rule": "TDX 对历史发生过纯代码变更的股票使用当前代码回溯记录（例：300114 中航电测于 2025-02-17 变更为 302132 中航成飞，TDX 将其 2023-12-11 调入中证500 的记录也记为 302132；000043→001914 同理）。同一代码命名空间内倒推与回放自洽且双射全通过。",
+        "mainboard_60_00_alignment_proof": [
+          "302132 与 300114 均为创业板 30 开头，本研究只跑主板 60/00，不影响主板股票池（在全 A 300/500 只数与互斥校验中 302132 全程作为一个代码自洽存在）。",
+          "001914（原 000043）在 TDX 全历史里首次进入中证800 是 2020-06-15 调入中证500（2024-06-17 调出），完全晚于其 2019-12-16 代码变更日，因此其作为中证800 成分的全部日期在面板中对应的活跃代码就是 001914。程序断言 000043 在全部 4,124 天中证800 成分中出现次数为 0。",
+          "冻结面板 features_main.parquet 中存在 000043 与 001914 在 2010-01-04~2019-12-13 共 2,323 天完全同价的重叠历史行（源自新浪接口对新旧代码均回溯全史，本研究不修改冻结面板）。由于两者在 2020-06-15 之前 in_csi800 均为 False，均不会进入 CSI800 股票池，不会在账户中重复买入。唯一附带影响是 vol_rank_pct 的全市场分母在重叠期多计了 1 只重复标的（分母约 3,000–5,000 只，影响 <0.05 个百分点分位），features_main.parquet 已按冻结协议预先生成（SHA 见下），不重建不改参数，在此如实披露。"
+        ],
+        "features_main_sha256": "43fd19160f172c52d1a997e4eff7ab8f58e03c0571235a8729ac5a4d577cf061",
+        "cdR_689009_pit_guard_note": "689009（九号公司，科创板 CDR）在 TDX 记录中于 2022-06-13 调入中证500 且至 2026-12-29 官方锚点仍在册；其不在本地面板与 stock_basic.csv（不含 689）中，因此 ipo_map/out_map 未覆盖它。已从本地 Qlib 证券主表 all.txt 核对其上市日为 2020-10-29，早于调入日 2022-06-13 约 20 个月，上市日护栏实质满足。689009 非主板 60/00 代码，也不进入本研究股票池。"
+      },
+      "independent_cross_validations": {
+        "official_clean_full_pairs": "54 条本地干净官方完整名单（内嵌 HTML、3 个有效官方 xls、37 个 PDF、csindex_13888）中：51 条非特殊边界的实际逐日调仓差集 (S_after-S_before, S_before-S_after) 与官方 (A,R) 100% 完全相等；2 条 t0 官方名单（1205、1335）的所有调入均在 t0 收盘篮子内且所有调出均不在内；唯一非全等的 1 条为 6802（公告内嵌表只取到北车 1 对且按退市日解析为 2015-05-20），即上述 2015-05-20/21 合并特例，已按 4064 官方收盘后生效原文统一。0 条无法解释的冲突。",
+        "official_catalog_4247_items": "对官方 4,247 条公告目录做宽口径筛选（含沪深300/中证500/中证800 且含调整/样本/调入/调出/更换并排除行业/风格/香港/债券等）得 32 条候选：28 条自动按生效日或退市日匹配 TDX 边界；其余 4 条人工逐条核查正文全部闭环（1335=首日补充已核对；12524=中国外运 601598 于 2019-01-18 上市替代 600270，与 TDX 2019-01-18 zz500 完全吻合；13716=ST凯乐 600260 风险警示于 2021-09-10 收盘后调整，次交易日 2021-09-13 与 TDX zz500 600260 O/600297 I 吻合；13872=『修订沪深300指数样本空间规则』属编制规则修订公告非调样名单，合理排除）。另外沪深300 2011（26+23+1=50 对）与 2026（19+1+30=50 对）总条数=100 无遗漏。",
+        "baostock_cached_snapshots": "本地既有宝硕缓存 216 个 hs300 查询日（2010-01-04~2012-06-25）：按 query_date 直接比对 209/216 完全一致；7 个不一致全部距离 TDX 精确切换边界仅 0–3 个自然日（其中含元旦顺延周一未更新，如 2011-01-04/2011-01-07），在排除边界 ±10 个自然日且非周一的样本上 100/100 完全一致。",
+        "qlib_auxiliary": "两套 Qlib 社区区间成分表（qaQ、qaJ）在月中附近且距 TDX 边界 >=12 天的日期抽样对拍：qaQ hs300 142/159 全等（平均 Jaccard 0.9993）、zz500 112/154 全等（平均 Jaccard 0.9953）；qaJ hs300 160/167 全等（0.9953）、zz500 155/161 全等（0.9932）。差异样本主要是 Qlib 自身月末日期近似导致差一整次调样（如 2010-07-15 差 50 只），Qlib 只作旁证不作任何成分输入。"
+      },
+      "tdx_field_meaning_caveat": "TDX 行的证券简称、总市值、权重、表现列是 TDX 当前口径回填或当次展示值，本研究只使用 TDX 的 (指数代码 stock, 调整日期 date, 证券代码 code, 调整方向代码 I/O) 四个结构化字段；不使用 TDX 简称判断历史 ST，不使用 TDX 权重/市值。历史 ST 与退市状态严格取冻结面板 features_main.parquet 的 is_st（含特殊处理区间与 apply_delist_overlay）与 delist_period。"
+    },
+    {
+      "topic": "放弃 baostock 逐日成分与中证官网 xls/PDF 批量直下的原因审计记录（诚实披露探索轨迹）",
+      "facts": [
+        "baostock：本机 IP 因早期多进程并发查询被服务端拉黑（错误码 10001011 黑名单用户），已全面停止 login；且本地 64,800 行缓存实证其历史成分快照按周一 updateDate 周周期切换（相对官方生效日晚数日到一周），不能作为日度精确成分来源。本研究仅用其既有本地 parquet 缓存做交叉验证（不重新联网），且其 is_st 从不使用。",
+        "中证官网静态附件：oss-ch.csindex.com.cn 的 .xls/.xlsx/.pdf 本机请求均被 WAF 拦截（HTTP 403，65,179 字节拦截页），云端 WebFetch 请求 PDF 返回 405，官网 /uploads/...pdf 链接返回 SPA HTML 壳，旧阿里云 OSS 桶返回 AccessDenied。已全部停止下载尝试，引擎仅离线读取既有缓存（allow_download=False），运行期零外网请求。",
+        "queryAnnouncementById：本机 IP 403，云端 WebFetch 可返回公告正文 JSON（用于上述 12524、13716 正文核实），但多数附件仍为被封 OSS 链接，不能作为批量成分名单来源。",
+        "新华财经 api.cnfin.com：公告列表与 ContentText 本地已缓存 1,290 篇，但实测多 sheet xlsx 导出常只含第一个 sheet，且存在单表头方向错标（典型案例 ID=401205918359，2010-06-17 line 75 表头下实为调出名单，解析器因前文出现『调入』把中证500 的 50 只调出错标为 add；另有 ID=580840137167 等多表头方向派生候选）。为杜绝脏碎片在 Tier 1 制造假歧义或假通过，最终 TDX 建链完全不引入 cnfin ContentText 碎片，仅在官方交叉验证中仅使用方向明确的官方内嵌 HTML、已验证 3 个完整 xls 与 37 个 PDF。",
+        "Qlib 候选探索轨迹：在获得 TDX 通道之前，曾用 Qlib 两份社区包（QuantaAlpha qaQ、joshuaxql qaJ）的月末/准月末区间差集作为候选生成器（分层 Tier 3，严格限制同自然月且边界无官方完整对时才生成，层内 >1 候选即停不降级），并在此过程中发现并修复了成分引擎自身的两处逻辑隐患（静默丢空候选边界、前向回放公式方向写反——前向应为 (s - R) | A 而非 (s - A) | R，已在 src/aql/data/csi_cons_engine.py 与 csi_tdx_membership.py 中修正并配单测），以及 pit_option_consistent 初版漏查 R 的上市日与 stock_basic 缺创业板的问题。最终 TDX 精确日度记录获得后，全部历史建链完全由 TDX + 官方锚点双射独立完成，Qlib 未参与任何边界生成或名单补全。",
+        "TDX 本地落盘双通道提取机制：大结果（>约50KB）由宿主系统落盘到会话目录 tool-results/DeferExecuteTool_*.txt，小结果内嵌在会话 JSONL 的 function_call_result.output.text（正文以中文摘要头开头、后接『详细结果:』多行 JSON），部分 render 文件外层为 {\"content\": ...}。提取脚本 data/em_ref_v1/tdx_jcjl/extract_and_plan.py 同时扫描两类文件并用 raw_decode 提取内嵌 JSON，强制核对页行数、窗口日期、方向冲突与同页重复内容一致性；曾发生单批并行调用中 21 个返回空白块的情况，后改为每批 10–11 个小批次补抓并逐批核对 n_missing_tasks 直至归零。"
+      ]
+    },
+    {
+      "topic": "重申未变的核心检验规则与纪律（防止执行歧义）",
+      "unchanged_confirmations": [
+        "股票范围：仅沪深主板 60/00（用户拍板），不含创业板 30 与科创板 68/689；报告显式披露东财原句『非科创板或北交所』字面含创业板，本版为主板子集。",
+        "E0 可交易基础过滤（全部来自 features_main.parquet 冻结特征列）：in_csi800(t 收盘) & ~is_st & ~delist_period & flags_ok & tradestatus==1 & listed_days>=365 & daily_count>=120 & isfinite(close) & close>0 & isfinite(float_shares) & float_shares>0 & isfinite(volume) & volume>0；周线预热由 weekly_feature_arrays_for_stock(min_prior_weeks=30) 在 wK/wJ 上写 NaN、wJup/wBarup 写 False 内嵌保证（对应 day_wi>=30）。",
+        "POOL_BASE = E0 & (close > 4.0) & (vol_rank_pct >= 0.40) & (total_mcap > 8e9)；total_mcap = 原始未复权 close × PIT 总股本（变更日期<=t）；debt = debt_ratio < 65.0（pub_date<=t 且最大 report_period，无则 False）。",
+        "11 个掩码配方、3 节奏（R-DAY/R-FIRST/R-WEEK）、冷却 cal<=last_sig+H 跳过且不更新 last_sig、H={60,45,20}、P 主档 20,000/10 仓与对照档 10,000/20 仓、initial_cash=200,000 全部不变。",
+        "双尺子判定：A 组用冻结 judge_v16（闲置 10% 主口径 + Shibor 对照并列披露；平均 E_hurdle>0、赢过门槛>=55%、MDD<=15%、年笔数<=10、盈亏比>=1.3、PF>=1.3），独立机会项按修正案 1 从严（晋级线索要求 n_weeks_emitted>=30 且 n_weeks_sig_exec>=30，同时披露 n_weeks_traded）。B1：holding_cagr_242>0.10 且 excess_cagr_300>0（classify_holding_quality 传 excess_cagr_1000=None，并列披露 H00905 与 H00852 同交集超额）；B2：n_weeks_emitted>=30 且 n_weeks_sig_exec>=30 且 D_hold>=300；B3：披露 holding_mdd（深于 -35% 显著提示）与 u/time_in_market。",
+        "CA 缓存内存合并（load_ca() 既有缓存优先，新抓 data/em_ref_v1/corporate_actions/corporate_actions.parquet 补充缺失 code，不改旧文件），缓存覆盖率 >=0.95 才发布 NAV_account；做 unmatched_factor_jump 审计与干净账本敏感性，信号层 pnl_ca 与账户 pnl 对拍误差 <1e-4 元。",
+        "Family A（H60 主口径 W-DYN+DIF 的 R-WEEK 与 R-DAY 共 12 对比合并 Holm α=0.05；H45/H20 各 12 对比各自成族；主统计=周均值再平均，另报简单均值）与 Family B（H60 C1/C2 vs L0 共 2 检验 Holm；H45+H20 共 4 检验族）全部按 protocol_spec.json 原公式执行。周簇 bootstrap n_boot=10000、seed=42、双侧经验 p 公式不变。",
+        "跑任何新策略前先在同一进程内用冻结 H3-MR-L 信号重跑 P=20000/H60 与 reports/holding_period_metrics_v1/holding_period_report.json 对拍（容差 <1e-9），不通过立即中止。",
+        "晋级判定、Supported-Marginal/Negative-Marginal/Inconclusive 标签、非重叠批次复核、2010-2018 与 2019-2026 分段一致性、零信号年（2014/2015/2016/2019/2020/2023/2025）描述统计、POOL_BASE 相对超额共同族 Holm 检验全部按原协议与 pre_specified_verdict_for_stage1 执行；禁调参救、不追加阈值。"
+      ]
+    }
+  ]
+}

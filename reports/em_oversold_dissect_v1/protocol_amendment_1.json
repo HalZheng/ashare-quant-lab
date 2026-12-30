@@ -1,0 +1,25 @@
+{
+  "amendment_id": "em_oversold_dissect_v1_amendment_1",
+  "created_at": "2026-12-30",
+  "stage": "BEFORE any target-strategy backtest (only frozen H3-MR-L baseline self-check executed; diffs vs holding_period_report.json all 0.0)",
+  "base_protocol_files_unchanged": [
+    "protocol_spec.json",
+    "protocol_spec.md"
+  ],
+  "clarifications": [
+    {
+      "topic": "独立周计数的口径对齐与从严取值",
+      "background": "官方冻结报告 holding_period_report.json / v1.6.1 中 H3-MR-L 的 n_clusters_signal=35 来自冷却去重后发出的信号（module_a_events）覆盖的独立 ISO 周（信号层成交独立周也是 35，账户实际成交因 10 仓满跳过而覆盖 32 周）。原 protocol_spec.json 对 A 组第6项写用 EXECUTED 交易周、B2 亦写 EXECUTED 交易周，容易与冻结报告的展示列产生歧义。",
+      "rule": "所有结果并列报告三个独立周数：n_weeks_emitted（冷却去重后发出信号覆盖的独立 ISO 周数）、n_weeks_sig_exec（信号层 ctx.trade 状态为 EXECUTED 的交易覆盖的独立 ISO 周数）、n_weeks_traded（账户实际成交覆盖的独立 ISO 周数）。A 组第6项与 B2 的独立周门槛在『够格晋级草案线索』判定中采用从严规则：n_weeks_emitted >= 30 且 n_weeks_sig_exec >= 30 同时满足（账户层另外列出 n_weeks_traded 供透明阅读，冻结基线的账户成交周 32 也 >= 30）。其余指标（D_hold >= 300 等）完全按 protocol_spec.json 不变。"
+    },
+    {
+      "topic": "中证800 历史成分采样精化（比原文字描述更严、非放松）",
+      "background": "原 protocol_spec.json 文字写『6/12月全交易日直查 + 其余每周最后交易日采样并对集合变化二分定位』。实测宝硕查询有延迟抖动后，为缩短后台抓取时间同时消除二分假设，实际采用了更干净且更密的精化算法。",
+      "rule": "实际采样：每个 ISO 周的第一个与最后一个交易日都直接查；随后迭代检查所有相邻已知快照日期对，只要两日期之间还有未查的交易日且两端成分代码集合不同，就把该区间内的所有中间交易日全部直查，直到所有成分集合不同的相邻已知日期对之间都不再存在未查交易日（即相邻日精确生效切换）。保证：任何集合净变化都落在精确实效交易日；绝不会把历史成分当成当前成分。最终缓存 manifest 记录全部校验断言。"
+    },
+    {
+      "topic": "周线预热与日线预热计数精确定义",
+      "rule": "W-DYN 与 W-FRI 要求的『周线 >=30 根』均指：在当前信号日 t 所属 ISO 周之前、严格已经完成的周K（按该股自身有交易的周计数）数量 >= 30（即索引 day_wi = i 满足 i >= 30）。日线预热要求该股截至信号日 t（含 t）的累计日线 bar 数 >= 120。E0 同时要求当日 tradestatus==1 且当日 volume>0。"
+    }
+  ]
+}

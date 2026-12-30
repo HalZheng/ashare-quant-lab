@@ -1,0 +1,10 @@
+{
+ "generated_at": "2026-12-30T09:37:46",
+ "code_version": "aql.pead_backtest.v1.0.0",
+ "files": {
+  "pead_backtest_report.json": "62672bad17c12754cc257ddfeaf50533c122236fadc9ba31d783f9b267abee7d",
+  "pead_backtest_report.md": "b7856436ed0808157100f41a208026e5316df377217911febe4555e4833cebc0",
+  "pead_trades.parquet": "bd53abedb374b93a5ec4c886bddac6b38c51e8da3e03522eb85390ac91799609",
+  "pead_nav.parquet": "e5bdd8baf970be710a4e46bf8efb101a5abb6d714b8596498caf92ef27775dc1"
+ }
+}

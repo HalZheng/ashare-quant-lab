@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "generated_at": "2026-12-30T16:09:46",
+    "spec": "SPEC-v1.5.md §7.1 R0-2",
+    "code_version": "aql.golden_check.v1.0.0",
+    "root": "D:\\Code\\WorkSpace\\ashare-quant-lab",
+    "skip_rerun": false,
+    "float_tol": 1e-09,
+    "reproduce": ".venv/Scripts/python.exe -m aql.analysis.golden_check",
+    "runtime_seconds": 54.8
+  },
+  "sha_checks": [
+    {
+      "path": "data/stocks/panel.parquet",
+      "expected": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "actual": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+      "ok": true
+    },
+    {
+      "path": "data/stocks_nonmain/panel.parquet",
+      "expected": "9474246d3cac39cce874b2cb5549d0902600e2ad0664c2349fff31e5bb74c0ef",
+      "actual": "9474246d3cac39cce874b2cb5549d0902600e2ad0664c2349fff31e5bb74c0ef",
+      "ok": true
+    },
+    {
+      "path": "data/stocks/special_treatment/special_treatment_intervals.parquet",
+      "expected": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "actual": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "ok": true
+    },
+    {
+      "path": "reports/osratio_prereg/frozen_manifest.json",
+      "expected": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "actual": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112",
+      "ok": true
+    }
+  ],
+  "manifest_checks": [
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "src/aql/analysis/osratio_prereg_eval.py",
+      "expected": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "actual": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "src/aql/analysis/panel_hac.py",
+      "expected": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "actual": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/prereg_config_v1.json",
+      "expected": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "actual": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/clean_pit_membership_pre2027.parquet",
+      "expected": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "actual": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/code2l1_frozen.json",
+      "expected": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "actual": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/clean_pit_membership_pre2027.parquet",
+      "expected": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "actual": "924e7be4543d38dbbed52b93335b1771214afabb4c9c41d65910f94ec5ead65a",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/code2l1_frozen.json",
+      "expected": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "actual": "c65decf85549f4b12a51dbdc2267e3347921a01d3cf1a8891e655e072982481e",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/osratio_prereg_eval.py",
+      "expected": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "actual": "6cc47547dc336cfdeea74e29de22d4b7cb72c3f22bd8655877e48f2ddbf73803",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/panel_hac.py",
+      "expected": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "actual": "61feda6315572c9c51c3007f246e98ad32e8d024ef39c69c4c89e2b560ef4d20",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/prereg_config_v1.json",
+      "expected": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "actual": "099164bba4bc63c68d61027ab455c708f1081db9a7d81a7682dbf600e1bd95d0",
+      "ok": true
+    },
+    {
+      "manifest": "reports/osratio_prereg/frozen_manifest.json",
+      "entry": "reports/osratio_prereg/frozen_bundle_v1/SPEC-prereg-osratio-rel-v1.md",
+      "expected": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "actual": "1b08d5f45e82065a29a9d8a7592b837f16ea1c8013941e9dd793df6bdf44ed78",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_econ_pgrid_report.json",
+      "expected": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8",
+      "actual": "87861f5ad65fdde7e4dd21413a8f5585ea77ef2fd73cc40b71b9f4a22af970c8",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_econ_pgrid_report.md",
+      "expected": "7230bc63b7589005d0f1abd4ee8b31b2ee98fed18ae481c368bfa564efc1d65d",
+      "actual": "7230bc63b7589005d0f1abd4ee8b31b2ee98fed18ae481c368bfa564efc1d65d",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_pgrid_trades.parquet",
+      "expected": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6",
+      "actual": "6997c252c8507651e8dca51558b75e60a43ec271576cb399622455f730d78dd6",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_econ_pgrid_v1/module_a_econ_pgrid_manifest.json",
+      "entry": "module_a_pgrid_nav_account.parquet",
+      "expected": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45",
+      "actual": "729dbbf99ead5e7f6ce9d16cd27549e9335b58752cd330231f5e25274edeaf45",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_trades.parquet",
+      "expected": "b18a9dd3f49f058ab72b70523fc8adc42374bee524f381aefb45234d57fd005f",
+      "actual": "b18a9dd3f49f058ab72b70523fc8adc42374bee524f381aefb45234d57fd005f",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_report.json",
+      "expected": "a445cf26855419079069233b918f7094f77325b4e840e75b09d3929a8ea2379c",
+      "actual": "a445cf26855419079069233b918f7094f77325b4e840e75b09d3929a8ea2379c",
+      "ok": true
+    },
+    {
+      "manifest": "reports/module_a_ca_v1/ca_manifest.json",
+      "entry": "ca_report.md",
+      "expected": "7d9d6d3b2440a0aeb646c35397276791e227cb47e28f96eb391fb9f1c70c7c20",
+      "actual": "7d9d6d3b2440a0aeb646c35397276791e227cb47e28f96eb391fb9f1c70c7c20",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "special_treatment_intervals.parquet",
+      "expected": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "actual": "edcaae2f59c0b48e2eb210b638d7eb9ea796ec2bdd0e9c791f9bb689b63ce1a7",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "name_change_sz.parquet",
+      "expected": "80f5b05e6701550f96594481558af0062f158490cdb620fbcbc51255fbf7a2e8",
+      "actual": "80f5b05e6701550f96594481558af0062f158490cdb620fbcbc51255fbf7a2e8",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks/special_treatment/special_treatment_manifest.json",
+      "entry": "announcements_sh_delist.parquet",
+      "expected": "bf51a4c4bd1262bb0385fa6a1f45ee503427b9ada7c260c0eb3ef943701d0dd9",
+      "actual": "bf51a4c4bd1262bb0385fa6a1f45ee503427b9ada7c260c0eb3ef943701d0dd9",
+      "ok": true
+    },
+    {
+      "manifest": "data/stocks_baostock_amount/amount_exact_manifest.json",
+      "entry": "amount_exact.parquet",
+      "expected": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1",
+      "actual": "439d05db2a22c47f946b9ef66767dfd50457d861d47e04f28a82ae47eb34abb1",
+      "ok": true
+    }
+  ],
+  "rerun": {
+    "performed": true,
+    "runtime_seconds": 54.0,
+    "sections": {
+      "data_quality": {
+        "n_compared": 96,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "breadth_summary": {
+        "n_compared": 8,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "variants": {
+        "n_compared": 24539,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "portfolios": {
+        "n_compared": 478,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "controls": {
+        "n_compared": 60,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "controls_comparison": {
+        "n_compared": 21,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "grid": {
+        "n_compared": 1303,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "sensitivity": {
+        "n_compared": 320,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "fee_sensitivity": {
+        "n_compared": 96,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "style_control_dividend_lowvol": {
+        "n_compared": 26,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "risk_special_review": {
+        "n_compared": 24,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "frozen_config": {
+        "n_compared": 51,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "gates": {
+        "n_compared": 907,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "conclusions": {
+        "n_compared": 11,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "variant_order": {
+        "n_compared": 11,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "limitations": {
+        "n_compared": 9,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      },
+      "forward_2027_plan": {
+        "n_compared": 14,
+        "n_mismatch": 0,
+        "max_abs_diff": 0.0,
+        "mismatches": []
+      }
+    },
+    "meta_checks": {
+      "params_hash": {
+        "frozen": "c0ebc0e2f0595abf04e4acc2f4008b797e69e2cf4cfcc38d19470c78165e718e",
+        "rerun": "c0ebc0e2f0595abf04e4acc2f4008b797e69e2cf4cfcc38d19470c78165e718e",
+        "ok": true
+      },
+      "panel_sha256": {
+        "frozen": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+        "rerun": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+        "ok": true
+      },
+      "code_version": {
+        "frozen": "aql.module_a_eval.v1.4.0",
+        "rerun": "aql.module_a_eval.v1.4.0",
+        "ok": true
+      }
+    },
+    "events": {
+      "n_compared": 1213682,
+      "n_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows": 29602
+    },
+    "portfolio_trades": {
+      "n_compared": 12852,
+      "n_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows": 714
+    },
+    "breadth": {
+      "n_compared": 8690,
+      "n_mismatch": 0,
+      "max_abs_diff": 0.0,
+      "mismatches": [],
+      "rows": 869
+    },
+    "n_mismatch": 0
+  },
+  "summary": {
+    "n_sha_checks": 4,
+    "n_sha_failed": 0,
+    "n_manifest_checks": 22,
+    "n_manifest_failed": 0,
+    "rerun_performed": true,
+    "rerun_mismatches": 0,
+    "all_pass": true,
+    "n_failed": 0
+  }
+}

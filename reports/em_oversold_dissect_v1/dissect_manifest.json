@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-30 14:40:46",
+  "study_id": "em_oversold_dissect_v1",
+  "elapsed_sec": 1423.36,
+  "protocol_hashes_verified": {
+    "protocol_spec.json": "da6f43f94746e8b739e084391f20baeb6a411a4411843389cc70fdd7eea602a9",
+    "protocol_spec.md": "eb3690e0f368e21466a737526ab114b4db2a6daca1a3168f5d57ff7b25273cfd",
+    "protocol_amendment_1.json": "e884b20a7b91fd43537a44344447228dd4de3ececb6970162d23a3af56dbc44f",
+    "protocol_amendment_2.json": "532817917f6a3d099421cfefd8185bf1b203c6a4b96e79f18ecf46018ebd8ff8",
+    "data/stocks/panel.parquet": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "reports/osratio_prereg/frozen_manifest.json": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112"
+  },
+  "output_files": {
+    "selfcheck_result.json": {
+      "sha256": "ab07e62652b1d1678649a27219ea1244da9be7387f5725bb5666e194bd792d77",
+      "bytes": 14607
+    },
+    "dissect_results.json": {
+      "sha256": "fe8a08b9bf1e8bc498dc8ed828f48a46b3b9302d3f4727a7583d356f4b26ce80",
+      "bytes": 773467
+    },
+    "signal_layer_summary_all.parquet": {
+      "sha256": "08d84c6209b5ec94f42b833fef52ab7bd97fa7c6930b2c2fbfa295c2a2383868",
+      "bytes": 42276
+    },
+    "account_layer_summary_all.parquet": {
+      "sha256": "16a10e7e484da161ef01f45e1ee9d5b703aacd3daa3e5d5a534cbc7acbb83f0a",
+      "bytes": 209329
+    },
+    "account_trades_main.parquet": {
+      "sha256": "9845cb73a0a41af19464a038d677c5ba33177426441a7422908c11a0c8d42bda",
+      "bytes": 10835176
+    },
+    "signal_exec_trades_h60_main.parquet": {
+      "sha256": "1945c0c359cf0ad000d3a96625abd4c5266c420336cd8981e031579b49935ca4",
+      "bytes": 12298751
+    },
+    "family_a_comparisons.parquet": {
+      "sha256": "2d94a40be7ad81b601b918c888c39bc5bcf6d8cccbf638e0eda275f36bee1880",
+      "bytes": 35919
+    },
+    "poolbase_comparisons.parquet": {
+      "sha256": "c2dc11044bf40b639adad56c612d100797b54d044db3c2fa5868d0318b9565f3",
+      "bytes": 19444
+    },
+    "family_b_account_summary.parquet": {
+      "sha256": "95bc96d79e9d3e6cc935f34cc5a19e7137934946334f03bab39ec1d6de319b29",
+      "bytes": 27796
+    },
+    "family_b_anchors_paired_h60.parquet": {
+      "sha256": "9331a7c78dc1f2ce791d18a054a3b81432e974316559531aee1f1274ca42056d",
+      "bytes": 800522
+    },
+    "signal_subperiod_zero_year_stats.parquet": {
+      "sha256": "a0b79cfe2397be61b30602915dce70d5c0b2413b35babfdecafcd34251645617",
+      "bytes": 29483
+    },
+    "account_subperiod_zero_year_stats.parquet": {
+      "sha256": "10935cf63ce6f6635a485f9d49bf05145bc892b93ea7c9db2403d7cbef1ab9f0",
+      "bytes": 28786
+    }
+  },
+  "closing_verification": {
+    "report_md_sha256": "04977e5c9551d541ac6b2c632d1354ca4cf6c96e92c72186322c901939d757f3",
+    "supplementary_win_net_csv_sha256": "7d408dcf9a526cf6171e168c2e070930adab690880a9e7649c10c0c2b57636ec",
+    "health_check_summary": {
+      "n_checks": 50,
+      "n_failed": 0,
+      "all_pass": true,
+      "failed_ids": []
+    },
+    "golden_check_summary": {
+      "n_sha_checks": 4,
+      "n_sha_failed": 0,
+      "n_manifest_checks": 22,
+      "n_manifest_failed": 0,
+      "rerun_performed": true,
+      "rerun_mismatches": 0,
+      "all_pass": true,
+      "n_failed": 0
+    },
+    "pytest_passed": 191,
+    "frozen_panel_sha256_unchanged": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "osrel_manifest_sha256_unchanged": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112"
+  }
+}

@@ -1,0 +1,189 @@
+{
+  "study_id": "em_oversold_dissect_v1",
+  "study_type": "exploratory_dissection_pre_registered_protocol_not_a_trading_preregistration",
+  "created_at": "2026-12-30",
+  "governing_specs": ["SPEC-v1.6.2.md", "SPEC-v1.6.1.md", "SPEC-v1.6.md", "SPEC-v1.5.md", "SPEC-v1.4.md"],
+  "user_decisions": {
+    "start_dissection_now": true,
+    "stock_scope": "沪深主板 60/00（先不跑创业板；明确披露原东财「非科创/北交」字面含创业板，本版为主板子集）",
+    "debt_ratio_mode": "含与不含两版事先写死双轨对照，检验负债率<65%的边际作用；报告披露负债率属基本面护栏，本研究经用户批准仅作对照检验、不改 SPEC.md §1.4 对正式主线的基本面排除原则"
+  },
+  "window": {
+    "start_rule": "冻结主板面板交易日历首日（约 2010-01-04）",
+    "end_rule": "冻结主板面板交易日历末日（以只读 data/stocks/panel.parquet 为准）",
+    "span_years_main": 17.0,
+    "span_years_note": "与 v16_baseline_recalc 一致（77/17=4.53 对拍）；另报按首尾自然日/365.25 折算的精确年笔数作附列"
+  },
+  "frozen_baseline_anchor_selfcheck": {
+    "description": "跑任何新策略前先在同一进程内用冻结 H3-MR-L 信号重跑 P=20000/H60 与 holding_period_report_v1 对拍，误差超限即中止",
+    "p": 20000.0,
+    "max_positions": 10,
+    "initial_cash": 200000.0,
+    "h": 60,
+    "reference_json": "reports/holding_period_metrics_v1/holding_period_report.json",
+    "reference_selector": {"P": 20000.0, "h": 60},
+    "tolerance": 1e-9
+  },
+  "universe_pool_E0": {
+    "mainboard_code_prefix": ["60", "00"],
+    "csi800_membership": "当日 t 属于 baostock 历史沪深300成分 或 中证500成分（两者互斥，合称中证800）；逐日精确还原（6/12月全交易日直查 + 其余每周最后交易日采样并对集合变化二分定位到具体交易日）",
+    "not_st": "~is_st（冻结面板 PIT 字段）",
+    "not_delist_period": "~delist_period（apply_delist_overlay 后）",
+    "flags_ok": true,
+    "tradestatus": 1,
+    "min_listed_calendar_days": 365,
+    "min_daily_bars": 120,
+    "min_completed_weekly_bars_for_WFRI": 30,
+    "min_completed_prior_weekly_bars_for_WDYN": 30,
+    "close_positive_finite": true,
+    "float_shares_positive": true,
+    "volume_positive": true
+  },
+  "factor_definitions": {
+    "price_continuous_for_indicators": "复权连续价 adj_high/adj_low/adj_close（正比例缩放不变性：KDJ/MA10比值/MACD增减对整体常数缩放不变，不存在前复权归一化带来的未来信息）",
+    "close_gt_4": "原始未复权 close > 4.0",
+    "vol_ma5": "volume 在个股自身有 bar 的最近 5 个交易日简单均值（min_periods=5）",
+    "vol_ma20": "volume 在个股自身有 bar 的最近 20 个交易日简单均值（min_periods=20）",
+    "liq_top60_all_market": "vol_ma20 在全市场（本地沪深A股主板3423只+非主板2079只全部代码中当日 vol_ma20 有效者）按日升序 rank(pct=True) >= 0.40（即按量从大到小进前60%，并列取平均名次）；披露：分母不含北交所（约270只尾部低量股）",
+    "total_mcap": "当日原始 close × 当日已生效总股本；总股本取东财股本结构 stock_zh_a_gbjg_em 中 变更日期 <= t 的最后一条 总股本（变更日期升序稳定排序后同日保留最后一行）；缺失为 NaN",
+    "total_mcap_gt_80e": "total_mcap > 8000000000（严格大于80亿元）",
+    "debt_ratio_lt_65": "东财资产负债表 stock_zcfz_em 的『资产负债率』列（单位百分数，如 55.16 表示 55.16%）< 65.0。PIT 可用规则：对 (code, report_period) 去重保留最早非空公告日期 pub_date（丢弃 pub_date 或负债率为空的行），严格按 pub_date <= t 过滤后取 report_period 最大的一期（用按 pub_date 升序流式维护最大 report_period 的精确算法，并有暴力枚举单测）；无已公开财报则缺失判 False。披露：接口同报告期只给最新一条记录，后期重述/后补披露会使 pub_date 偏晚（实测 2018Q1 约 3.8% 行公告日 > 2018-05-05），本规则宁可退用上一期已公开财报也不提前用重述信息，时间零前视但数值可能受后期口径修订影响，属已知局限",
+    "kdj_daily": "参数(9,3,3) 中国式 SMA(X,3,1)：LLV9/HLV9 取 adj_low/adj_high 最近9根（min_periods=9）；RSV=(C-LLV9)/(HHV9-LLV9)*100，HHV9==LLV9 或预热不足时 RSV 取前值（初始50）；K=ewm(alpha=1/3, adjust=False) 作用于预热段填50且前值填充后的 RSV（数学等价初值50的递推）；D 同法作用于 K；J=3K-2D",
+    "macd_daily": "EMA12、EMA26 用 ewm(span=N, adjust=False) 作用于 adj_close；DIF=EMA12-EMA26；DEA=ewm(span=9, adjust=False) 作用于 DIF；MACD柱=2*(DIF-DEA)（东财显示口径；乘2与否不影响柱大小比较）",
+    "ma10": "adj_close.rolling(10, min_periods=10).mean()，条件为 adj_close > ma10",
+    "weekly_bars": "按个股自身日线 bar 的 ISO 年周分组：w_high=max(adj_high), w_low=min(adj_low), w_close=last(adj_close), w_date=last(date)；停牌整周不产生周K（与行情软件一致）",
+    "weekly_modes": {
+      "W-DYN": {
+        "role": "主口径（贴合东财每个交易日收盘后跑选股器的动态周K行为）",
+        "series": "截至信号日 t：所有严格早于 t 所在 ISO 周的已完成周K + t 所在本周从周初到 t 的动态周K（H_dyn=周初至t的max(adj_high)，L_dyn=周初至t的min(adj_low)，C_dyn=adj_close[t]）",
+        "compute_rule": "以上周五收盘定型的周K指标状态 (K,D) 与 (EMA12,EMA26,DEA) 为初值，结合最近 8 根已完成周K与动态周的 H/L 算一步递推（O(1) 精确无近似，单测用暴力整序列重算对拍误差 < 1e-9）",
+        "wJ_up": "本周动态 J > 上周收盘 J（比较基准为严格上一根已完成周K的 J）",
+        "wMACD_bar_up": "本周动态 MACD柱 > 上周收盘 MACD柱（字面值比较，包含绿柱缩短与红柱放大两种情况，严格按原公式字面，不附加柱<0条件）"
+      },
+      "W-FRI": {
+        "role": "预设稳健性对照（整周只用上周五收盘已定型的周K）",
+        "series": "严格早于 t 所在 ISO 周的已完成周K序列",
+        "wJ_up": "上周收盘 J > 上上周收盘 J",
+        "wMACD_bar_up": "上周收盘 MACD柱 > 上上周收盘 MACD柱"
+      }
+    },
+    "dMACD_up_modes": {
+      "DIF": {"role": "主口径", "rule": "日线 DIF_t > DIF_{t-1}（上一根个股日线 bar）。理由：原公式第11条明写『MACD柱』而第10条只写『MACD上移』，用词不同主口径取快线 DIF 上行"},
+      "BAR": {"role": "预设对照口径", "rule": "日线 MACD柱_t > MACD柱_{t-1}"}
+    },
+    "blocks": {
+      "wk_os": "wK < 25 且 wJ < 15（严格小于）",
+      "wk_turn": "wJ_up 且 wMACD_bar_up",
+      "d_turn": "dJ_up 且 dMACD_up（dJ_up = 今日 J > 昨日 J）",
+      "ma10_pos": "adj_close > ma10",
+      "vol_exp": "vol_ma5 > vol_ma20（数学等价于近5日均量 > 前15日均量）",
+      "m80": "total_mcap > 80亿",
+      "debt": "debt_ratio < 65%",
+      "price4": "原始 close > 4元",
+      "liq60": "vol_ma20 全市场升序分位 >= 0.40"
+    }
+  },
+  "recipes": {
+    "POOL_BASE": "E0 & price4 & liq60 & m80（基础参照池：不加任何超卖/拐头/负债率条件）",
+    "POOL_BASE_DEBT": "POOL_BASE & debt（带负债率的基础池，供单看池子是否受负债率影响参考）",
+    "FULL": "POOL_BASE_DEBT & wk_os & wk_turn & d_turn & ma10_pos & vol_exp（原公式全14条的主板版）",
+    "NO_DEBT": "POOL_BASE & wk_os & wk_turn & d_turn & ma10_pos & vol_exp（去掉负债率的纯量价全公式）",
+    "DROP_WK_OS": "NO_DEBT 去掉 wk_os（其余同 NO_DEBT）",
+    "DROP_WK_TURN": "NO_DEBT 去掉 wk_turn（其余同 NO_DEBT）",
+    "DROP_D_TURN": "NO_DEBT 去掉 d_turn（其余同 NO_DEBT）",
+    "DROP_MA10": "NO_DEBT 去掉 ma10_pos（其余同 NO_DEBT）",
+    "DROP_VOL_EXP": "NO_DEBT 去掉 vol_exp（其余同 NO_DEBT）",
+    "OS_LEFT": "POOL_BASE & wk_os（只留周线超卖左侧位置，拿掉全部右侧拐头/均线/放量确认）",
+    "OS_D_CORE": "POOL_BASE & wk_os & d_turn & ma10_pos（事先写死的极简结构：周线超卖位置 + 日线拐头与10日线，不加周拐头和放量）",
+    "NOTE": "上述 11 个掩码配方全部跑信号层与账户层；另 Family B 的 L0/C1/C2 三个显式事件信号列表也跑账户层（C1/C2 的节奏由 Family B 窗口定义直接给出，不再叠加 R-* 节奏）"
+  },
+  "rhythms": {
+    "R-DAY": "状态日频：每日收盘掩码为 True 即入候选",
+    "R-FIRST": "首日触发：该股上一根日线 bar 掩码为 False（首根 bar 记 False）且今日为 True 才入候选",
+    "R-WEEK": "周频固定节奏：只在市场本周最后一个交易日（date == 市场该 ISO 周最后交易日 week_last_dates）收盘掩码为 True 入候选",
+    "cooldown_rule": "与冻结 generate_full_signals/select_h3_signals 完全一致：候选按 (code, cal_idx) 升序遍历，维护 last_sig[code]，若 cal_idx <= last_sig[code] + H 则记 HOLDING_WINDOW 跳过且不更新 last_sig；否则发出信号并令 last_sig[code]=cal_idx。冷却长度随 H 变化。信号字典须含 code, signal_date, cal_idx, week_id（ISO年-W周，与冻结格式一致）, float_mcap。账户模拟器内部对同一开盘买入日的多信号按 (float_mcap 升序, code 升序) 排序（冻结 simulate_account_portfolio 内置规则，事先披露不更改）"
+  },
+  "family_b_anchor_and_wait": {
+    "anchor_rule": "POOL_BASE & wk_os 首次满足日：该股当日 wk_os=True 且该股上一根日线 bar wk_os=False（或无上根 bar），再按同股冷却 j_next >= j + H + 1 去重",
+    "L0_early": "锚点当日作为信号日 sig_cal，下一交易日开盘买（走冻结 ctx.trade 的 T+1 开盘买入与到期收盘/跌停顺延规则）",
+    "C1_wait_d3": "从 cal_idx = sig_cal 起在区间 [sig_cal, sig_cal + 10]（闭区间、交易所交易日索引，含锚点当日共最多11个日历交易日点；窗口上限写死 W_wait=10 个交易日偏移）内，找第一个同时满足 (POOL_BASE & d_turn & ma10_pos) 的日子 t；触发后只以 t 作为信号日在 t+1 开盘买一次，持有期 H 从 t 起算（同冻结 ctx.trade 规则）。若 t 当日 ctx.trade 非 EXECUTED（如开盘涨停/停牌/ST），不顺延找下一个信号，记为未成交影子样本、E_hurdle_C=0 留在分母；若窗口内无满足日，同样记 E_hurdle_C=0 留在分母",
+    "C2_wait_nodebt": "同上，但触发条件为完整的 NO_DEBT 掩码（POOL_BASE & wk_os & wk_turn & d_turn & ma10_pos & vol_exp）；同样只认窗口内第一个触发日、买不进不顺延、未触发记 E=0 留分母",
+    "pairing": "对每个锚点计算 d_E = E_hurdle_C - E_hurdle_L0（L0 若 ctx.trade 非 EXECUTED 则该锚点从 L0 配对检验剔除并计数报告，C 的评估不受 L0 是否可成交影响；同时给 L0/C 各自非配对汇总）。E_hurdle = net_return - 0.10*holding_days/360，net_return = pnl_ca/(entry_amount+buy_fee)。未触发 C 的 holding_days 不计门槛（E=0）"
+  },
+  "execution_and_account": {
+    "engine": "冻结 ctx.trade（simulate_trade）+ 冻结 simulate_account_portfolio（module_a_nav_account.py）+ 官方 holding_period_metrics.py，绝不改写既有引擎文件",
+    "entry": "信号日次日（交易所下一交易日）开盘买；次日停牌/无bar/开盘涨停/非ST规则不满足按冻结 simulate_trade 状态跳过记原因",
+    "exit": "固定 H 交易日到期收盘卖、跌停顺延（EXIT_DEFERRED）、退市按冻结规则处理",
+    "H_values": [60, 45, 20],
+    "H_primary": 60,
+    "H_confirm": 45,
+    "P_grid": {"main": 20000.0, "main_max_positions": 10, "control": 10000.0, "control_max_positions": 20},
+    "initial_cash": 200000.0,
+    "fees": "冻结 FeeModel（佣金万2.5最低5元、印花税分段、过户费分段、滑点单边0.05%，均由 ctx.trade / simulate_account_portfolio 内置处理）",
+    "account_ledger": "NAV_account（真实股数、送转调股、税后现金分红入账；合并 CA 缓存来自 load_ca() 既有缓存 + 新抓 data/em_ref_v1/corporate_actions/corporate_actions.parquet，按既有缓存优先去重合并，只在新文件/内存合并、不改既有 CA 文件）",
+    "cash_interest_reporting": "账户主表报闲置按主仓 10%/242 日复利的 CAGR 与 MDD，同时并列报原 Shibor 1W 闲置口径 CAGR 与 MDD（沿用 holding_period_report_v1 的 _nav_with_main_interest 与 compressed_holding_series 精确方法）",
+    "four_piece_required_fields": ["holding_cagr_242", "bench_cagr_300（沪深300全收益 H00300 必给）", "excess_cagr_300", "bench_cagr_500（中证500全收益 H00905 同池风格对照，全段覆盖）与 excess_cagr_500", "bench_cagr_1000（中证1000全收益 H00852，同交集口径）与对应交集 holding_cagr 及 excess", "holding_mdd", "d_hold", "time_in_market", "u（资金利用率）", "n_indep_weeks_signal", "n_indep_weeks_traded"],
+    "B1_mid_large_rule": "本策略为中证800大中盘池（非微盘族），B1 判定用 holding_cagr_242 > 0.10 且 excess_cagr_300 > 0（classify_holding_quality 传 excess_cagr_1000=None）；同时对 H00905/H00852 的超额并列披露，若策略实际暴露偏小盘风格在报告中另作警示说明",
+    "A_group_rule": "v16_baseline_recalc.judge_v16 原八项底线（综合年化(闲置10%)≥10%、平均E_hurdle>0、赢过门槛≥55%、账户MDD绝对值≤15%、一年笔数≤10、独立机会(信号层独立周)≥30、盈亏比≥1.3、PF≥1.3）；n_clusters_signal 传信号层 EXECUTED 交易覆盖的独立 ISO 周数，同时披露发出信号独立周与账户成交独立周"
+  },
+  "ca_completeness_audit": {
+    "cache_coverage_rule": "账户成交笔数中该股在 CA codes_cached 内的比例须 >= 0.95（目标 100%）才发布 NAV_account 主表",
+    "factor_jump_audit": "对每笔账户成交，检查持有区间 (entry_cal, exit_cal] 内每个交易日相对前一该股 bar 的 adj_factor 比值是否偏离 1 超过 1e-6（任何现金分红/送转/配股除权都会引起因子跳变），核对当天是否有 ex_date 匹配的 CA 记录；凡有因子跳变但当天无 CA 记录的记为 unmatched_factor_jump 事件",
+    "clean_ledger_sensitivity": "事先写死：除主账户表外，并列报告『剔除持有期内含 unmatched_factor_jump 的成交（将该笔从信号中剔除重跑账户）』后的干净账本敏感性；若主账户结果靠脏账本撑起而干净账本不达标，报告明确判定不可采信"
+  },
+  "signal_layer_metrics": {
+    "trade_outcome": "对冷却去重后发出的每条信号调用 ctx.trade 并用与 simulate_account_portfolio 完全一致的 CA/税率/卖出费用规则计算单笔 pnl_ca（自检：与账户模拟器已执行同 code+signal_date 交易的 pnl 对拍最大绝对误差 < 1e-4 元）",
+    "status_handling": "ctx.trade 非 EXECUTED 的信号不计入信号层收益均值分母，全部状态计数在跳过原因分布中如实报告",
+    "independent_weeks": "同时报发出信号独立周、EXECUTED 交易独立周；B2 主判据用 EXECUTED 交易独立周 >= 30"
+  },
+  "inference_and_multiplicity": {
+    "n_boot": 10000,
+    "seed": 42,
+    "cluster": "信号所属 ISO 周（week_id，格式 YYYY-Www）整簇自助抽样（有放回抽同等数量周，保留同周跨股票相关性；两配方对比时每次抽取同一组周，保持周级共振相关）",
+    "p_value_rule": "双侧经验 p = min(1, 2*min((n_le0+1)/(n_boot+1), (n_ge0+1)/(n_boot+1)))",
+    "family_A_ablation": {
+      "comparisons": [
+        {"id": "M_DEBT", "positive_is": "保留负债率<65%有益", "A": "FULL", "B": "NO_DEBT"},
+        {"id": "M_WK_OS", "positive_is": "保留周线超卖有益", "A": "NO_DEBT", "B": "DROP_WK_OS"},
+        {"id": "M_WK_TURN", "positive_is": "保留周线拐头有益", "A": "NO_DEBT", "B": "DROP_WK_TURN"},
+        {"id": "M_D_TURN", "positive_is": "保留日线拐头有益", "A": "NO_DEBT", "B": "DROP_D_TURN"},
+        {"id": "M_MA10", "positive_is": "保留收盘>MA10有益", "A": "NO_DEBT", "B": "DROP_MA10"},
+        {"id": "M_VOL_EXP", "positive_is": "保留量能放大有益", "A": "NO_DEBT", "B": "DROP_VOL_EXP"}
+      ],
+      "primary_statistic": "周均值再平均：先算每个 ISO 周内该配方 EXECUTED 交易的平均 E_hurdle，再按周等权平均（每个独立周同权，避免单周爆量信号主导）；A-B 差按抽中周集合分别计算后再相减。并列披露全部成交简单平均 E_hurdle 差",
+      "primary_holm_family": "主口径 W-DYN + DIF，H=60，R-WEEK 与 R-DAY 两个节奏共 6×2=12 个对比合并为一个 Holm 校正族（Holm alpha=0.05）",
+      "secondary_families": "H=45 的 12 个对比单独成族 Holm；H=20 的 12 个对比单独成族 Holm；其余周口径/MACD口径仅作描述与附表（给未校正 p 与所在附表族 Holm）"
+    },
+    "family_B_timing": {
+      "primary_holm_family": "主口径 W-DYN + DIF，H=60 的 C1_vs_L0 与 C2_vs_L0 共 2 个配对检验合并为一个 Holm 族（alpha=0.05）",
+      "statistic": "配对锚点差值 d_E 的均值（对未触发/买不进的 C 记 d_E = 0 - E_L0，影子样本全程留分母）",
+      "bootstrap": "按锚点信号日 ISO 周整簇重采样 d_E 均值，10,000 次",
+      "secondary_family": "H=45 与 H=20 的 C1/C2 共 4 个配对检验合并为一个稳健 Holm 族",
+      "descriptive_extra": "报告 C1/C2 触发率、未触发率、触发但未成交率、平均推迟交易日数、实际成交子集平均 E_hurdle（注明描述性）"
+    },
+    "holm_procedure": "标准 Holm 步降校正（p 从小到大排序，p_adj_(i) = max_{j<=i} min(1, (m - j + 1) * p_(j))）",
+    "nonoverlap_check": "按交易日索引每 H 个交易日切一批非重叠窗口（批起点 2010 起固定网格），计算每批内交易的平均 E_hurdle（批内无交易记空不参与均值，披露非空批次数），报告批均值序列的均值与按批 bootstrap 的 t/区间作不重叠稳健对照",
+    "subperiods": [
+      {"id": "2010-2018", "start": "2010-01-01", "end": "2018-12-31"},
+      {"id": "2019-2026", "start": "2019-01-01", "end": "2026-12-31"}
+    ],
+    "subperiod_rule": "所有配方在主口径 R-WEEK/R-DAY 下按信号日分上述两段报告持仓/信号指标（账户净值分段重算只作描述，独立周 <30 标欠功效），并额外统计冻结基线 7 个零信号年（2014,2015,2016,2019,2020,2023,2025）内本研究各配方的信号层表现与账户表现（描述性）。显著结论若两分段主效应方向不一致须明确标注跨期符号翻转风险，不得宣称稳健"
+  },
+  "pre_specified_verdict_for_stage1": {
+    "purpose": "本阶段是探索解剖，不直接产出可实盘封存策略，不判旧策略翻案；只给每个零件与结构一个事先写死的证据分级，决定哪些（若有）够格进入『阶段二：写新策略预注册草案』",
+    "part_marginal_labels": {
+      "Supported-Marginal": "主 Holm 族该对比 Holm p < 0.05 且效应方向为正，且 2010-2018 与 2019-2026 两段周均 E_hurdle 差方向同为正（或两段之差主成分同号且无反转），且非重叠批次复核方向为正",
+      "Negative-Marginal": "主 Holm 族 Holm p < 0.05 且效应为负，两段同为负 → 该零件在帮倒忙",
+      "Inconclusive": "其余（未过 Holm 校正、跨段方向翻转、或非重叠复核反向）"
+    },
+    "structure_clue_for_prereg_draft": "只有当某个事先存在的配方（如 NO_DEBT、OS_D_CORE 等）或其干净减法版本在固定节奏与 H=60/H45 下同时满足：① 账户 P=2万 A组八项全过 且 B1/B2 全过（干净 CA 账本复核也通过）；② 信号层周均 E_hurdle 相对 POOL_BASE（基础池不择时参照）的对比在预设探索族 Holm p<0.05 且两个年代分段方向均为正；才标为 Clue-Eligible-For-PreregDraft（仅够格写草案，不代表预注册已通过，更不代表可直接实盘，仍须用户批准草案后一次性验证）。否则如实判 No-Prereg-Candidate，不调参救、不追加新阈值",
+    "pool_baseline_comparison_test": "另外预先写死一个探索对比：每个配方在其主节奏与 H 下的信号层周均 E_hurdle 相对同节奏同 H 的 POOL_BASE 之差（共同族 Holm 校正，仅作『有没有跑赢池子本身』的机制参考）"
+  },
+  "boundaries_and_prohibitions": [
+    "不修改 SPEC 任何版本原文、不修改冻结面板 data/stocks/panel.parquet、不修改任何既有报告目录、不修改既有 CA 目录",
+    "不触碰 SPEC-prereg-osratio-rel-v1.md、reports/osratio_prereg/、src/aql/analysis/osratio_prereg_eval.py、forward_2027.py、reports/forward_2027/",
+    "不建定时任务、不做 2027 实时前瞻、不做推送、不 git commit/push",
+    "只使用收盘 t 及以前数据算信号，次日开盘执行；全程无 LLM 参与信号/回测决策",
+    "本阶段绝不因某格不达标而事后追加参数阈值或过滤条件去『救』；所有配方、节奏、H、窗口、对比数与校正族均在跑策略前写死"
+  ]
+}

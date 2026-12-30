@@ -1,0 +1,444 @@
+{
+  "hash_verified": {
+    "protocol_spec.json": "da6f43f94746e8b739e084391f20baeb6a411a4411843389cc70fdd7eea602a9",
+    "protocol_spec.md": "eb3690e0f368e21466a737526ab114b4db2a6daca1a3168f5d57ff7b25273cfd",
+    "protocol_amendment_1.json": "e884b20a7b91fd43537a44344447228dd4de3ececb6970162d23a3af56dbc44f",
+    "protocol_amendment_2.json": "532817917f6a3d099421cfefd8185bf1b203c6a4b96e79f18ecf46018ebd8ff8",
+    "data/stocks/panel.parquet": "5241474a42c29b03b98fa182a4b50fe09480e6de1f9ffec9da1d9b786dc610db",
+    "reports/osratio_prereg/frozen_manifest.json": "1f9f5367dd179f887dba176bd07c483fc7fd31e092b07db7dbfd2f422ca92112"
+  },
+  "ca_merge": {
+    "base_cached_n": 377,
+    "new_cached_n": 3423,
+    "merged_cached_n": 3423,
+    "merged_failed_n": 0,
+    "base_rows": 3924,
+    "new_rows": 43985,
+    "merged_dedup_rows": 43985,
+    "base_meta_dirs": {
+      "corporate_actions_all": {
+        "exists": true,
+        "rows": 2136
+      },
+      "corporate_actions_g1_extra": {
+        "exists": true,
+        "rows": 141
+      },
+      "corporate_actions_pead_extra": {
+        "exists": true,
+        "rows": 1647
+      }
+    }
+  },
+  "selfcheck": {
+    "passed": true,
+    "baseline_max_abs_diff_vs_official_holding_report": 0.0,
+    "baseline_diffs_detail": {
+      "cagr_idle10": 0.0,
+      "mdd_idle10": 0.0,
+      "cagr_idle_shibor": 0.0,
+      "mdd_idle_shibor": 0.0,
+      "holding_cagr_242": 0.0,
+      "holding_mdd": 0.0,
+      "time_in_market": 0.0,
+      "excess_cagr_300": 0.0,
+      "bench_cagr_300": 0.0,
+      "excess_cagr_1000": 0.0,
+      "n_trades": 0,
+      "d_hold": 0
+    },
+    "baseline_account_full_summary": {
+      "h": 60,
+      "P": 20000.0,
+      "max_positions": 10,
+      "n_trades": 77,
+      "n_trades_per_year_17": 4.529411764705882,
+      "n_trades_per_year_exact_cal": 4.536901113082755,
+      "n_weeks_emitted": 35,
+      "n_weeks_sig_exec": 35,
+      "n_weeks_traded": 32,
+      "n_indep_weeks_signal": 35,
+      "mean_net": 0.15069931366064707,
+      "mean_E_hurdle": 0.13335022217271333,
+      "win_hurdle": 0.6753246753246753,
+      "payoff": 2.655142718433151,
+      "profit_factor": 6.233813338930006,
+      "mean_holding_days": 62.03896103896104,
+      "roic_ann": 0.5928935376198058,
+      "u": 0.12131009699321046,
+      "sum_pnl": 227245.05339,
+      "account": {
+        "cagr_idle10": 0.13017225480241001,
+        "mdd_idle10": -0.08008962553797516,
+        "cagr_idle_shibor": 0.0639117341064468,
+        "mdd_idle_shibor": -0.10033660598500538,
+        "final_nav_idle10": 1609328.7727115285,
+        "final_nav_shibor": 574713.40222676
+      },
+      "holding_quality": {
+        "holding_cagr_242": 0.6906477008841789,
+        "holding_cagr_cal365": 0.7078166314206098,
+        "holding_mdd": -0.3418906056805352,
+        "d_hold": 1094,
+        "time_in_market": 0.2652764306498545,
+        "u": 0.12131009699321046,
+        "bench_cagr_300": 0.09011260777302788,
+        "excess_cagr_300": 0.600535093111151,
+        "bench_cagr_500": 0.1354500691135201,
+        "holding_cagr_500_win": 0.6906477008841789,
+        "excess_cagr_500": 0.5551976317706588,
+        "bench_cagr_1000": 0.027067590019783427,
+        "holding_cagr_1000_win": 0.8288784859565186,
+        "excess_cagr_1000": 0.8018108959367352,
+        "d_hold_1000_common": 667,
+        "deep_mdd_warning_below_minus35": false
+      },
+      "subperiods_account": {
+        "2010-2018": {
+          "d_hold": 755,
+          "holding_cagr_242": 0.286082549426532,
+          "holding_mdd": -0.2897581330013729,
+          "bench_cagr_300_same_days": 0.09582862406872539,
+          "excess_cagr_300_same_days": 0.1902539253578066
+        },
+        "2019-2026": {
+          "d_hold": 339,
+          "holding_cagr_242": 2.1088671393931357,
+          "holding_mdd": -0.3418906056805352,
+          "bench_cagr_300_same_days": 0.07748916523877147,
+          "excess_cagr_300_same_days": 2.0313779741543643
+        },
+        "zero_signal_years_combined": {
+          "d_hold": 15,
+          "holding_cagr_242": 1.3793890032769687,
+          "holding_mdd": -0.061178189137553574,
+          "bench_cagr_300_same_days": 1.0051552793523437,
+          "excess_cagr_300_same_days": 0.37423372392462495
+        },
+        "zero_year_2014": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        },
+        "zero_year_2015": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        },
+        "zero_year_2016": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        },
+        "zero_year_2019": {
+          "d_hold": 15,
+          "holding_cagr_242": 1.3793890032769687,
+          "holding_mdd": -0.061178189137553574,
+          "bench_cagr_300_same_days": 1.0051552793523437,
+          "excess_cagr_300_same_days": 0.37423372392462495
+        },
+        "zero_year_2020": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        },
+        "zero_year_2023": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        },
+        "zero_year_2025": {
+          "d_hold": 0,
+          "holding_cagr_242": 0.0,
+          "holding_mdd": 0.0,
+          "bench_cagr_300_same_days": 0.0,
+          "excess_cagr_300_same_days": null
+        }
+      },
+      "b1_pass": true,
+      "b2_pass": true,
+      "b3_disclosed": true,
+      "quality_label": "Stock-Beats-Bench",
+      "a_group": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.13017225480241001,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.13335022217271333,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6753246753246753,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.08008962553797516,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 4.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 35,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.655142718433151,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 6.233813338930006,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 8,
+        "n_sat": 6,
+        "pass_all": true,
+        "sat_all": false,
+        "failed": [],
+        "not_satisfied": [
+          "cagr_nav",
+          "n_clusters"
+        ]
+      },
+      "a_group_shibor_idle": {
+        "items": [
+          {
+            "key": "cagr_nav",
+            "label": "综合年化（闲置按主仓10%）",
+            "value": 0.0639117341064468,
+            "pass_line": "≥10%",
+            "sat_line": "≥15%",
+            "pass": false,
+            "satisfied": false
+          },
+          {
+            "key": "mean_E_hurdle",
+            "label": "每笔平均 E_hurdle",
+            "value": 0.13335022217271333,
+            "pass_line": ">0",
+            "sat_line": "≥3pp",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "win_hurdle",
+            "label": "赢过门槛比例",
+            "value": 0.6753246753246753,
+            "pass_line": "≥55%",
+            "sat_line": "≥60%",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "mdd_nav",
+            "label": "卫星仓最大回撤",
+            "value": -0.10033660598500538,
+            "pass_line": "≤15%",
+            "sat_line": "≤10%",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "trades_per_year",
+            "label": "一年笔数",
+            "value": 4.529411764705882,
+            "pass_line": "≤10",
+            "sat_line": "≤6",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "n_clusters",
+            "label": "独立机会数（信号层）",
+            "value": 35,
+            "pass_line": "≥30",
+            "sat_line": "≥50",
+            "pass": true,
+            "satisfied": false
+          },
+          {
+            "key": "payoff",
+            "label": "盈亏比",
+            "value": 2.655142718433151,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          },
+          {
+            "key": "profit_factor",
+            "label": "利润因子",
+            "value": 6.233813338930006,
+            "pass_line": "≥1.3",
+            "sat_line": "≥1.5",
+            "pass": true,
+            "satisfied": true
+          }
+        ],
+        "n_items": 8,
+        "n_pass": 7,
+        "n_sat": 5,
+        "pass_all": false,
+        "sat_all": false,
+        "failed": [
+          "cagr_nav"
+        ],
+        "not_satisfied": [
+          "cagr_nav",
+          "mdd_nav",
+          "n_clusters"
+        ]
+      },
+      "a_group_strict_pass_all": true,
+      "ca_audit": {
+        "ca_coverage": 1.0,
+        "ca_coverage_ge_95": true,
+        "n_trades_with_unmatched_factor_jump": 2,
+        "unmatched_factor_jump_events_sample": [
+          {
+            "code": "600225",
+            "jump_date": "2010-07-16",
+            "signal_date": "2010-06-04",
+            "factor_ratio": 1.09281361
+          },
+          {
+            "code": "002778",
+            "jump_date": "2018-07-20",
+            "signal_date": "2018-02-14",
+            "factor_ratio": 1.0036803364879008
+          }
+        ]
+      },
+      "pnl_reconciliation_max_abs_err": 0.0,
+      "clean_ca_sensitivity": {
+        "clean_rerun_performed": false,
+        "clean_identical_reason": "clean rerun skipped (do_clean_rerun=False for non-primary grid cell)",
+        "clean_ca_coverage": 1.0,
+        "clean_ca_cov_ok": true,
+        "clean_account": {
+          "cagr_idle10": 0.13017225480241001,
+          "mdd_idle10": -0.08008962553797516,
+          "cagr_idle_shibor": 0.0639117341064468,
+          "mdd_idle_shibor": -0.10033660598500538,
+          "final_nav_idle10": 1609328.7727115285,
+          "final_nav_shibor": 574713.40222676
+        },
+        "clean_holding_quality": {
+          "holding_cagr_242": 0.6906477008841789,
+          "holding_cagr_cal365": 0.7078166314206098,
+          "holding_mdd": -0.3418906056805352,
+          "d_hold": 1094,
+          "time_in_market": 0.2652764306498545,
+          "u": 0.12131009699321046,
+          "bench_cagr_300": 0.09011260777302788,
+          "excess_cagr_300": 0.600535093111151,
+          "bench_cagr_500": 0.1354500691135201,
+          "holding_cagr_500_win": 0.6906477008841789,
+          "excess_cagr_500": 0.5551976317706588,
+          "bench_cagr_1000": 0.027067590019783427,
+          "holding_cagr_1000_win": 0.8288784859565186,
+          "excess_cagr_1000": 0.8018108959367352,
+          "d_hold_1000_common": 667,
+          "deep_mdd_warning_below_minus35": false
+        },
+        "clean_a_group_pass_all": true,
+        "clean_a_group_pass_all_strict": true,
+        "clean_b1_pass": true,
+        "clean_b2_pass": true,
+        "clean_b1_b2_pass": true,
+        "clean_all_gate_pass": true,
+        "clean_n_trades": 77
+      }
+    },
+    "baseline_signal_layer_pnl_recon_max_err": 0.0,
+    "baseline_signal_summary": {
+      "n_emitted": 85,
+      "n_sig_exec": 85,
+      "n_weeks_emitted": 35,
+      "n_weeks_sig_exec": 35,
+      "signal_skip_status": {},
+      "selection_skip_HOLDING_WINDOW": 0,
+      "sig_mean_E_hurdle": 0.12310101662325111,
+      "sig_mean_net": 0.14028402315919877,
+      "sig_win_hurdle": 0.6352941176470588,
+      "sig_week_mean_E_hurdle": 0.11312212361818648,
+      "sig_payoff": 2.663030067796541,
+      "sig_profit_factor": 5.142402889538149
+    },
+    "ca_audit_on_baseline": {
+      "ca_coverage": 1.0,
+      "ca_coverage_ge_95": true,
+      "n_trades_with_unmatched_factor_jump": 2,
+      "unmatched_factor_jump_events_sample": [
+        {
+          "code": "600225",
+          "jump_date": "2010-07-16",
+          "signal_date": "2010-06-04",
+          "factor_ratio": 1.09281361
+        },
+        {
+          "code": "002778",
+          "jump_date": "2018-07-20",
+          "signal_date": "2018-02-14",
+          "factor_ratio": 1.0036803364879008
+        }
+      ]
+    }
+  },
+  "elapsed_sec": 29.51
+}

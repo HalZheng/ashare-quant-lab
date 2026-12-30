@@ -1,0 +1,15 @@
+{
+  "study_id": "em_oversold_dissect_v1",
+  "frozen_at": "2026-12-30T10:43:26",
+  "note": "Frozen BEFORE any target-strategy backtest. Never edit protocol_spec.* in place.",
+  "files": {
+    "protocol_spec.json": {
+      "sha256": "da6f43f94746e8b739e084391f20baeb6a411a4411843389cc70fdd7eea602a9",
+      "bytes": 21361
+    },
+    "protocol_spec.md": {
+      "sha256": "eb3690e0f368e21466a737526ab114b4db2a6daca1a3168f5d57ff7b25273cfd",
+      "bytes": 12830
+    }
+  }
+}

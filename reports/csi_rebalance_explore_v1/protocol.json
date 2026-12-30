@@ -1,0 +1,62 @@
+{
+  "protocol_id": "csi_rebalance_explore_v1",
+  "created_at": "2026-12-30",
+  "nature": "探索性实测；不是正式预注册封存，不修改任何冻结 SPEC、冻结基线或 OS_rel 封存件",
+  "motivation": "基线 H3-MR-L 只用价量横截面排名；成分调整日历是事前可知、非价格衍生的新信息，本地已有干净 PIT 数据",
+  "data_sources": {
+    "adjustment_calendar": "data/em_ref_v1/tdx_jcjl/tdx_jcjl_all_rows.parquet (4996 rows, 2010-01-04..2026-12-14, 000300/000905, direction I/O)",
+    "daily_membership": "data/em_ref_v1/csi_cons_final/csi300_500_daily_membership.parquet (SHA 4970fab0...)",
+    "price_panel": "data/stocks/panel.parquet (3423 main-board codes, frozen SHA 5241474a...)",
+    "industry": "data/sw_industry/classification.parquet, PIT merge_asof on start_date<=d, industry_code[:2]",
+    "benchmarks": "data/index/H00300.parquet, data/index/H00852.parquet",
+    "corporate_actions": "data/stocks/corporate_actions_all (or load_ca), coverage 100%"
+  },
+  "pit_rule": "TDX date = 指数调整生效日；生效日收盘后成分已切换，中证提前公告名单。所有交易在生效日 T 的次日 T+1 开盘买入，只用 T 及以前信息，无未来函数",
+  "universe": "与冻结主板面板 3423 只代码交集；执行层沿用 simulate_trade 的 ST/退市整理期/停牌/一字板/flags_ok 过滤",
+  "events": {
+    "ADD_300": "stock=000300 & direction=I",
+    "ADD_500": "stock=000905 & direction=I",
+    "DEL_300": "stock=000300 & direction=O",
+    "DEL_500": "stock=000905 & direction=O",
+    "ADD": "ADD_300 | ADD_500 (主事件，可做长仓)",
+    "DEL": "DEL_300 | DEL_500 (仅作诊断，不做空)"
+  },
+  "holding": {
+    "H_values": [20, 60],
+    "entry": "T+1 开盘",
+    "exit": "入口后第 H 个交易日收盘（与冻结 simulate_trade 完全一致，含跌停顺延与停牌处理）",
+    "no_parameter_scan": "禁止扫描 H=59/61 或任何细网格；H 只有事前固定的 20/60 两档"
+  },
+  "portfolio": {
+    "initial_cash": 200000.0,
+    "per_trade_budget": 20000.0,
+    "max_positions": 10,
+    "cash_interest_idle": "主仓 10%/年，按 NAV_account 口径；附 Shibor 清醒对照",
+    "selection_tiebreak": "同日多事件按 float_mcap 升序、code 升序（与冻结 simulate_portfolio 一致），不按收益挑选"
+  },
+  "primary_tests": {
+    "definition": "事件级前瞻净收益减去同周全主板等权平均前瞻净收益 (ret_excess)；事件周进面板，按 (week_idx, industry) 聚合保证唯一，用 ols_overlap_hh 估 HH 方差 (W=ceil(H/5))",
+    "M1": "H=60 纳入事件 ADD 的 ret_excess 均值 > 0",
+    "M2": "H=20 纳入事件 ADD 的 ret_excess 均值 > 0",
+    "fdr": "M1/M2 两项做 BH-FDR；主判据为 HH p<0.05 且 BH q<0.05",
+    "diagnostics_mandatory": ["se_hh/se_cluster 比值", "industry cnt>5 占比", "独立周数 G", "G<30 判欠功效"]
+  },
+  "secondary_checks": {
+    "size_style_control": "回归加入事件日 log(float_mcap) 与 PIT 申万一级行业哑变量，检验纳入效应是否只是大小盘风格暴露",
+    "subgroups": "沪深300 vs 中证500、牛/熊 regime、剔除事件后方向",
+    "benchmarks": "同期沪深300全收益 H00300 与中证1000全收益 H00852（按同交集口径）",
+    "account": "A 组八项底线 + B 组持仓质量三件套（SPEC-v1.6.2 §3.2）",
+    "combination": "与冻结基线 H3-MR-L 合并后的账户年化、回撤、在场时间占比、资金利用率 u"
+  },
+  "decision_rule": {
+    "Signal-Supported": "主检验 HH p<0.05 且 BH q<0.05，且 300/500 与牛/熊方向一致，且控制市值后仍显著为正",
+    "Inconclusive": "方向为正但 G<30 或置信区间跨 0 且功效不足",
+    "Not-Supported": "主检验不显著或控制市值后消失或方向相反",
+    "account_gate": "即使信号级 Supported，账户级仍须过 A 组八项 + B 组三件套才允许讨论预注册；本轮不封存任何预注册"
+  },
+  "prohibitions": [
+    "不调参救、不事后挑最好格",
+    "不改冻结基线、不改 OS_rel 封存、不建定时任务、不偷看 2027 后数据",
+    "不把周聚类 p 值当重叠 H 面板的主推断"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "ADD_only_H60_P2w": {
+    "P": 20000.0,
+    "h": 60,
+    "n_trades": 339,
+    "trades_per_year": 19.941176470588236,
+    "n_indep_weeks_signal": 56,
+    "sum_pnl": -27711.32219999996,
+    "mean_net": -0.005765051120382621,
+    "mean_holding_days": 60.575221238938056,
+    "roic_ann": -0.017412972281928413,
+    "u": 0.45395155916585844,
+    "account": {
+      "cagr_idle10": 0.08665214315233816,
+      "mdd_idle10": -0.230143907277776,
+      "cagr_idle_shibor": 0.013596589888440258,
+      "mdd_idle_shibor": -0.4026851504719221,
+      "final_nav_idle10": 824310.4855063398
+    },
+    "holding_quality": {
+      "holding_cagr_242": -0.033818174761269026,
+      "holding_cagr_cal365": -0.03466961483073849,
+      "holding_mdd": -0.8146394500219492,
+      "d_hold": 2358,
+      "n_days": 4124,
+      "time_in_market": 0.5717749757516973,
+      "n_cal_hold": 3470,
+      "roic_ann": -0.017412972281928413,
+      "excess_cagr_300": -0.03872900569123228,
+      "bench_cagr_300": 0.00491083092996325,
+      "d_hold_1000_common": 1648,
+      "holding_cagr_1000_win": -0.1390931763711084,
+      "bench_cagr_1000_win": -0.01952844368990181,
+      "excess_cagr_1000": -0.1195647326812066
+    },
+    "quality_label": "Interest-Carried",
+    "selfcheck_pnl_err_abs": 9.822542779147625e-10,
+    "a_group": {
+      "conds": {
+        "cagr_idle10>=10%": false,
+        "mean_E_hurdle>0": false,
+        "win_over_hurdle>=55%": false,
+        "mdd_idle10<=15%": false,
+        "trades_per_year<=10": false,
+        "indep_weeks>=30": true,
+        "pl_ratio>=1.3": false,
+        "profit_factor>=1.3": false
+      },
+      "pass_all": false,
+      "n_pass": 1,
+      "mean_E_hurdle": -0.022591501464532076,
+      "win_over_hurdle": 0.3805309734513274,
+      "pl_ratio": 1.222360073630287,
+      "profit_factor": 0.7508783309443193
+    },
+    "b_group": {
+      "conds": {
+        "B1_holding_cagr>10%": false,
+        "B1_excess_vs_H00300>0": false,
+        "B1_excess_vs_H00852>0": false,
+        "B2_indep_weeks>=30": true,
+        "B2_d_hold>=300": true,
+        "B3_holding_mdd_disclosed": true
+      },
+      "pass_all": false,
+      "n_pass": 3
+    },
+    "skip_reasons": {
+      "MAX_POSITIONS": 1625,
+      "SUSPENDED_ENTRY": 12,
+      "NO_SIGNAL_BAR": 19,
+      "ONE_WORD_BOARD": 1,
+      "LOT_TOO_EXPENSIVE": 15,
+      "SUPPRESSED_IN_POSITION": 1,
+      "OPEN_POSITION": 46
+    }
+  },
+  "BASELINE_H3MR_L_H60_P2w": {
+    "P": 20000.0,
+    "h": 60,
+    "n_trades": 77,
+    "trades_per_year": 4.529411764705882,
+    "n_indep_weeks_signal": 35,
+    "sum_pnl": 227245.05339,
+    "mean_net": 0.15069931366064707,
+    "mean_holding_days": 62.03896103896104,
+    "roic_ann": 0.5928935376198058,
+    "u": 0.12131009699321046,
+    "account": {
+      "cagr_idle10": 0.13017225480241001,
+      "mdd_idle10": -0.08008962553797516,
+      "cagr_idle_shibor": 0.0639117341064468,
+      "mdd_idle_shibor": -0.10033660598500538,
+      "final_nav_idle10": 1609328.7727115285
+    },
+    "holding_quality": {
+      "holding_cagr_242": 0.6906477008841789,
+      "holding_cagr_cal365": 0.7078166314206098,
+      "holding_mdd": -0.3418906056805352,
+      "d_hold": 1094,
+      "n_days": 4124,
+      "time_in_market": 0.2652764306498545,
+      "n_cal_hold": 1620,
+      "roic_ann": 0.5928935376198058,
+      "excess_cagr_300": 0.600535093111151,
+      "bench_cagr_300": 0.09011260777302788,
+      "d_hold_1000_common": 667,
+      "holding_cagr_1000_win": 0.8288784859565186,
+      "bench_cagr_1000_win": 0.027067590019783427,
+      "excess_cagr_1000": 0.8018108959367352
+    },
+    "quality_label": "Stock-Beats-Bench",
+    "selfcheck_pnl_err_abs": 8.731149137020111e-11,
+    "a_group": {
+      "conds": {
+        "cagr_idle10>=10%": true,
+        "mean_E_hurdle>0": true,
+        "win_over_hurdle>=55%": true,
+        "mdd_idle10<=15%": true,
+        "trades_per_year<=10": true,
+        "indep_weeks>=30": true,
+        "pl_ratio>=1.3": true,
+        "profit_factor>=1.3": true
+      },
+      "pass_all": true,
+      "n_pass": 8,
+      "mean_E_hurdle": 0.13346626892760233,
+      "win_over_hurdle": 0.6753246753246753,
+      "pl_ratio": 2.3663423992019483,
+      "profit_factor": 4.921992190340052
+    },
+    "b_group": {
+      "conds": {
+        "B1_holding_cagr>10%": true,
+        "B1_excess_vs_H00300>0": true,
+        "B1_excess_vs_H00852>0": true,
+        "B2_indep_weeks>=30": true,
+        "B2_d_hold>=300": true,
+        "B3_holding_mdd_disclosed": true
+      },
+      "pass_all": true,
+      "n_pass": 6
+    },
+    "skip_reasons": {
+      "MAX_POSITIONS": 8
+    }
+  },
+  "COMBO_BASE_PLUS_ADD": {
+    "P": 20000.0,
+    "h": 60,
+    "n_trades": 343,
+    "trades_per_year": 20.176470588235293,
+    "n_indep_weeks_signal": 89,
+    "sum_pnl": -35636.14332999999,
+    "mean_net": -0.007499192986722794,
+    "mean_holding_days": 60.84548104956268,
+    "roic_ann": -0.021927460080728225,
+    "u": 0.4621710196411251,
+    "account": {
+      "cagr_idle10": 0.0836673498667897,
+      "mdd_idle10": -0.23235764975987383,
+      "cagr_idle_shibor": 0.010736720137825673,
+      "mdd_idle_shibor": -0.4664528213337402,
+      "final_nav_idle10": 786572.95466937
+    },
+    "holding_quality": {
+      "holding_cagr_242": -0.015298315425638975,
+      "holding_cagr_cal365": -0.01563777720516135,
+      "holding_mdd": -0.7689443367048309,
+      "d_hold": 2656,
+      "n_days": 4124,
+      "time_in_market": 0.6440349175557711,
+      "n_cal_hold": 3921,
+      "roic_ann": -0.021927460080728225,
+      "excess_cagr_300": -0.029858649444191254,
+      "bench_cagr_300": 0.014560334018552279,
+      "d_hold_1000_common": 1832,
+      "holding_cagr_1000_win": -0.10067817615522212,
+      "bench_cagr_1000_win": -0.006815876501290563,
+      "excess_cagr_1000": -0.09386229965393156
+    },
+    "quality_label": "Interest-Carried",
+    "selfcheck_pnl_err_abs": 8.658389560878277e-10,
+    "a_group": {
+      "conds": {
+        "cagr_idle10>=10%": false,
+        "mean_E_hurdle>0": false,
+        "win_over_hurdle>=55%": false,
+        "mdd_idle10<=15%": false,
+        "trades_per_year<=10": false,
+        "indep_weeks>=30": true,
+        "pl_ratio>=1.3": false,
+        "profit_factor>=1.3": false
+      },
+      "pass_all": false,
+      "n_pass": 1,
+      "mean_E_hurdle": -0.024400715500490205,
+      "win_over_hurdle": 0.39941690962099125,
+      "pl_ratio": 1.1052557774039626,
+      "profit_factor": 0.7350487451667129
+    },
+    "b_group": {
+      "conds": {
+        "B1_holding_cagr>10%": false,
+        "B1_excess_vs_H00300>0": false,
+        "B1_excess_vs_H00852>0": false,
+        "B2_indep_weeks>=30": true,
+        "B2_d_hold>=300": true,
+        "B3_holding_mdd_disclosed": true
+      },
+      "pass_all": false,
+      "n_pass": 3
+    },
+    "skip_reasons": {
+      "MAX_POSITIONS": 1706,
+      "SUSPENDED_ENTRY": 12,
+      "NO_SIGNAL_BAR": 19,
+      "ONE_WORD_BOARD": 1,
+      "LOT_TOO_EXPENSIVE": 15,
+      "SUPPRESSED_IN_POSITION": 1,
+      "OPEN_POSITION": 46
+    }
+  }
+}
